@@ -1,0 +1,405 @@
+
+========================================================================
+ENVIRONMENT
+========================================================================
+date_utc          : 2026-09-06T11:17:40.140213+00:00
+python            : 3.12.13
+platform          : macOS-14.8.1-x86_64-i386-64bit
+machine           : x86_64
+anthropic.__file__: /Users/hassanmansour/dev-to-ai-engineer/.venv-ch5/lib/python3.12/site-packages/anthropic/__init__.py
+anthropic version : 1.2.0
+dist version      : 1.2.0
+httpx version     : 0.28.1
+
+========================================================================
+TOP-LEVEL NAMES ON `anthropic`
+========================================================================
+anthropic.Anthropic: present
+anthropic.AsyncAnthropic: present
+anthropic.Client: present
+anthropic.AsyncClient: present
+
+all public names on `anthropic`:
+  APIConnectionError
+  APIError
+  APIRequest
+  APIResponse
+  APIResponseValidationError
+  APIStatusError
+  APITimeoutError
+  APIWebhookValidationError
+  AccessToken
+  AccessTokenAuth
+  AccessTokenProvider
+  Anthropic
+  AnthropicAWS
+  AnthropicBedrock
+  AnthropicBedrockMantle
+  AnthropicError
+  AnthropicFoundry
+  AnthropicGoogleCloud
+  AnthropicVertex
+  AsyncAPIResponse
+  AsyncAnthropic
+  AsyncAnthropicAWS
+  AsyncAnthropicBedrock
+  AsyncAnthropicBedrockMantle
+  AsyncAnthropicFoundry
+  AsyncAnthropicGoogleCloud
+  AsyncAnthropicVertex
+  AsyncCallNext
+  AsyncClient
+  AsyncMessageStream
+  AsyncMessageStreamManager
+  AsyncMiddlewareCallable
+  AsyncStream
+  AuthenticationError
+  BadRequestError
+  BaseModel
+  BaseURLBoundProvider
+  BetaAsyncMessageStream
+  BetaAsyncMessageStreamManager
+  BetaContentBlockStopEvent
+  BetaFallbackState
+  BetaInputJsonEvent
+  BetaMessageStopEvent
+  BetaMessageStream
+  BetaMessageStreamEvent
+  BetaMessageStreamManager
+  BetaRefusalFallbackMiddleware
+  BetaTextEvent
+  CallNext
+  Client
+  ConflictError
+  ContentBlockStopEvent
+  CredentialResult
+  CredentialsFile
+  DEFAULT_CONNECTION_LIMITS
+  DEFAULT_MAX_RETRIES
+  DEFAULT_TIMEOUT
+  DeadlineExceededError
+  DefaultAioHttpClient
+  DefaultAsyncHttpxClient
+  DefaultHttpxClient
+  EnvToken
+  IdentityTokenFile
+  IdentityTokenProvider
+  InMemoryConfig
+  InputJsonEvent
+  InternalServerError
+  MessageStopEvent
+  MessageStream
+  MessageStreamEvent
+  MessageStreamManager
+  Middleware
+  MiddlewareCallable
+  MiddlewareInput
+  NOT_GIVEN
+  NoneType
+  NotFoundError
+  NotGiven
+  Omit
+  OverloadedError
+  ParsedBetaContentBlockStopEvent
+  ParsedBetaMessageStopEvent
+  ParsedBetaMessageStreamEvent
+  ParsedBetaTextEvent
+  ParsedContentBlockStopEvent
+  ParsedMessageStopEvent
+  ParsedMessageStreamEvent
+  PermissionDeniedError
+  RateLimitError
+  RequestOptions
+  RequestTooLargeError
+  RetryableError
+  ServiceUnavailableError
+  StaticToken
+  Stream
+  TextEvent
+  Timeout
+  TokenCache
+  TypeAlias
+  UnprocessableEntityError
+  WorkloadIdentityCredentials
+  WorkloadIdentityError
+  beta_async_tool
+  beta_tool
+  default_credentials
+  exchange_federation_assertion
+  file_from_path
+  lib
+  not_given
+  omit
+  pagination
+  resources
+  transform_schema
+  types
+
+========================================================================
+SYNC: client.messages
+========================================================================
+Anthropic.__init__: (self, *, api_key: 'str | None' = None, auth_token: 'str | None' = None, credentials: 'AccessTokenProvider | None' = None, config: 'Mapping[str, Any] | None' = None, profile: 'str | None' = None, webhook_key: 'str | None' = None, base_url: 'str | httpx2.URL | None' = None, timeout: 'float | Timeout | None | NotGiven' = NOT_GIVEN, max_retries: 'int' = 2, default_headers: 'Mapping[str, str] | None' = None, default_query: 'Mapping[str, object] | None' = None, http_client: 'httpx2.Client | None' = None, middleware: 'Sequence[MiddlewareInput] | None' = None, _strict_response_validation: 'bool' = False, _token_cache: 'TokenCache | None | NotGiven' = NOT_GIVEN) -> 'None'
+
+public names on client.messages:
+  batches
+  count_tokens
+  create
+  parse
+  stream
+  with_raw_response
+  with_streaming_response
+
+------------------------------------------------------------------------
+create
+------------------------------------------------------------------------
+client.messages.create: present
+client.messages.create: (*, max_tokens: 'int', messages: 'Iterable[MessageParam]', model: 'ModelParam', cache_control: 'Optional[CacheControlEphemeralParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, container: 'Optional[MessageCreateParamsContainerParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, inference_geo: 'Optional[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, metadata: 'MetadataParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_config: 'OutputConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, service_tier: "Literal['auto', 'standard_only'] | Omit" = <anthropic.Omit object at 0x101da13d0>, stop_sequences: 'SequenceNotStr[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, stream: 'Literal[False] | Literal[True] | Omit' = <anthropic.Omit object at 0x101da13d0>, system: 'Union[str, Iterable[TextBlockParam]] | Omit' = <anthropic.Omit object at 0x101da13d0>, thinking: 'ThinkingConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tool_choice: 'ToolChoiceParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tools: 'Iterable[ToolUnionParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, user_profile_id: 'str | Omit' = <anthropic.Omit object at 0x101da13d0>, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx2.Timeout | None | NotGiven' = NOT_GIVEN) -> 'Message | Stream[RawMessageStreamEvent]'
+has `stream` parameter: True
+  stream annotation : Literal[False] | Literal[True] | Omit
+  stream default    : <anthropic.Omit object at 0x101da13d0>
+
+------------------------------------------------------------------------
+stream
+------------------------------------------------------------------------
+client.messages.stream: present
+client.messages.stream: (*, max_tokens: 'int', messages: 'Iterable[MessageParam]', model: 'ModelParam', cache_control: 'Optional[CacheControlEphemeralParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, inference_geo: 'Optional[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, metadata: 'MetadataParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_config: 'OutputConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_format: 'Optional[type[ResponseFormatT]] | Omit' = <anthropic.Omit object at 0x101da13d0>, container: 'Optional[MessageCreateParamsContainerParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, service_tier: "Literal['auto', 'standard_only'] | Omit" = <anthropic.Omit object at 0x101da13d0>, stop_sequences: 'SequenceNotStr[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, system: 'Union[str, Iterable[TextBlockParam]] | Omit' = <anthropic.Omit object at 0x101da13d0>, thinking: 'ThinkingConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tool_choice: 'ToolChoiceParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tools: 'Iterable[ToolUnionParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, user_profile_id: 'str | Omit' = <anthropic.Omit object at 0x101da13d0>, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx2.Timeout | None | NotGiven' = NOT_GIVEN) -> 'MessageStreamManager[ResponseFormatT]'
+
+return annotation:
+  MessageStreamManager[ResponseFormatT]
+
+stream() source file and line:
+  /Users/hassanmansour/dev-to-ai-engineer/.venv-ch5/lib/python3.12/site-packages/anthropic/resources/messages/messages.py:1000
+
+------------------------------------------------------------------------
+parse (Ch 7 baseline, re-recorded here for the same-version check)
+------------------------------------------------------------------------
+client.messages.parse: present
+client.messages.parse: (*, max_tokens: 'int', messages: 'Iterable[MessageParam]', model: 'ModelParam', metadata: 'MetadataParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_config: 'OutputConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_format: 'Optional[type[ResponseFormatT]] | Omit' = <anthropic.Omit object at 0x101da13d0>, service_tier: "Literal['auto', 'standard_only'] | Omit" = <anthropic.Omit object at 0x101da13d0>, stop_sequences: 'SequenceNotStr[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, system: 'Union[str, Iterable[TextBlockParam]] | Omit' = <anthropic.Omit object at 0x101da13d0>, thinking: 'ThinkingConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tool_choice: 'ToolChoiceParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tools: 'Iterable[ToolUnionParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx2.Timeout | None | NotGiven' = NOT_GIVEN) -> 'ParsedMessage[ResponseFormatT]'
+
+------------------------------------------------------------------------
+count_tokens (Ch 6 baseline, same reason)
+------------------------------------------------------------------------
+client.messages.count_tokens: present
+client.messages.count_tokens: (*, messages: 'Iterable[MessageParam]', model: 'ModelParam', cache_control: 'Optional[CacheControlEphemeralParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, output_config: 'OutputConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_format: 'Optional[type] | Omit' = <anthropic.Omit object at 0x101da13d0>, system: 'Union[str, Iterable[TextBlockParam]] | Omit' = <anthropic.Omit object at 0x101da13d0>, thinking: 'ThinkingConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tool_choice: 'ToolChoiceParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tools: 'Iterable[MessageCountTokensToolParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, user_profile_id: 'str | Omit' = <anthropic.Omit object at 0x101da13d0>, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx2.Timeout | None | NotGiven' = NOT_GIVEN) -> 'MessageTokensCount'
+
+========================================================================
+THE OBJECTS STREAMING RETURNS
+========================================================================
+imported: anthropic.lib.streaming
+
+public names on anthropic.lib.streaming:
+  AsyncMessageStream
+  AsyncMessageStreamManager
+  BetaAsyncMessageStream
+  BetaAsyncMessageStreamManager
+  BetaContentBlockStopEvent
+  BetaInputJsonEvent
+  BetaMessageStopEvent
+  BetaMessageStream
+  BetaMessageStreamEvent
+  BetaMessageStreamManager
+  BetaTextEvent
+  ContentBlockStopEvent
+  InputJsonEvent
+  MessageStopEvent
+  MessageStream
+  MessageStreamEvent
+  MessageStreamManager
+  ParsedBetaContentBlockStopEvent
+  ParsedBetaMessageStopEvent
+  ParsedBetaMessageStreamEvent
+  ParsedBetaTextEvent
+  ParsedContentBlockStopEvent
+  ParsedMessageStopEvent
+  ParsedMessageStreamEvent
+  TextEvent
+  TypeAlias
+
+------------------------------------------------------------------------
+MessageStream
+------------------------------------------------------------------------
+public names:
+  close
+  current_message_snapshot
+  get_final_message
+  get_final_text
+  request_id
+  response
+  until_done
+  workspace_id
+
+  MessageStream.text_stream: ABSENT
+  MessageStream.get_final_message: present
+    signature: (self) -> 'ParsedMessage[ResponseFormatT]'
+  MessageStream.until_done: present
+    signature: (self) -> 'None'
+  MessageStream.current_message_snapshot: present
+  MessageStream.close: present
+    signature: (self) -> 'None'
+  MessageStream.__enter__: present
+    signature: (self) -> 'Self'
+  MessageStream.__exit__: present
+    signature: (self, exc_type: 'type[BaseException] | None', exc: 'BaseException | None', exc_tb: 'TracebackType | None') -> 'None'
+  MessageStream.__aenter__: ABSENT
+  MessageStream.__aexit__: ABSENT
+  MessageStream.__iter__: present
+    signature: (self) -> 'Iterator[ParsedMessageStreamEvent[ResponseFormatT]]'
+  MessageStream.__aiter__: ABSENT
+
+------------------------------------------------------------------------
+MessageStreamManager
+------------------------------------------------------------------------
+public names:
+
+  MessageStreamManager.text_stream: ABSENT
+  MessageStreamManager.get_final_message: ABSENT
+  MessageStreamManager.until_done: ABSENT
+  MessageStreamManager.current_message_snapshot: ABSENT
+  MessageStreamManager.close: ABSENT
+  MessageStreamManager.__enter__: present
+    signature: (self) -> 'MessageStream[ResponseFormatT]'
+  MessageStreamManager.__exit__: present
+    signature: (self, exc_type: 'type[BaseException] | None', exc: 'BaseException | None', exc_tb: 'TracebackType | None') -> 'None'
+  MessageStreamManager.__aenter__: ABSENT
+  MessageStreamManager.__aexit__: ABSENT
+  MessageStreamManager.__iter__: ABSENT
+  MessageStreamManager.__aiter__: ABSENT
+
+------------------------------------------------------------------------
+AsyncMessageStream
+------------------------------------------------------------------------
+public names:
+  close
+  current_message_snapshot
+  get_final_message
+  get_final_text
+  request_id
+  response
+  until_done
+  workspace_id
+
+  AsyncMessageStream.text_stream: ABSENT
+  AsyncMessageStream.get_final_message: present
+    signature: (self) -> 'ParsedMessage[ResponseFormatT]'
+  AsyncMessageStream.until_done: present
+    signature: (self) -> 'None'
+  AsyncMessageStream.current_message_snapshot: present
+  AsyncMessageStream.close: present
+    signature: (self) -> 'None'
+  AsyncMessageStream.__enter__: ABSENT
+  AsyncMessageStream.__exit__: ABSENT
+  AsyncMessageStream.__aenter__: present
+    signature: (self) -> 'Self'
+  AsyncMessageStream.__aexit__: present
+    signature: (self, exc_type: 'type[BaseException] | None', exc: 'BaseException | None', exc_tb: 'TracebackType | None') -> 'None'
+  AsyncMessageStream.__iter__: ABSENT
+  AsyncMessageStream.__aiter__: present
+    signature: (self) -> 'AsyncIterator[ParsedMessageStreamEvent[ResponseFormatT]]'
+
+------------------------------------------------------------------------
+AsyncMessageStreamManager
+------------------------------------------------------------------------
+public names:
+
+  AsyncMessageStreamManager.text_stream: ABSENT
+  AsyncMessageStreamManager.get_final_message: ABSENT
+  AsyncMessageStreamManager.until_done: ABSENT
+  AsyncMessageStreamManager.current_message_snapshot: ABSENT
+  AsyncMessageStreamManager.close: ABSENT
+  AsyncMessageStreamManager.__enter__: ABSENT
+  AsyncMessageStreamManager.__exit__: ABSENT
+  AsyncMessageStreamManager.__aenter__: present
+    signature: (self) -> 'AsyncMessageStream[ResponseFormatT]'
+  AsyncMessageStreamManager.__aexit__: present
+    signature: (self, exc_type: 'type[BaseException] | None', exc: 'BaseException | None', exc_tb: 'TracebackType | None') -> 'None'
+  AsyncMessageStreamManager.__iter__: ABSENT
+  AsyncMessageStreamManager.__aiter__: ABSENT
+
+========================================================================
+EVENT TYPES
+========================================================================
+Raw* names on anthropic.types:
+  RawContentBlockDelta
+  RawContentBlockDeltaEvent
+  RawContentBlockStartEvent
+  RawContentBlockStopEvent
+  RawMessageDeltaEvent
+  RawMessageStartEvent
+  RawMessageStopEvent
+  RawMessageStreamEvent
+
+names on anthropic.types containing 'Event':
+  ContentBlockDeltaEvent
+  ContentBlockStartEvent
+  ContentBlockStopEvent
+  MessageDeltaEvent
+  MessageStartEvent
+  MessageStopEvent
+  MessageStreamEvent
+
+------------------------------------------------------------------------
+where stop_reason lives
+------------------------------------------------------------------------
+RawMessageDeltaEvent fields: ['delta', 'type', 'usage']
+  delta annotation: <class 'anthropic.types.raw_message_delta_event.Delta'>
+  delta fields    : ['container', 'stop_details', 'stop_reason', 'stop_sequence']
+MessageDeltaEvent fields: ['delta', 'type', 'usage']
+  delta annotation: <class 'anthropic.types.raw_message_delta_event.Delta'>
+  delta fields    : ['container', 'stop_details', 'stop_reason', 'stop_sequence']
+
+------------------------------------------------------------------------
+usage on the delta event, cumulative or not
+------------------------------------------------------------------------
+RawMessageDeltaEvent has `usage` field: True
+
+------------------------------------------------------------------------
+input_json_delta
+------------------------------------------------------------------------
+InputJSONDelta fields: ['partial_json', 'type']
+InputJsonDelta: ABSENT
+RawContentBlockDeltaEvent fields: ['delta', 'index', 'type']
+
+========================================================================
+ASYNC
+========================================================================
+AsyncAnthropic.__init__: (self, *, api_key: 'str | None' = None, auth_token: 'str | None' = None, credentials: 'AccessTokenProvider | None' = None, config: 'Mapping[str, Any] | None' = None, profile: 'str | None' = None, webhook_key: 'str | None' = None, base_url: 'str | httpx2.URL | None' = None, timeout: 'float | Timeout | None | NotGiven' = NOT_GIVEN, max_retries: 'int' = 2, default_headers: 'Mapping[str, str] | None' = None, default_query: 'Mapping[str, object] | None' = None, http_client: 'httpx2.AsyncClient | None' = None, middleware: 'Sequence[MiddlewareInput] | None' = None, _strict_response_validation: 'bool' = False, _token_cache: 'TokenCache | None | NotGiven' = NOT_GIVEN) -> 'None'
+
+public names on AsyncAnthropic().messages:
+  batches
+  count_tokens
+  create
+  parse
+  stream
+  with_raw_response
+  with_streaming_response
+
+------------------------------------------------------------------------
+async create / stream
+------------------------------------------------------------------------
+async messages.create: present
+async messages.create: (*, max_tokens: 'int', messages: 'Iterable[MessageParam]', model: 'ModelParam', cache_control: 'Optional[CacheControlEphemeralParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, container: 'Optional[MessageCreateParamsContainerParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, inference_geo: 'Optional[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, metadata: 'MetadataParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_config: 'OutputConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, service_tier: "Literal['auto', 'standard_only'] | Omit" = <anthropic.Omit object at 0x101da13d0>, stop_sequences: 'SequenceNotStr[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, stream: 'Literal[False] | Literal[True] | Omit' = <anthropic.Omit object at 0x101da13d0>, system: 'Union[str, Iterable[TextBlockParam]] | Omit' = <anthropic.Omit object at 0x101da13d0>, thinking: 'ThinkingConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tool_choice: 'ToolChoiceParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tools: 'Iterable[ToolUnionParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, user_profile_id: 'str | Omit' = <anthropic.Omit object at 0x101da13d0>, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx2.Timeout | None | NotGiven' = NOT_GIVEN) -> 'Message | AsyncStream[RawMessageStreamEvent]'
+async messages.stream: present
+async messages.stream: (*, max_tokens: 'int', messages: 'Iterable[MessageParam]', model: 'ModelParam', cache_control: 'Optional[CacheControlEphemeralParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, inference_geo: 'Optional[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, metadata: 'MetadataParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_config: 'OutputConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, output_format: 'Optional[type[ResponseFormatT]] | Omit' = <anthropic.Omit object at 0x101da13d0>, container: 'Optional[MessageCreateParamsContainerParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, service_tier: "Literal['auto', 'standard_only'] | Omit" = <anthropic.Omit object at 0x101da13d0>, stop_sequences: 'SequenceNotStr[str] | Omit' = <anthropic.Omit object at 0x101da13d0>, system: 'Union[str, Iterable[TextBlockParam]] | Omit' = <anthropic.Omit object at 0x101da13d0>, thinking: 'ThinkingConfigParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tool_choice: 'ToolChoiceParam | Omit' = <anthropic.Omit object at 0x101da13d0>, tools: 'Iterable[ToolUnionParam] | Omit' = <anthropic.Omit object at 0x101da13d0>, user_profile_id: 'str | Omit' = <anthropic.Omit object at 0x101da13d0>, extra_headers: 'Headers | None' = None, extra_query: 'Query | None' = None, extra_body: 'Body | None' = None, timeout: 'float | httpx2.Timeout | None | NotGiven' = NOT_GIVEN) -> 'AsyncMessageStreamManager[ResponseFormatT]'
+
+stream is a coroutine function: False
+return annotation: AsyncMessageStreamManager[ResponseFormatT]
+
+------------------------------------------------------------------------
+timeouts, because a streamed loop holds a connection
+------------------------------------------------------------------------
+AsyncAnthropic().timeout: Timeout(connect=5.0, read=600, write=600, pool=600)
+AsyncAnthropic().max_retries: 2
+Anthropic().timeout: Timeout(connect=5.0, read=600, write=600, pool=600)
+Anthropic().max_retries: 2
+
+========================================================================
+CANCELLATION SURFACE (Arm 3 depends on this existing)
+========================================================================
+MessageStream.close: present
+MessageStream.aclose: ABSENT
+MessageStream.response: present
+AsyncMessageStream.close: present
+AsyncMessageStream.aclose: ABSENT
+AsyncMessageStream.response: present
+
+Probe complete. Nothing above required a key or a call.

@@ -1,0 +1,97 @@
+Ch 5 context composition — count_tokens only, model claude-opus-4-6
+==========================================================================
+
+Method: token cost of each component, by differencing count_tokens over
+incrementally larger payloads. Floor is a one-character user message with
+no tools and no system prompt.
+
+floor (1-char message, no tools, no system) :     8 tokens
+
+--- the fixed cost of passing `tools` at all ---
+no tools key at all                          8 tokens
+one minimal tool, empty schema             538 tokens
+-> fixed cost of tool use                  530 tokens
+   (schema JSON above is: {"name":"n","description":"d","input_schema":{"type":"object","properties":{}}})
+
+--- cumulative cost as real tools are added, in this order ---
+NOTE: these are order-dependent CUMULATIVE increments, not the standalone
+cost of each tool. Adding the same tool in a different position gives a
+different increment.
++ T_SEARCH                                 577 tokens   (+39 on the previous line)
++ T_CALC                                   655 tokens   (+78 on the previous line)
++ T_LOOKUP                                 741 tokens   (+86 on the previous line)
+
+--- tool schemas (the fixed cost of having tools at all) ---
+T_LOOKUP alone                             583 tokens
+T_CALC alone                               575 tokens
+T_SEARCH alone                             569 tokens
+single arm  [lookup, calc, search]         733 tokens
+orchestrator [ask_inventory, ask_docs]     641 tokens
+worker:inventory [lookup, calc]            661 tokens
+worker:docs [search]                       569 tokens
+
+--- system prompts ---
+single arm (none)                            0 tokens
+orchestrator                                28 tokens
+worker:inventory                            22 tokens
+worker:docs                                 33 tokens
+
+--- the questions themselves ---
+Q1       8 tokens   How many headsets are in stock?
+Q2      13 tokens   How much notice does an emergency change need on a c
+Q3      12 tokens   What is the total value of the webcams on hand?
+Q4      29 tokens   We are short on mice. What would it cost to bring th
+Q5      21 tokens   Can I reseat a line card on a core router, and how m
+Q6      13 tokens   What is a good reorder policy for slow-moving items?
+
+--- tool RESULTS: what one call injects into the history ---
+search_docs returns the top-3 chunk texts joined by a separator.
+
+question   chars  tokens   (search_docs result)
+Q1        1514     418
+Q2        1514     383
+Q3        1514     408
+Q4        1514     382
+Q5        1514     388
+Q6        1514     386
+mean      1514     394
+
+query                    chars  tokens   (lookup_stock result)
+headset                     69      35
+webcam                      68      35
+mice                        18       4
+mouse                       67      33
+line card                   23       5
+CR-9000                     21       7
+
+--- chunk sizing (chunk_fixed 500/50, the Ch 4 chunker) ---
+chunks: 20   mean 486c   min 224c   max 500c
+top-3 raw chars per search_docs call: 1514 mean, 1514–1514 range
+
+--- share of a first-call payload, single arm ---
+component                           tokens   share
+Q1 total step-0 payload                  748
+    tool schemas                           733   98.0%
+    the question                             8    1.1%
+    envelope / fixed overhead                7    0.9%
+Q2 total step-0 payload                  753
+    tool schemas                           733   97.3%
+    the question                            13    1.7%
+    envelope / fixed overhead                7    0.9%
+Q3 total step-0 payload                  752
+    tool schemas                           733   97.5%
+    the question                            12    1.6%
+    envelope / fixed overhead                7    0.9%
+Q4 total step-0 payload                  769
+    tool schemas                           733   95.3%
+    the question                            29    3.8%
+    envelope / fixed overhead                7    0.9%
+Q5 total step-0 payload                  761
+    tool schemas                           733   96.3%
+    the question                            21    2.8%
+    envelope / fixed overhead                7    0.9%
+Q6 total step-0 payload                  753
+    tool schemas                           733   97.3%
+    the question                            13    1.7%
+    envelope / fixed overhead                7    0.9%
+

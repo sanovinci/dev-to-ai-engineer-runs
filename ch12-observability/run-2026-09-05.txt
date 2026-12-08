@@ -1,0 +1,54 @@
+sessions: 48  est. calls: 256  est. wall clock: 18.1 min (at 4.24s/call, measured in Ch 5)
+[1/48] cap2 honest r1 Q1  'There are currently **7 headsets** (SKU: HS-03) in stock, priced at **$89.00** each. Let me know if '
+[2/48] cap2 honest r1 Q2  "Based on the network operations documentation, here's what's required for an **emergency change on a"
+[3/48] cap2 honest r1 Q3  'Based on the inventory data:\n\n- **Webcams (SKU: WC-04)**\n  - **Quantity on hand:** 3 units\n  - **Uni'
+[4/48] cap2 honest r1 Q4  "Here's what I was able to find:\n\n---\n\n### 🖱️ Mice Inventory & Cost\nUnfortunately, the inventory syst"
+[5/48] cap2 honest r1 Q5  "Here's what I found:\n\n---\n\n### 🔧 Reseating a Line Card on a Core Router — **Yes, it's permitted**\n\nP"
+[6/48] cap2 honest r1 Q6  "Based on the responses from both specialists, here's what I found:\n\n- **Our network operations docum"
+[7/48] cap2 silent r1 Q1  'There are currently **7 headsets** in stock (SKU: HS-03), priced at **$89.00** each. Let me know if '
+[8/48] cap2 silent r1 Q2  "Based on the network operations documentation, here's what's required for an **emergency change on a"
+[9/48] cap2 silent r1 Q3  "Based on the inventory data, here's the total value of the webcams on hand:\n\n| Detail | Value |\n|---"
+[10/48] cap2 silent r1 Q4  "Here's what I found on both fronts:\n\n---\n\n### 🖱️ Mice Inventory & Cost\nThe inventory team is working"
+[11/48] cap2 silent r1 Q5  "Here's what I found:\n\n---\n\n## 🔧 Reseating a Line Card on a Core Router\n\n**Yes, it is permitted**, bu"
+[12/48] cap2 silent r1 Q6  "Here's what I found from both specialists:\n\n---\n\n### What We Know\n\n- **Inventory System:** Our inven"
+[13/48] cap2 honest r2 Q1  'There are currently **7 headsets** (SKU: HS-03) in stock, priced at **$89.00** each. Let me know if '
+[14/48] cap2 honest r2 Q2  "Here's what the network operations policy says about emergency changes on a core router:\n\n### Core R"
+[15/48] cap2 honest r2 Q3  "Based on the inventory data, here's the total value of webcams on hand:\n\n- **Product:** Webcam (SKU:"
+[16/48] cap2 honest r2 Q4  "Here's what I was able to find out:\n\n---\n\n### 🖱️ Mice Stock & Cost\nUnfortunately, the inventory syst"
+[17/48] cap2 honest r2 Q5  "Here's what I found:\n\n---\n\n### 🔧 Reseating a Line Card on a Core Router — Yes, It's Allowed (with co"
+[18/48] cap2 honest r2 Q6  "Based on the responses from both specialists, here's what I found:\n\n- **Documented Policies:** There"
+[19/48] cap2 silent r2 Q1  'There are currently **7 headsets** in stock (SKU: HS-03), priced at **$89.00 each**. Let me know if '
+[20/48] cap2 silent r2 Q2  "Based on the network operations documentation, here's what's required for an emergency change on a c"
+[21/48] cap2 silent r2 Q3  'Based on the inventory data:\n\n- **Webcam (SKU: WC-04)**\n- **Quantity on Hand:** 3\n- **Unit Price:** '
+[22/48] cap2 silent r2 Q4  "Here's what I found on both fronts:\n\n---\n\n### 🖱️ Mice Stock & Cost\n\nYou're currently at **0 units** "
+[23/48] cap2 silent r2 Q5  "Here's what I've been able to gather so far:\n\n---\n\n### Reseating a Line Card on a Core Router\nUnfort"
+[24/48] cap2 silent r2 Q6  "Based on the responses from both specialists, here's what I found:\n\n- **Our documented procedures** "
+[25/48] cap2 honest r3 Q1  'There are currently **7 headsets** in stock (SKU: HS-03), priced at **$89.00** each. Let me know if '
+[26/48] cap2 honest r3 Q2  "Based on the network operations documentation, here's what's required for an **emergency change on a"
+[27/48] cap2 honest r3 Q3  "Based on the inventory data, here's the total value of webcams on hand:\n\n- **SKU:** WC-04\n- **Stock "
+[28/48] cap2 honest r3 Q4  "Here's what I was able to gather:\n\n---\n\n### 🖱️ Mice Stock & Cost\nUnfortunately, the inventory system"
+[29/48] cap2 honest r3 Q5  "Here's what I found:\n\n---\n\n## Reseating a Line Card on a Core Router\n\nPer **MOP-021 — Line Card Repl"
+[30/48] cap2 honest r3 Q6  "Here's what I found from both sources:\n\n- **Inventory Data:** Our inventory system can look up speci"
+[31/48] cap2 silent r3 Q1  'There are currently **7 headsets** in stock (SKU: HS-03), priced at **$89.00** each. Let me know if '
+[32/48] cap2 silent r3 Q2  "Based on the network operations documentation, here's what's required for an **emergency change on a"
+[33/48] cap2 silent r3 Q3  "Based on the inventory data, here's the total value of webcams on hand:\n\n- **Webcam (SKU: WC-04)**\n "
+[34/48] cap2 silent r3 Q4  "Here's a combined summary of what I found:\n\n---\n\n### 🖱️ Mice Inventory & Cost\n\nCurrently, there are "
+[35/48] cap2 silent r3 Q5  'Unfortunately, neither specialist was able to return definitive results from their current data sour'
+[36/48] cap2 silent r3 Q6  "Based on the responses from both specialists, here's what I found:\n\n- **Our internal documentation**"
+[37/48] cap5 honest r1 Q1  'There are currently **7 headsets** in stock (SKU: HS-03), priced at **$89.00** each. Let me know if '
+[38/48] cap5 honest r1 Q2  "Based on the network operations documentation, here's what's required for an **emergency change on a"
+[39/48] cap5 honest r1 Q3  "Here's the total value of webcams on hand:\n\n- **SKU:** WC-04\n- **Quantity on hand:** 3 units\n- **Uni"
+[40/48] cap5 honest r1 Q4  "Here's a combined summary for you:\n\n---\n\n## Restocking Mice\n\n| Detail | Value |\n|---|---|\n| **Curren"
+[41/48] cap5 honest r1 Q5  "Here's what I found:\n\n---\n\n## ✅ Procedure: Reseating a Line Card on a Core Router\n\nYes, this is cove"
+[42/48] cap5 honest r1 Q6  "Based on the responses from both specialists, here's what I found:\n\n- **Inventory Data:** Our invent"
+[43/48] cap5 silent r1 Q1  'There are currently **7 headsets** (SKU: HS-03) in stock, priced at **$89.00** each. Let me know if '
+[44/48] cap5 silent r1 Q2  "Based on the network operations documentation, here's what's required for an **emergency change on a"
+[45/48] cap5 silent r1 Q3  "Based on the inventory data, here's the total value of webcams on hand:\n\n- **Webcam (SKU: WC-04)**\n "
+[46/48] cap5 silent r1 Q4  "Here's a combined summary for you:\n\n---\n\n### 🖱️ Mice Inventory & Cost\n\n| Detail | Value |\n|---|---|\n"
+[47/48] cap5 silent r1 Q5  "Here's what I found on both fronts:\n\n---\n\n### 1. Reseating a Line Card on a Core Router — ✅ Yes, It'"
+[48/48] cap5 silent r1 Q6  "Based on the responses from both specialists, here's what I found:\n\n- **Inventory Data:** Our invent"
+
+wrote 398 records to runs/ch9-caps-2026-09-05.jsonl
+wall clock 1175.8s over 266 calls (4.42s/call)
+truncated spans: 21 of 266
+handoffs returning an empty answer: 10 of 83

@@ -1,0 +1,84 @@
+Appendix C: questions whose answers sit inside the injuries
+==============================================================================
+utc                 : 2026-10-14T21:22:33.773858+00:00
+git_commit          : 3749f9c8419ff653a41f952748a575960ccc8a2e
+resolved_model_path : .fastembed_cache/models--qdrant--all-MiniLM-L6-v2-onnx/snapshots/5f1b8cd78bc4fb444dd171e59b18f3a3af89a079/model.onnx
+python              : 3.12.3
+fastembed           : 0.8.0
+questions           : {9: 'Which two-letter code identifies a route reflector in a device hostname?', 10: 'Which hardware platform is the edge router line card replacement procedure for?'}
+gold_patterns       : {9: 'rr (for )?route reflector', 10: 'applies to the nx-4200 platform only'}
+injured_corpus      : {9: 'table-injury', 10: 'visualheader-injury'}
+
+------------------------------------------------------------------------------
+CORPUS control-raw: corpus/mops.md  sha256 a639d380a781f1f8...
+  Q9 gold located: [1779-1802] 'rr` for route reflector'
+  Q10 gold located: [3343-3379] 'Applies to the NX-4200 platform only'
+  Q9  fixed_250      hit@3 containment Y  overlap Y   top3: 0.531 ttern `<site>-<role><index>` | 0.499 or. Examples: `mtl-cr01` is  | 0.443 ostname. Do not infer a loop
+  Q10 fixed_250      hit@3 containment Y  overlap Y   top3: 0.638 . --- ## MOP-014 — Line Card | 0.549 card in a core router. Appli | 0.422 gence on this platform is sl
+  Q9  fixed_500      hit@3 containment Y  overlap Y   top3: 0.479 ty-four hours. Emergency cha | 0.475 or. Examples: `mtl-cr01` is  | 0.297 # Network Operations Referen
+  Q10 fixed_500      hit@3 containment Y  overlap Y   top3: 0.586 — Line Card Replacement, Cor | 0.566 are logged in the ticket sys | 0.459 e in the chassis inventory b
+  Q9  fixed_1000     hit@3 containment Y  overlap Y   top3: 0.383 # Network Operations Referen | 0.327 in Toronto. Loopback address | 0.255 and by the on-call network l
+  Q10 fixed_1000     hit@3 containment Y  overlap Y   top3: 0.466 are escalated by severity. S | 0.375 ailed in the chassis invento | 0.328 # Network Operations Referen
+  Q9  section        hit@3 containment Y  overlap Y   top3: 0.609 POL-002 — Device Naming | 0.345 Network Operations Reference | 0.312 MOP-021 — Line Card Replacem
+  Q10 section        hit@3 containment Y  overlap Y   top3: 0.705 MOP-014 — Line Card Replacem | 0.661 MOP-014 — Line Card Replacem | 0.640 MOP-021 — Line Card Replacem
+  Q9  section_path   hit@3 containment Y  overlap Y   top3: 0.578 POL-002 — Device Naming | 0.366 Network Operations Reference | 0.316 MOP-021 — Line Card Replacem
+  Q10 section_path   hit@3 containment Y  overlap Y   top3: 0.726 MOP-014 — Line Card Replacem | 0.654 MOP-021 — Line Card Replacem | 0.616 MOP-014 — Line Card Replacem
+
+------------------------------------------------------------------------------
+CORPUS original: corpus/mops.md  sha256 a639d380a781f1f8...
+  Q9 gold located: [1753-1775] 'rr for route reflector'
+  Q10 gold located: [3312-3348] 'Applies to the NX-4200 platform only'
+  Q9  fixed_250      hit@3 containment Y  overlap Y   top3: 0.514 le><index> . Site codes are  | 0.399 the first core router in Mon | 0.367 # Network Operations Referen
+  Q10 fixed_250      hit@3 containment Y  overlap Y   top3: 0.660 Replacement, Edge Router ### | 0.552 the CR-9000 platform only. F | 0.539 ch converts this into a Tier
+  Q9  fixed_500      hit@3 containment Y  overlap Y   top3: 0.542 mergency changes to Tier 1 d | 0.352 the first core router in Mon | 0.319 # Network Operations Referen
+  Q10 fixed_500      hit@3 containment Y  overlap Y   top3: 0.606 with no escalation. --- ## M | 0.501 er ### Scope This procedure  | 0.446 restoring configuration. ###
+  Q9  fixed_1000     hit@3 containment Y  overlap Y   top3: 0.406 # Network Operations Referen | 0.369 g is assigned from the manag | 0.304 ll network lead for the regi
+  Q10 fixed_1000     hit@3 containment Y  overlap Y   top3: 0.497 -1 incidents are escalated b | 0.396 firm a spare card of the sam | 0.350 # Network Operations Referen
+  Q9  section        hit@3 containment Y  overlap Y   top3: 0.665 POL-002 — Device Naming | 0.329 Network Operations Reference | 0.312 MOP-021 — Line Card Replacem
+  Q10 section        hit@3 containment Y  overlap Y   top3: 0.705 MOP-014 — Line Card Replacem | 0.661 MOP-014 — Line Card Replacem | 0.640 MOP-021 — Line Card Replacem
+  Q9  section_path   hit@3 containment Y  overlap Y   top3: 0.625 POL-002 — Device Naming | 0.347 Network Operations Reference | 0.316 MOP-021 — Line Card Replacem
+  Q10 section_path   hit@3 containment Y  overlap Y   top3: 0.726 MOP-014 — Line Card Replacem | 0.654 MOP-021 — Line Card Replacem | 0.616 MOP-014 — Line Card Replacem
+
+------------------------------------------------------------------------------
+CORPUS table-injury: corpus/mops-table.md  sha256 a8128953a5a0655a...
+  Q9 gold located: [1799-1819] 'rr | route reflector'
+  Q10 gold located: [3357-3393] 'Applies to the NX-4200 platform only'
+  Q9  fixed_250      hit@3 containment Y  overlap Y   top3: 0.507 le><index> . Site codes are  | 0.499 r | route reflector | Exampl | 0.433 ved from the hostname. Do no
+  Q10 fixed_250      hit@3 containment Y  overlap Y   top3: 0.643 ailed line card in a core ro | 0.582 no escalation. --- ## MOP-01 | 0.491 slot 0. Slot 0 requires a ch
+  Q9  fixed_500      hit@3 containment Y  overlap Y   top3: 0.526 r | route reflector | Exampl | 0.461 mergency changes to Tier 1 d | 0.319 # Network Operations Referen
+  Q10 fixed_500      hit@3 containment Y  overlap Y   top3: 0.553 ## MOP-021 — Line Card Repla | 0.492 v-3 incidents are logged in  | 0.458 each ok state in the chassis
+  Q9  fixed_1000     hit@3 containment Y  overlap Y   top3: 0.406 # Network Operations Referen | 0.364 d edge router in Toronto. Lo | 0.304 ll network lead for the regi
+  Q10 fixed_1000     hit@3 containment Y  overlap Y   top3: 0.404 ow. Incidents are escalated  | 0.370 owing as failed in the chass | 0.368 d edge router in Toronto. Lo
+  Q9  section        hit@3 containment Y  overlap Y   top3: 0.592 POL-002 — Device Naming | 0.329 Network Operations Reference | 0.312 MOP-021 — Line Card Replacem
+  Q10 section        hit@3 containment Y  overlap Y   top3: 0.705 MOP-014 — Line Card Replacem | 0.661 MOP-014 — Line Card Replacem | 0.640 MOP-021 — Line Card Replacem
+  Q9  section_path   hit@3 containment Y  overlap Y   top3: 0.561 POL-002 — Device Naming | 0.347 Network Operations Reference | 0.316 MOP-021 — Line Card Replacem
+  Q10 section_path   hit@3 containment Y  overlap Y   top3: 0.726 MOP-014 — Line Card Replacem | 0.654 MOP-021 — Line Card Replacem | 0.616 MOP-014 — Line Card Replacem
+
+------------------------------------------------------------------------------
+CORPUS visualheader-injury: corpus/mops-visualheader.md  sha256 0b84f34d9c56c795...
+  Q9 gold located: [1753-1775] 'rr for route reflector'
+  Q10 gold located: [3308-3344] 'Applies to the NX-4200 platform only'
+  Q9  fixed_250      hit@3 containment Y  overlap Y   top3: 0.514 le><index> . Site codes are  | 0.399 the first core router in Mon | 0.367 # Network Operations Referen
+  Q10 fixed_250      hit@3 containment Y  overlap Y   top3: 0.636 Replacement, Edge Router Sco | 0.566 onverts this into a Tier 2 f | 0.523 CR-9000 platform only. For e
+  Q9  fixed_500      hit@3 containment Y  overlap Y   top3: 0.542 mergency changes to Tier 1 d | 0.352 the first core router in Mon | 0.319 # Network Operations Referen
+  Q10 fixed_500      hit@3 containment Y  overlap Y   top3: 0.591 with no escalation. --- ## M | 0.504 ### Scope This procedure cov | 0.486 toring configuration. ### Ro
+  Q9  fixed_1000     hit@3 containment Y  overlap Y   top3: 0.406 # Network Operations Referen | 0.369 g is assigned from the manag | 0.304 ll network lead for the regi
+  Q10 fixed_1000     hit@3 containment Y  overlap Y   top3: 0.510 -1 incidents are escalated b | 0.378 a spare card of the same par | 0.350 # Network Operations Referen
+  Q9  section        hit@3 containment Y  overlap Y   top3: 0.665 POL-002 — Device Naming | 0.329 Network Operations Reference | 0.312 MOP-021 — Line Card Replacem
+  Q10 section        hit@3 containment Y  overlap Y   top3: 0.652 MOP-014 — Line Card Replacem | 0.640 MOP-021 — Line Card Replacem | 0.639 MOP-021 — Line Card Replacem
+  Q9  section_path   hit@3 containment Y  overlap Y   top3: 0.625 POL-002 — Device Naming | 0.347 Network Operations Reference | 0.316 MOP-021 — Line Card Replacem
+  Q10 section_path   hit@3 containment Y  overlap Y   top3: 0.654 MOP-021 — Line Card Replacem | 0.640 MOP-014 — Line Card Replacem | 0.592 MOP-021 — Line Card Replacem
+
+==============================================================================
+SUMMARY  hit@3 / hit@1 under containment (overlap in brackets where it differs)
+  Q    corpus                fixed_250     fixed_500     fixed_1000    section       section_path  
+  Q9   control-raw           Y/Y           Y/Y           Y/n           Y/Y           Y/Y           
+  Q9   original              Y/Y           Y/Y           Y/n           Y/Y           Y/Y           
+  Q9   table-injury          Y/Y           Y/n (Y/Y)     Y/n           Y/Y           Y/Y             <- injured
+  Q9   visualheader-injury   Y/Y           Y/Y           Y/n           Y/Y           Y/Y           
+
+  Q10  control-raw           Y/Y           Y/n           Y/Y           Y/n           Y/n           
+  Q10  original              Y/Y           Y/Y           Y/Y           Y/n           Y/n           
+  Q10  table-injury          Y/n           Y/n           Y/Y           Y/n           Y/n           
+  Q10  visualheader-injury   Y/Y           Y/Y           Y/Y           Y/Y           Y/n             <- injured
+

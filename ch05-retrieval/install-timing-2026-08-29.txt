@@ -1,0 +1,4 @@
+
+[notice] A new release of pip is available: 26.1.2 -> 26.2.1
+[notice] To update, run: pip install --upgrade pip
+pip install "fastembed==0.8.0" numpy  21.84s user 5.42s system 71% cpu 38.294 total

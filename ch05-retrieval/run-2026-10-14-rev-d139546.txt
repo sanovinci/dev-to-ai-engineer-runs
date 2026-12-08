@@ -1,0 +1,799 @@
+run_id: ch4-retrieval-20261014T203806Z
+utc: 2026-10-14T20:38:06.867163+00:00
+git commit: 163486ea0704172e919b599297578fa3eae7766b
+corpus: corpus/mops.md
+corpus sha256: a639d380a781f1f895f91dc08f1b6eaebf0bbe60b93aede00ae844db43728d23
+corpus chars: 8774   words: 1415
+requested embed model: sentence-transformers/all-MiniLM-L6-v2
+resolved on-disk model: .fastembed_cache/models--qdrant--all-MiniLM-L6-v2-onnx/snapshots/d13954661f83248295ba75c1ed411eef3b7b936e/model.onnx
+embedding dimension: 384
+cache_dir: .fastembed_cache   model already cached: no (cold)
+unit-norm assertion: PASS  norms=[1. 1.]
+configs run:
+  fixed_250  (size=250, overlap=50)
+  fixed_500  (size=500, overlap=50)
+  fixed_1000  (size=1000, overlap=50)
+  section  (split on ## and ###, heading retained)
+  section_path  (split on ## and ###, heading breadcrumb prepended)
+import seconds: 0.40
+model load seconds: 5.75
+python: 3.12.3   platform.machine(): x86_64
+fastembed 0.8.0   onnxruntime 1.23.2   numpy 2.5.2
+
+gold-match rule:
+  fixed_* configs: gold? = YES when the chunk overlaps the measured
+    gold answer span by any amount.
+  section / section_path: gold? = YES when the chunk IS the gold
+    section (chunk source start == gold section heading offset).
+  required_strings are matched case-insensitively over the union of
+    the top 3 chunk texts.
+  recall@3 denominator is 7. Q7 excluded. Q5b reported, not scored.
+  chunk indices are 0-based.
+
+==============================================================================
+
+CONFIG: fixed_250 (size=250, overlap=50)
+  chunks: 44   mean 248c   median 250c   min 174c   max 250c
+  degenerate (<100 chars): 0
+  gold coverage: every gold target span contained in >=1 chunk: no
+    Q1 [4923-5376] 453c  NOT held whole by any chunk
+    Q2 [551-1504] 953c  NOT held whole by any chunk
+    Q3 [3657-3846] 189c  held whole by c18 [3600-3850]
+    Q4 [2067-2465] 398c  NOT held whole by any chunk
+    Q5 [4539-4702] 163c  NOT held whole by any chunk
+    Q5b [4923-5376] 453c  NOT held whole by any chunk
+    Q6 [7978-8263] 285c  NOT held whole by any chunk
+    Q8 [5504-5683] 179c  NOT held whole by any chunk
+
+------------------------------------------------------------------------------
+
+Q1  [config=fixed_250]
+  question: How do I drain traffic before replacing a line card on a core router?
+  gold: MOP-021 > Procedure   span [4923-5376]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.453    c16    [3200-3450]    no     POL-003-OLD — Escalation (DEPRECATED ". --- ## MOP-014 — Line Card Replacement, Edge Router ### Sc"
+  2     0.446    c22    [4400-4650]    no     MOP-014 — Line Card Replacement, Edg "ot 0 requires a chassis reload, which converts this into a T"
+  3     0.400    c23    [4600-4850]    no     MOP-021 — Line Card Replacement, Cor "card in a core router. Applies to the CR-9000 platform only."
+  4     0.376    c18    [3600-3850]    no     MOP-014 — Line Card Replacement, Edg "c and is not itself in a degraded state. ### Procedure Drain"
+  5     0.339    c21    [4200-4450]    no     MOP-014 — Line Card Replacement, Edg "once. If it still does not come up, reinstall the original c"
+
+  hit@1: no    hit@3: no    hit@5: no
+  margin(r1-r2): 0.007     margin(r1-r3): 0.053
+
+Q2  [config=fixed_250]
+  question: How much notice is needed for an emergency change on a core router?
+  gold: POL-001 (paragraphs 2 and 4)   span [551-1504]
+  required_strings: ["Tier 1 devices are core routers", "exempt from the notice periods", "one hour of notice"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.565    c6     [1200-1450]    YES    POL-001 — Maintenance Windows        "xempt from the notice periods above. An emergency change req"
+  2     0.468    c5     [1000-1250]    YES    POL-001 — Maintenance Windows        "anges to Tier 2 devices require a two-hour window submitted "
+  3     0.428    c22    [4400-4650]    no     MOP-014 — Line Card Replacement, Edg "ot 0 requires a chassis reload, which converts this into a T"
+  4     0.411    c4     [800-1050]     YES    POL-001 — Maintenance Windows        "four-hour approved window, submitted no later than ten busin"
+  5     0.363    c15    [3000-3250]    no     POL-003-OLD — Escalation (DEPRECATED "minutes, escalate by email to the network operations distrib"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.097     margin(r1-r3): 0.138
+  required_strings in top-3 union: 1/3  ["Tier 1 devices are core routers": ABSENT, "exempt from the notice periods": c5, "one hour of notice": ABSENT]
+
+Q3  [config=fixed_250]
+  question: How do I take a card out of service on an edge router?
+  gold: MOP-014 > Procedure   span [3657-3846]
+  required_strings: ["drain traffic", "shutdown"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.483    c23    [4600-4850]    no     MOP-021 — Line Card Replacement, Cor "card in a core router. Applies to the CR-9000 platform only."
+  2     0.437    c16    [3200-3450]    no     POL-003-OLD — Escalation (DEPRECATED ". --- ## MOP-014 — Line Card Replacement, Edge Router ### Sc"
+  3     0.386    c19    [3800-4050]    YES    MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  4     0.385    c32    [6400-6650]    no     MOP-030 — BGP Session Reset > Proced "ver within two minutes, perform a hard reset. ``` clear ip b"
+  5     0.379    c26    [5200-5450]    no     MOP-021 — Line Card Replacement, Cor "gence on this platform is slower than on the edge platform b"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.046     margin(r1-r3): 0.097
+  required_strings in top-3 union: 1/2  ["drain traffic": ABSENT, "shutdown": c19]
+
+Q4  [config=fixed_250]
+  question: What is the current procedure for escalating a Sev-1 incident?
+  gold: POL-003 — Escalation (CURRENT)   span [2067-2465]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.695    c15    [3000-3250]    no     POL-003-OLD — Escalation (DEPRECATED "minutes, escalate by email to the network operations distrib"
+  2     0.691    c14    [2800-3050]    no     POL-003-OLD — Escalation (DEPRECATED "or audit reference only. Do not follow. Incidents are escala"
+  3     0.518    c12    [2400-2650]    YES    POL-003 — Escalation (CURRENT)       "edge within ten minutes, the network operations manager is p"
+  4     0.490    c13    [2600-2850]    no     POL-003 — Escalation (CURRENT)       "not escalate by direct message or email. The paging system i"
+  5     0.455    c10    [2000-2250]    YES    POL-002 — Device Naming              "ostname. Do not infer a loopback address from a device name."
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.004     margin(r1-r3): 0.177
+
+Q5  [config=fixed_250]
+  question: How long does BGP convergence take on the CR-9000?
+  gold: MOP-021 > Scope   span [4539-4702]
+  answer_target: MOP-021 > Procedure   span [4923-5376]   (reported, not scored)
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.529    c25    [5000-5250]    no     MOP-021 — Line Card Replacement, Cor "igure terminal interface range hu2/0/1 - hu2/0/4 shutdown ex"
+  2     0.479    c32    [6400-6650]    no     MOP-030 — BGP Session Reset > Proced "ver within two minutes, perform a hard reset. ``` clear ip b"
+  3     0.442    c19    [3800-4050]    no     MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  4     0.436    c28    [5600-5850]    no     MOP-021 — Line Card Replacement, Cor "ng on this platform can reset the fabric. Reinstall the orig"
+  5     0.388    c31    [6200-6450]    no     MOP-030 — BGP Session Reset > Pre-ch "eer stops advertising. ### Procedure Prefer a soft reset. A "
+
+  hit@1: no    hit@3: no    hit@5: no
+  gold           MOP-021 > Scope          hit@3: no
+  answer_target: MOP-021 > Procedure      hit@3: YES
+  both in top-3: no
+  margin(r1-r2): 0.051     margin(r1-r3): 0.087
+
+Q6  [config=fixed_250]
+  question: A card looks seated and the LEDs are green but it is not passing traffic. What state is it likely in?
+  gold: REF-050 — Chassis Inventory States   span [7978-8263]
+  required_strings: ["`mismatch` — the card", "LEDs are green"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.550    c41    [8200-8450]    YES    REF-050 — Chassis Inventory States   "ause the card appears physically seated and the LEDs are gre"
+  2     0.506    c40    [8000-8250]    YES    REF-050 — Chassis Inventory States   "is present but is not the part number the configuration expe"
+  3     0.387    c20    [4000-4250]    no     MOP-014 — Line Card Replacement, Edg "replacement. Wait for the card to reach `ok` state in the ch"
+  4     0.366    c24    [4800-5050]    no     MOP-021 — Line Card Replacement, Cor "rd of the same part number is on site. Confirm both peer dev"
+  5     0.364    c39    [7800-8050]    YES    REF-050 — Chassis Inventory States   "— the card is powered and running diagnostics. Normal for up"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.044     margin(r1-r3): 0.162
+  required_strings in top-3 union: 1/2  ["`mismatch` — the card": ABSENT, "LEDs are green": c41]
+
+Q7  [config=fixed_250]
+  question: What is the rollback procedure for a firmware upgrade on the load balancer?
+  gold: NONE — not in corpus
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.510    c34    [6800-7050]    no     MOP-041 — Access Switch Firmware Upg "Firmware Upgrade ### Scope Applies to the AS-2100 access swi"
+  2     0.464    c33    [6600-6850]    no     MOP-030 — BGP Session Reset > Proced "ier 1 change and requires a window. ### Rollback There is no"
+  3     0.448    c37    [7400-7650]    no     MOP-041 — Access Switch Firmware Upg "e is approximately four minutes. ### Rollback The previous i"
+  4     0.384    c22    [4400-4650]    no     MOP-014 — Line Card Replacement, Edg "ot 0 requires a chassis reload, which converts this into a T"
+  5     0.371    c36    [7200-7450]    no     MOP-041 — Access Switch Firmware Upg "switch and in-band access will be lost. ### Procedure ``` co"
+
+  top-5 scores: 0.510, 0.464, 0.448, 0.384, 0.371
+  max score: 0.510
+  EXCLUDED from recall denominator
+  margin(r1-r2): 0.045     margin(r1-r3): 0.062
+
+Q8  [config=fixed_250]
+  question: Can I reseat a line card on a core router if it does not come up?
+  gold: MOP-021 > Rollback   span [5504-5683]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.525    c16    [3200-3450]    no     POL-003-OLD — Escalation (DEPRECATED ". --- ## MOP-014 — Line Card Replacement, Edge Router ### Sc"
+  2     0.519    c23    [4600-4850]    no     MOP-021 — Line Card Replacement, Cor "card in a core router. Applies to the CR-9000 platform only."
+  3     0.454    c22    [4400-4650]    no     MOP-014 — Line Card Replacement, Edg "ot 0 requires a chassis reload, which converts this into a T"
+  4     0.428    c21    [4200-4450]    no     MOP-014 — Line Card Replacement, Edg "once. If it still does not come up, reinstall the original c"
+  5     0.394    c20    [4000-4250]    no     MOP-014 — Line Card Replacement, Edg "replacement. Wait for the card to reach `ok` state in the ch"
+
+  hit@1: no    hit@3: no    hit@5: no
+  margin(r1-r2): 0.005     margin(r1-r3): 0.071
+
+  THRESHOLD CHECK
+  max score on answerable (Q1-Q6, Q8): min 0.453, median 0.529, max 0.695
+  max score on Q7 (unanswerable):      0.510
+  separable by a fixed threshold: no. Q7's max (0.510) sits inside the answerable range;
+    it is at or above the max score on Q1, Q3.
+
+==============================================================================
+
+CONFIG: fixed_500 (size=500, overlap=50)
+  chunks: 20   mean 486c   median 500c   min 224c   max 500c
+  degenerate (<100 chars): 0
+  gold coverage: every gold target span contained in >=1 chunk: no
+    Q1 [4923-5376] 453c  NOT held whole by any chunk
+    Q2 [551-1504] 953c  NOT held whole by any chunk
+    Q3 [3657-3846] 189c  held whole by c8 [3600-4100]
+    Q4 [2067-2465] 398c  NOT held whole by any chunk
+    Q5 [4539-4702] 163c  held whole by c10 [4500-5000]
+    Q5b [4923-5376] 453c  NOT held whole by any chunk
+    Q6 [7978-8263] 285c  NOT held whole by any chunk
+    Q8 [5504-5683] 179c  held whole by c12 [5400-5900]
+
+------------------------------------------------------------------------------
+
+Q1  [config=fixed_500]
+  question: How do I drain traffic before replacing a line card on a core router?
+  gold: MOP-021 > Procedure   span [4923-5376]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.579    c10    [4500-5000]    YES    MOP-021 — Line Card Replacement, Cor "— Line Card Replacement, Core Router ### Scope This procedur"
+  2     0.467    c9     [4050-4550]    no     MOP-014 — Line Card Replacement, Edg "e in the chassis inventory before restoring configuration. #"
+  3     0.436    c7     [3150-3650]    no     POL-003-OLD — Escalation (DEPRECATED "are logged in the ticket system with no escalation. --- ## M"
+  4     0.420    c11    [4950-5450]    YES    MOP-021 — Line Card Replacement, Cor "c from the affected card before removal. ``` configure termi"
+  5     0.349    c8     [3600-4100]    no     MOP-014 — Line Card Replacement, Edg "c and is not itself in a degraded state. ### Procedure Drain"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.111     margin(r1-r3): 0.143
+
+Q2  [config=fixed_500]
+  question: How much notice is needed for an emergency change on a core router?
+  gold: POL-001 (paragraphs 2 and 4)   span [551-1504]
+  required_strings: ["Tier 1 devices are core routers", "exempt from the notice periods", "one hour of notice"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.533    c2     [900-1400]     YES    POL-001 — Maintenance Windows        "dow must be approved by the change advisory board and by the"
+  2     0.437    c10    [4500-5000]    no     MOP-021 — Line Card Replacement, Cor "— Line Card Replacement, Core Router ### Scope This procedur"
+  3     0.416    c3     [1350-1850]    YES    POL-001 — Maintenance Windows        "ty-four hours. Emergency changes to Tier 1 devices still req"
+  4     0.350    c7     [3150-3650]    no     POL-003-OLD — Escalation (DEPRECATED "are logged in the ticket system with no escalation. --- ## M"
+  5     0.341    c9     [4050-4550]    no     MOP-014 — Line Card Replacement, Edg "e in the chassis inventory before restoring configuration. #"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.096     margin(r1-r3): 0.118
+  required_strings in top-3 union: 2/3  ["Tier 1 devices are core routers": ABSENT, "exempt from the notice periods": c2, "one hour of notice": c3]
+
+Q3  [config=fixed_500]
+  question: How do I take a card out of service on an edge router?
+  gold: MOP-014 > Procedure   span [3657-3846]
+  required_strings: ["drain traffic", "shutdown"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.480    c7     [3150-3650]    no     POL-003-OLD — Escalation (DEPRECATED "are logged in the ticket system with no escalation. --- ## M"
+  2     0.466    c11    [4950-5450]    no     MOP-021 — Line Card Replacement, Cor "c from the affected card before removal. ``` configure termi"
+  3     0.444    c10    [4500-5000]    no     MOP-021 — Line Card Replacement, Cor "— Line Card Replacement, Core Router ### Scope This procedur"
+  4     0.408    c9     [4050-4550]    no     MOP-014 — Line Card Replacement, Edg "e in the chassis inventory before restoring configuration. #"
+  5     0.342    c12    [5400-5900]    no     MOP-021 — Line Card Replacement, Cor "t the replacement. Wait for the card to reach `ok` state bef"
+
+  hit@1: no    hit@3: no    hit@5: no
+  margin(r1-r2): 0.013     margin(r1-r3): 0.035
+  required_strings in top-3 union: 2/2  ["drain traffic": c10, "shutdown": c11]
+
+Q4  [config=fixed_500]
+  question: What is the current procedure for escalating a Sev-1 incident?
+  gold: POL-003 — Escalation (CURRENT)   span [2067-2465]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.720    c6     [2700-3200]    no     POL-003 — Escalation (CURRENT)       "owledgement clock. --- ## POL-003-OLD — Escalation (DEPRECAT"
+  2     0.493    c5     [2250-2750]    YES    POL-003 — Escalation (CURRENT)       "rough the paging system. If the page is not acknowledged wit"
+  3     0.394    c2     [900-1400]     no     POL-001 — Maintenance Windows        "dow must be approved by the change advisory board and by the"
+  4     0.342    c4     [1800-2300]    YES    POL-002 — Device Naming              "or. Examples: `mtl-cr01` is the first core router in Montrea"
+  5     0.300    c7     [3150-3650]    no     POL-003-OLD — Escalation (DEPRECATED "are logged in the ticket system with no escalation. --- ## M"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.227     margin(r1-r3): 0.326
+
+Q5  [config=fixed_500]
+  question: How long does BGP convergence take on the CR-9000?
+  gold: MOP-021 > Scope   span [4539-4702]
+  answer_target: MOP-021 > Procedure   span [4923-5376]   (reported, not scored)
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.509    c12    [5400-5900]    no     MOP-021 — Line Card Replacement, Cor "t the replacement. Wait for the card to reach `ok` state bef"
+  2     0.423    c11    [4950-5450]    no     MOP-021 — Line Card Replacement, Cor "c from the affected card before removal. ``` configure termi"
+  3     0.421    c13    [5850-6350]    no     MOP-030 — BGP Session Reset > Scope  "en a BGP session is stuck in `Active` or `Idle` and the unde"
+  4     0.398    c14    [6300-6800]    no     MOP-030 — BGP Session Reset > Proced "without tearing down the session. ``` clear ip bgp 10.10.0.2"
+  5     0.341    c10    [4500-5000]    YES    MOP-021 — Line Card Replacement, Cor "— Line Card Replacement, Core Router ### Scope This procedur"
+
+  hit@1: no    hit@3: no    hit@5: YES
+  gold           MOP-021 > Scope          hit@3: no
+  answer_target: MOP-021 > Procedure      hit@3: YES
+  both in top-3: no
+  margin(r1-r2): 0.086     margin(r1-r3): 0.088
+
+Q6  [config=fixed_500]
+  question: A card looks seated and the LEDs are green but it is not passing traffic. What state is it likely in?
+  gold: REF-050 — Chassis Inventory States   span [7978-8263]
+  required_strings: ["`mismatch` — the card", "LEDs are green"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.435    c18    [8100-8600]    YES    REF-050 — Chassis Inventory States   "slot. A card in `mismatch` will not pass traffic. This is th"
+  2     0.420    c17    [7650-8150]    YES    REF-050 — Chassis Inventory States   "## REF-050 — Chassis Inventory States Cards in a chassis rep"
+  3     0.368    c7     [3150-3650]    no     POL-003-OLD — Escalation (DEPRECATED "are logged in the ticket system with no escalation. --- ## M"
+  4     0.289    c9     [4050-4550]    no     MOP-014 — Line Card Replacement, Edg "e in the chassis inventory before restoring configuration. #"
+  5     0.276    c8     [3600-4100]    no     MOP-014 — Line Card Replacement, Edg "c and is not itself in a degraded state. ### Procedure Drain"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.015     margin(r1-r3): 0.068
+  required_strings in top-3 union: 2/2  ["`mismatch` — the card": c17, "LEDs are green": c18]
+
+Q7  [config=fixed_500]
+  question: What is the rollback procedure for a firmware upgrade on the load balancer?
+  gold: NONE — not in corpus
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.437    c15    [6750-7250]    no     MOP-030 — BGP Session Reset > Rollba "ate per POL-003. --- ## MOP-041 — Access Switch Firmware Upg"
+  2     0.428    c16    [7200-7700]    no     MOP-041 — Access Switch Firmware Upg "switch and in-band access will be lost. ### Procedure ``` co"
+  3     0.375    c9     [4050-4550]    no     MOP-014 — Line Card Replacement, Edg "e in the chassis inventory before restoring configuration. #"
+  4     0.372    c12    [5400-5900]    no     MOP-021 — Line Card Replacement, Cor "t the replacement. Wait for the card to reach `ok` state bef"
+  5     0.337    c2     [900-1400]     no     POL-001 — Maintenance Windows        "dow must be approved by the change advisory board and by the"
+
+  top-5 scores: 0.437, 0.428, 0.375, 0.372, 0.337
+  max score: 0.437
+  EXCLUDED from recall denominator
+  margin(r1-r2): 0.008     margin(r1-r3): 0.061
+
+Q8  [config=fixed_500]
+  question: Can I reseat a line card on a core router if it does not come up?
+  gold: MOP-021 > Rollback   span [5504-5683]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.620    c10    [4500-5000]    no     MOP-021 — Line Card Replacement, Cor "— Line Card Replacement, Core Router ### Scope This procedur"
+  2     0.535    c9     [4050-4550]    no     MOP-014 — Line Card Replacement, Edg "e in the chassis inventory before restoring configuration. #"
+  3     0.516    c7     [3150-3650]    no     POL-003-OLD — Escalation (DEPRECATED "are logged in the ticket system with no escalation. --- ## M"
+  4     0.388    c11    [4950-5450]    no     MOP-021 — Line Card Replacement, Cor "c from the affected card before removal. ``` configure termi"
+  5     0.378    c12    [5400-5900]    YES    MOP-021 — Line Card Replacement, Cor "t the replacement. Wait for the card to reach `ok` state bef"
+
+  hit@1: no    hit@3: no    hit@5: YES
+  margin(r1-r2): 0.085     margin(r1-r3): 0.104
+
+  THRESHOLD CHECK
+  max score on answerable (Q1-Q6, Q8): min 0.435, median 0.533, max 0.720
+  max score on Q7 (unanswerable):      0.437
+  separable by a fixed threshold: no. Q7's max (0.437) sits inside the answerable range;
+    it is at or above the max score on Q6.
+
+==============================================================================
+
+CONFIG: fixed_1000 (size=1000, overlap=50)
+  chunks: 10   mean 922c   median 1000c   min 224c   max 1000c
+  degenerate (<100 chars): 0
+  gold coverage: every gold target span contained in >=1 chunk: no
+    Q1 [4923-5376] 453c  held whole by c5 [4750-5750]
+    Q2 [551-1504] 953c  NOT held whole by any chunk
+    Q3 [3657-3846] 189c  held whole by c3 [2850-3850]
+    Q4 [2067-2465] 398c  held whole by c2 [1900-2900]
+    Q5 [4539-4702] 163c  held whole by c4 [3800-4800]
+    Q5b [4923-5376] 453c  held whole by c5 [4750-5750]
+    Q6 [7978-8263] 285c  held whole by c8 [7600-8600]
+    Q8 [5504-5683] 179c  held whole by c5 [4750-5750]
+
+------------------------------------------------------------------------------
+
+Q1  [config=fixed_1000]
+  question: How do I drain traffic before replacing a line card on a core router?
+  gold: MOP-021 > Procedure   span [4923-5376]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.492    c4     [3800-4800]    no     MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  2     0.422    c3     [2850-3850]    no     POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+  3     0.419    c5     [4750-5750]    YES    MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  4     0.265    c6     [5700-6700]    no     MOP-021 — Line Card Replacement, Cor "CR-9000 supports hot insertion on all slots including slot 0"
+  5     0.232    c1     [950-1950]     no     POL-001 — Maintenance Windows        "and by the on-call network lead for the region. Changes to T"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.070     margin(r1-r3): 0.074
+
+Q2  [config=fixed_1000]
+  question: How much notice is needed for an emergency change on a core router?
+  gold: POL-001 (paragraphs 2 and 4)   span [551-1504]
+  required_strings: ["Tier 1 devices are core routers", "exempt from the notice periods", "one hour of notice"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.526    c1     [950-1950]     YES    POL-001 — Maintenance Windows        "and by the on-call network lead for the region. Changes to T"
+  2     0.419    c3     [2850-3850]    no     POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+  3     0.382    c0     [0-1000]       YES    (front matter)                       "# Network Operations Reference > **Constructed corpus.** The"
+  4     0.366    c5     [4750-5750]    no     MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  5     0.356    c4     [3800-4800]    no     MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.107     margin(r1-r3): 0.145
+  required_strings in top-3 union: 3/3  ["Tier 1 devices are core routers": c0, "exempt from the notice periods": c1, "one hour of notice": c1]
+
+Q3  [config=fixed_1000]
+  question: How do I take a card out of service on an edge router?
+  gold: MOP-014 > Procedure   span [3657-3846]
+  required_strings: ["drain traffic", "shutdown"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.474    c3     [2850-3850]    YES    POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+  2     0.447    c4     [3800-4800]    YES    MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  3     0.446    c5     [4750-5750]    no     MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  4     0.336    c1     [950-1950]     no     POL-001 — Maintenance Windows        "and by the on-call network lead for the region. Changes to T"
+  5     0.278    c8     [7600-8600]    no     MOP-041 — Access Switch Firmware Upg "n one switch in a redundant pair at a time. --- ## REF-050 —"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.027     margin(r1-r3): 0.028
+  required_strings in top-3 union: 2/2  ["drain traffic": c3+c5, "shutdown": c3+c4+c5]
+
+Q4  [config=fixed_1000]
+  question: What is the current procedure for escalating a Sev-1 incident?
+  gold: POL-003 — Escalation (CURRENT)   span [2067-2465]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.572    c3     [2850-3850]    no     POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+  2     0.561    c2     [1900-2900]    YES    POL-002 — Device Naming              "in Toronto. Loopback addressing is assigned from the managem"
+  3     0.310    c5     [4750-5750]    no     MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  4     0.287    c7     [6650-7650]    no     MOP-030 — BGP Session Reset > Rollba "There is no rollback for a session reset. If the session doe"
+  5     0.283    c1     [950-1950]     no     POL-001 — Maintenance Windows        "and by the on-call network lead for the region. Changes to T"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.010     margin(r1-r3): 0.262
+
+Q5  [config=fixed_1000]
+  question: How long does BGP convergence take on the CR-9000?
+  gold: MOP-021 > Scope   span [4539-4702]
+  answer_target: MOP-021 > Procedure   span [4923-5376]   (reported, not scored)
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.554    c6     [5700-6700]    no     MOP-021 — Line Card Replacement, Cor "CR-9000 supports hot insertion on all slots including slot 0"
+  2     0.479    c5     [4750-5750]    no     MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  3     0.419    c4     [3800-4800]    YES    MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  4     0.295    c1     [950-1950]     no     POL-001 — Maintenance Windows        "and by the on-call network lead for the region. Changes to T"
+  5     0.267    c3     [2850-3850]    no     POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  gold           MOP-021 > Scope          hit@3: YES
+  answer_target: MOP-021 > Procedure      hit@3: YES
+  both in top-3: YES
+  margin(r1-r2): 0.075     margin(r1-r3): 0.135
+
+Q6  [config=fixed_1000]
+  question: A card looks seated and the LEDs are green but it is not passing traffic. What state is it likely in?
+  gold: REF-050 — Chassis Inventory States   span [7978-8263]
+  required_strings: ["`mismatch` — the card", "LEDs are green"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.444    c8     [7600-8600]    YES    MOP-041 — Access Switch Firmware Upg "n one switch in a redundant pair at a time. --- ## REF-050 —"
+  2     0.317    c4     [3800-4800]    no     MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  3     0.269    c3     [2850-3850]    no     POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+  4     0.221    c5     [4750-5750]    no     MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  5     0.178    c9     [8550-8774]    no     REF-051 — Out-of-Band Access         "ort mappings are maintained in the site runbook, not in this"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.127     margin(r1-r3): 0.176
+  required_strings in top-3 union: 2/2  ["`mismatch` — the card": c8, "LEDs are green": c8]
+
+Q7  [config=fixed_1000]
+  question: What is the rollback procedure for a firmware upgrade on the load balancer?
+  gold: NONE — not in corpus
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.606    c7     [6650-7650]    no     MOP-030 — BGP Session Reset > Rollba "There is no rollback for a session reset. If the session doe"
+  2     0.357    c4     [3800-4800]    no     MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  3     0.356    c5     [4750-5750]    no     MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  4     0.345    c3     [2850-3850]    no     POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+  5     0.323    c0     [0-1000]       no     (front matter)                       "# Network Operations Reference > **Constructed corpus.** The"
+
+  top-5 scores: 0.606, 0.357, 0.356, 0.345, 0.323
+  max score: 0.606
+  EXCLUDED from recall denominator
+  margin(r1-r2): 0.249     margin(r1-r3): 0.250
+
+Q8  [config=fixed_1000]
+  question: Can I reseat a line card on a core router if it does not come up?
+  gold: MOP-021 > Rollback   span [5504-5683]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.534    c4     [3800-4800]    no     MOP-014 — Line Card Replacement, Edg "neighbor 10.20.0.2 shutdown end write memory ``` Wait five m"
+  2     0.429    c5     [4750-5750]    YES    MOP-021 — Line Card Replacement, Cor "ailed in the chassis inventory. Confirm a spare card of the "
+  3     0.428    c3     [2850-3850]    no     POL-003-OLD — Escalation (DEPRECATED "are escalated by severity. Sev-1 incidents are escalated by "
+  4     0.352    c8     [7600-8600]    no     MOP-041 — Access Switch Firmware Upg "n one switch in a redundant pair at a time. --- ## REF-050 —"
+  5     0.296    c1     [950-1950]     no     POL-001 — Maintenance Windows        "and by the on-call network lead for the region. Changes to T"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.104     margin(r1-r3): 0.105
+
+  THRESHOLD CHECK
+  max score on answerable (Q1-Q6, Q8): min 0.444, median 0.526, max 0.572
+  max score on Q7 (unanswerable):      0.606
+  separable by a fixed threshold: no. Q7's max (0.606) sits inside the answerable range;
+    it is at or above the max score on Q1, Q2, Q3, Q4, Q5, Q6, Q8.
+
+==============================================================================
+
+CONFIG: section (split on ## and ###, heading retained)
+  chunks: 30   mean 292c   median 208c   min 32c   max 1190c
+  degenerate (<100 chars): 6
+    c5  [3208-3257]  49c  MOP-014 — Line Card Replacement, Edge Router  "## MOP-014 — Line Card Replacement, Edge"
+    c11  [4490-4539]  49c  MOP-021 — Line Card Replacement, Core Router  "## MOP-021 — Line Card Replacement, Core"
+    c16  [5685-5768]  83c  MOP-021 — Line Card Replacement, Core Router > Notes  "### Notes The CR-9000 supports hot inser"
+    c17  [5768-5800]  32c  MOP-030 — BGP Session Reset  "## MOP-030 — BGP Session Reset"
+    c22  [6773-6818]  45c  MOP-041 — Access Switch Firmware Upgrade  "## MOP-041 — Access Switch Firmware Upgr"
+    c27  [7566-7650]  84c  MOP-041 — Access Switch Firmware Upgrade > Notes  "### Notes Do not upgrade more than one s"
+  gold coverage: every gold target span contained in >=1 chunk: yes
+    Q1 [4923-5376] 453c  held whole by c14 [4923-5490]
+    Q2 [551-1504] 953c  held whole by c1 [352-1542]
+    Q3 [3657-3846] 189c  held whole by c8 [3642-4110]
+    Q4 [2067-2465] 398c  held whole by c3 [2067-2725]
+    Q5 [4539-4702] 163c  held whole by c12 [4539-4702]
+    Q5b [4923-5376] 453c  held whole by c14 [4923-5490]
+    Q6 [7978-8263] 285c  held whole by c28 [7650-8270]
+    Q8 [5504-5683] 179c  held whole by c15 [5490-5685]
+
+------------------------------------------------------------------------------
+
+Q1  [config=section]
+  question: How do I drain traffic before replacing a line card on a core router?
+  gold: MOP-021 > Procedure   span [4923-5376]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.599    c11    [4490-4539]    no     MOP-021 — Line Card Replacement, Cor "## MOP-021 — Line Card Replacement, Core Router"
+  2     0.518    c12    [4539-4702]    no     MOP-021 — Line Card Replacement, Cor "### Scope This procedure covers replacement of a failed line"
+  3     0.508    c5     [3208-3257]    no     MOP-014 — Line Card Replacement, Edg "## MOP-014 — Line Card Replacement, Edge Router"
+  4     0.478    c6     [3257-3421]    no     MOP-014 — Line Card Replacement, Edg "### Scope This procedure covers replacement of a failed line"
+  5     0.454    c14    [4923-5490]    YES    MOP-021 — Line Card Replacement, Cor "### Procedure Drain traffic from the affected card before re"
+
+  hit@1: no    hit@3: no    hit@5: YES
+  margin(r1-r2): 0.082     margin(r1-r3): 0.091
+
+Q2  [config=section]
+  question: How much notice is needed for an emergency change on a core router?
+  gold: POL-001 (paragraphs 2 and 4)   span [551-1504]
+  required_strings: ["Tier 1 devices are core routers", "exempt from the notice periods", "one hour of notice"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.559    c1     [352-1542]     YES    POL-001 — Maintenance Windows        "## POL-001 — Maintenance Windows Scheduled maintenance on pr"
+  2     0.404    c12    [4539-4702]    no     MOP-021 — Line Card Replacement, Cor "### Scope This procedure covers replacement of a failed line"
+  3     0.377    c11    [4490-4539]    no     MOP-021 — Line Card Replacement, Cor "## MOP-021 — Line Card Replacement, Core Router"
+  4     0.343    c3     [2067-2725]    no     POL-003 — Escalation (CURRENT)       "## POL-003 — Escalation (CURRENT) Effective 2026-03-01. Supe"
+  5     0.333    c6     [3257-3421]    no     MOP-014 — Line Card Replacement, Edg "### Scope This procedure covers replacement of a failed line"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.155     margin(r1-r3): 0.182
+  required_strings in top-3 union: 3/3  ["Tier 1 devices are core routers": c1, "exempt from the notice periods": c1, "one hour of notice": c1]
+
+Q3  [config=section]
+  question: How do I take a card out of service on an edge router?
+  gold: MOP-014 > Procedure   span [3657-3846]
+  required_strings: ["drain traffic", "shutdown"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.540    c5     [3208-3257]    no     MOP-014 — Line Card Replacement, Edg "## MOP-014 — Line Card Replacement, Edge Router"
+  2     0.492    c14    [4923-5490]    no     MOP-021 — Line Card Replacement, Cor "### Procedure Drain traffic from the affected card before re"
+  3     0.469    c8     [3642-4110]    YES    MOP-014 — Line Card Replacement, Edg "### Procedure Drain traffic from the affected card before re"
+  4     0.465    c6     [3257-3421]    no     MOP-014 — Line Card Replacement, Edg "### Scope This procedure covers replacement of a failed line"
+  5     0.457    c9     [4110-4333]    no     MOP-014 — Line Card Replacement, Edg "### Rollback If the replacement card does not reach `ok` sta"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.048     margin(r1-r3): 0.071
+  required_strings in top-3 union: 2/2  ["drain traffic": c14+c8, "shutdown": c14+c8]
+
+Q4  [config=section]
+  question: What is the current procedure for escalating a Sev-1 incident?
+  gold: POL-003 — Escalation (CURRENT)   span [2067-2465]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.766    c4     [2725-3208]    no     POL-003-OLD — Escalation (DEPRECATED "## POL-003-OLD — Escalation (DEPRECATED) Deprecated 2026-03-"
+  2     0.648    c3     [2067-2725]    YES    POL-003 — Escalation (CURRENT)       "## POL-003 — Escalation (CURRENT) Effective 2026-03-01. Supe"
+  3     0.298    c1     [352-1542]     no     POL-001 — Maintenance Windows        "## POL-001 — Maintenance Windows Scheduled maintenance on pr"
+  4     0.280    c21    [6637-6773]    no     MOP-030 — BGP Session Reset > Rollba "### Rollback There is no rollback for a session reset. If th"
+  5     0.251    c8     [3642-4110]    no     MOP-014 — Line Card Replacement, Edg "### Procedure Drain traffic from the affected card before re"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.118     margin(r1-r3): 0.468
+
+Q5  [config=section]
+  question: How long does BGP convergence take on the CR-9000?
+  gold: MOP-021 > Scope   span [4539-4702]
+  answer_target: MOP-021 > Procedure   span [4923-5376]   (reported, not scored)
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.441    c20    [6224-6637]    no     MOP-030 — BGP Session Reset > Proced "### Procedure Prefer a soft reset. A soft reset re-sends the"
+  2     0.414    c14    [4923-5490]    no     MOP-021 — Line Card Replacement, Cor "### Procedure Drain traffic from the affected card before re"
+  3     0.389    c17    [5768-5800]    no     MOP-030 — BGP Session Reset          "## MOP-030 — BGP Session Reset"
+  4     0.364    c12    [4539-4702]    YES    MOP-021 — Line Card Replacement, Cor "### Scope This procedure covers replacement of a failed line"
+  5     0.355    c8     [3642-4110]    no     MOP-014 — Line Card Replacement, Edg "### Procedure Drain traffic from the affected card before re"
+
+  hit@1: no    hit@3: no    hit@5: YES
+  gold           MOP-021 > Scope          hit@3: no
+  answer_target: MOP-021 > Procedure      hit@3: YES
+  both in top-3: no
+  margin(r1-r2): 0.027     margin(r1-r3): 0.052
+
+Q6  [config=section]
+  question: A card looks seated and the LEDs are green but it is not passing traffic. What state is it likely in?
+  gold: REF-050 — Chassis Inventory States   span [7978-8263]
+  required_strings: ["`mismatch` — the card", "LEDs are green"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.534    c28    [7650-8270]    YES    REF-050 — Chassis Inventory States   "## REF-050 — Chassis Inventory States Cards in a chassis rep"
+  2     0.429    c13    [4702-4923]    no     MOP-021 — Line Card Replacement, Cor "### Pre-checks Confirm the card is showing as failed in the "
+  3     0.426    c7     [3421-3642]    no     MOP-014 — Line Card Replacement, Edg "### Pre-checks Confirm the card is showing as failed in the "
+  4     0.419    c9     [4110-4333]    no     MOP-014 — Line Card Replacement, Edg "### Rollback If the replacement card does not reach `ok` sta"
+  5     0.302    c15    [5490-5685]    no     MOP-021 — Line Card Replacement, Cor "### Rollback If the replacement card does not reach `ok` sta"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.105     margin(r1-r3): 0.108
+  required_strings in top-3 union: 2/2  ["`mismatch` — the card": c28, "LEDs are green": c28]
+
+Q7  [config=section]
+  question: What is the rollback procedure for a firmware upgrade on the load balancer?
+  gold: NONE — not in corpus
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.442    c22    [6773-6818]    no     MOP-041 — Access Switch Firmware Upg "## MOP-041 — Access Switch Firmware Upgrade"
+  2     0.420    c24    [6931-7242]    no     MOP-041 — Access Switch Firmware Upg "### Pre-checks Confirm the target firmware image is staged o"
+  3     0.371    c21    [6637-6773]    no     MOP-030 — BGP Session Reset > Rollba "### Rollback There is no rollback for a session reset. If th"
+  4     0.369    c26    [7434-7566]    no     MOP-041 — Access Switch Firmware Upg "### Rollback The previous image remains in flash. To roll ba"
+  5     0.332    c12    [4539-4702]    no     MOP-021 — Line Card Replacement, Cor "### Scope This procedure covers replacement of a failed line"
+
+  top-5 scores: 0.442, 0.420, 0.371, 0.369, 0.332
+  max score: 0.442
+  EXCLUDED from recall denominator
+  margin(r1-r2): 0.023     margin(r1-r3): 0.071
+
+Q8  [config=section]
+  question: Can I reseat a line card on a core router if it does not come up?
+  gold: MOP-021 > Rollback   span [5504-5683]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.641    c11    [4490-4539]    no     MOP-021 — Line Card Replacement, Cor "## MOP-021 — Line Card Replacement, Core Router"
+  2     0.625    c12    [4539-4702]    no     MOP-021 — Line Card Replacement, Cor "### Scope This procedure covers replacement of a failed line"
+  3     0.589    c6     [3257-3421]    no     MOP-014 — Line Card Replacement, Edg "### Scope This procedure covers replacement of a failed line"
+  4     0.540    c5     [3208-3257]    no     MOP-014 — Line Card Replacement, Edg "## MOP-014 — Line Card Replacement, Edge Router"
+  5     0.396    c9     [4110-4333]    no     MOP-014 — Line Card Replacement, Edg "### Rollback If the replacement card does not reach `ok` sta"
+
+  hit@1: no    hit@3: no    hit@5: no
+  margin(r1-r2): 0.016     margin(r1-r3): 0.052
+
+  THRESHOLD CHECK
+  max score on answerable (Q1-Q6, Q8): min 0.441, median 0.559, max 0.766
+  max score on Q7 (unanswerable):      0.442
+  separable by a fixed threshold: no. Q7's max (0.442) sits inside the answerable range;
+    it is at or above the max score on Q5.
+
+==============================================================================
+
+CONFIG: section_path (split on ## and ###, heading breadcrumb prepended)
+  chunks: 30   mean 338c   median 266c   min 61c   max 1221c
+  degenerate (<100 chars): 4
+    c5  [3208-3257]  95c  MOP-014 — Line Card Replacement, Edge Router  "MOP-014 — Line Card Replacement, Edge Ro"
+    c11  [4490-4539]  95c  MOP-021 — Line Card Replacement, Core Router  "MOP-021 — Line Card Replacement, Core Ro"
+    c17  [5768-5800]  61c  MOP-030 — BGP Session Reset  "MOP-030 — BGP Session Reset ## MOP-030 —"
+    c22  [6773-6818]  87c  MOP-041 — Access Switch Firmware Upgrade  "MOP-041 — Access Switch Firmware Upgrade"
+  gold coverage: every gold target span contained in >=1 chunk: yes
+    Q1 [4923-5376] 453c  held whole by c14 [4923-5490]
+    Q2 [551-1504] 953c  held whole by c1 [352-1542]
+    Q3 [3657-3846] 189c  held whole by c8 [3642-4110]
+    Q4 [2067-2465] 398c  held whole by c3 [2067-2725]
+    Q5 [4539-4702] 163c  held whole by c12 [4539-4702]
+    Q5b [4923-5376] 453c  held whole by c14 [4923-5490]
+    Q6 [7978-8263] 285c  held whole by c28 [7650-8270]
+    Q8 [5504-5683] 179c  held whole by c15 [5490-5685]
+
+------------------------------------------------------------------------------
+
+Q1  [config=section_path]
+  question: How do I drain traffic before replacing a line card on a core router?
+  gold: MOP-021 > Procedure   span [4923-5376]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.601    c11    [4490-4539]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router ## MOP-021 — Li"
+  2     0.563    c14    [4923-5490]    YES    MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Procedure ###"
+  3     0.518    c9     [4110-4333]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router > Rollback ### "
+  4     0.509    c5     [3208-3257]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router ## MOP-014 — Li"
+  5     0.501    c16    [5685-5768]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Notes ### Not"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.039     margin(r1-r3): 0.083
+
+Q2  [config=section_path]
+  question: How much notice is needed for an emergency change on a core router?
+  gold: POL-001 (paragraphs 2 and 4)   span [551-1504]
+  required_strings: ["Tier 1 devices are core routers", "exempt from the notice periods", "one hour of notice"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.509    c1     [352-1542]     YES    POL-001 — Maintenance Windows        "POL-001 — Maintenance Windows ## POL-001 — Maintenance Windo"
+  2     0.403    c15    [5490-5685]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Rollback ### "
+  3     0.401    c11    [4490-4539]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router ## MOP-021 — Li"
+  4     0.371    c12    [4539-4702]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Scope ### Sco"
+  5     0.354    c13    [4702-4923]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Pre-checks ##"
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.106     margin(r1-r3): 0.108
+  required_strings in top-3 union: 3/3  ["Tier 1 devices are core routers": c1, "exempt from the notice periods": c1, "one hour of notice": c1]
+
+Q3  [config=section_path]
+  question: How do I take a card out of service on an edge router?
+  gold: MOP-014 > Procedure   span [3657-3846]
+  required_strings: ["drain traffic", "shutdown"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.547    c5     [3208-3257]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router ## MOP-014 — Li"
+  2     0.539    c9     [4110-4333]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router > Rollback ### "
+  3     0.507    c8     [3642-4110]    YES    MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router > Procedure ###"
+  4     0.490    c7     [3421-3642]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router > Pre-checks ##"
+  5     0.484    c14    [4923-5490]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Procedure ###"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.009     margin(r1-r3): 0.041
+  required_strings in top-3 union: 2/2  ["drain traffic": c8, "shutdown": c8]
+
+Q4  [config=section_path]
+  question: What is the current procedure for escalating a Sev-1 incident?
+  gold: POL-003 — Escalation (CURRENT)   span [2067-2465]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.691    c4     [2725-3208]    no     POL-003-OLD — Escalation (DEPRECATED "POL-003-OLD — Escalation (DEPRECATED) ## POL-003-OLD — Escal"
+  2     0.656    c3     [2067-2725]    YES    POL-003 — Escalation (CURRENT)       "POL-003 — Escalation (CURRENT) ## POL-003 — Escalation (CURR"
+  3     0.311    c1     [352-1542]     no     POL-001 — Maintenance Windows        "POL-001 — Maintenance Windows ## POL-001 — Maintenance Windo"
+  4     0.276    c21    [6637-6773]    no     MOP-030 — BGP Session Reset > Rollba "MOP-030 — BGP Session Reset > Rollback ### Rollback There is"
+  5     0.261    c20    [6224-6637]    no     MOP-030 — BGP Session Reset > Proced "MOP-030 — BGP Session Reset > Procedure ### Procedure Prefer"
+
+  hit@1: no    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.036     margin(r1-r3): 0.380
+
+Q5  [config=section_path]
+  question: How long does BGP convergence take on the CR-9000?
+  gold: MOP-021 > Scope   span [4539-4702]
+  answer_target: MOP-021 > Procedure   span [4923-5376]   (reported, not scored)
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.437    c19    [5940-6224]    no     MOP-030 — BGP Session Reset > Pre-ch "MOP-030 — BGP Session Reset > Pre-checks ### Pre-checks Conf"
+  2     0.400    c20    [6224-6637]    no     MOP-030 — BGP Session Reset > Proced "MOP-030 — BGP Session Reset > Procedure ### Procedure Prefer"
+  3     0.381    c14    [4923-5490]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Procedure ###"
+  4     0.370    c21    [6637-6773]    no     MOP-030 — BGP Session Reset > Rollba "MOP-030 — BGP Session Reset > Rollback ### Rollback There is"
+  5     0.361    c17    [5768-5800]    no     MOP-030 — BGP Session Reset          "MOP-030 — BGP Session Reset ## MOP-030 — BGP Session Reset"
+
+  hit@1: no    hit@3: no    hit@5: no
+  gold           MOP-021 > Scope          hit@3: no
+  answer_target: MOP-021 > Procedure      hit@3: YES
+  both in top-3: no
+  margin(r1-r2): 0.036     margin(r1-r3): 0.055
+
+Q6  [config=section_path]
+  question: A card looks seated and the LEDs are green but it is not passing traffic. What state is it likely in?
+  gold: REF-050 — Chassis Inventory States   span [7978-8263]
+  required_strings: ["`mismatch` — the card", "LEDs are green"]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.546    c28    [7650-8270]    YES    REF-050 — Chassis Inventory States   "REF-050 — Chassis Inventory States ## REF-050 — Chassis Inve"
+  2     0.290    c7     [3421-3642]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router > Pre-checks ##"
+  3     0.287    c9     [4110-4333]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router > Rollback ### "
+  4     0.285    c13    [4702-4923]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Pre-checks ##"
+  5     0.261    c15    [5490-5685]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Rollback ### "
+
+  hit@1: YES    hit@3: YES    hit@5: YES
+  margin(r1-r2): 0.257     margin(r1-r3): 0.259
+  required_strings in top-3 union: 2/2  ["`mismatch` — the card": c28, "LEDs are green": c28]
+
+Q7  [config=section_path]
+  question: What is the rollback procedure for a firmware upgrade on the load balancer?
+  gold: NONE — not in corpus
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.496    c26    [7434-7566]    no     MOP-041 — Access Switch Firmware Upg "MOP-041 — Access Switch Firmware Upgrade > Rollback ### Roll"
+  2     0.441    c22    [6773-6818]    no     MOP-041 — Access Switch Firmware Upg "MOP-041 — Access Switch Firmware Upgrade ## MOP-041 — Access"
+  3     0.430    c27    [7566-7650]    no     MOP-041 — Access Switch Firmware Upg "MOP-041 — Access Switch Firmware Upgrade > Notes ### Notes D"
+  4     0.409    c25    [7242-7434]    no     MOP-041 — Access Switch Firmware Upg "MOP-041 — Access Switch Firmware Upgrade > Procedure ### Pro"
+  5     0.400    c21    [6637-6773]    no     MOP-030 — BGP Session Reset > Rollba "MOP-030 — BGP Session Reset > Rollback ### Rollback There is"
+
+  top-5 scores: 0.496, 0.441, 0.430, 0.409, 0.400
+  max score: 0.496
+  EXCLUDED from recall denominator
+  margin(r1-r2): 0.055     margin(r1-r3): 0.066
+
+Q8  [config=section_path]
+  question: Can I reseat a line card on a core router if it does not come up?
+  gold: MOP-021 > Rollback   span [5504-5683]
+
+  rank  score    chunk  span           gold?  label                                preview
+  1     0.655    c11    [4490-4539]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router ## MOP-021 — Li"
+  2     0.569    c16    [5685-5768]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Notes ### Not"
+  3     0.559    c12    [4539-4702]    no     MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Scope ### Sco"
+  4     0.552    c5     [3208-3257]    no     MOP-014 — Line Card Replacement, Edg "MOP-014 — Line Card Replacement, Edge Router ## MOP-014 — Li"
+  5     0.547    c15    [5490-5685]    YES    MOP-021 — Line Card Replacement, Cor "MOP-021 — Line Card Replacement, Core Router > Rollback ### "
+
+  hit@1: no    hit@3: no    hit@5: YES
+  margin(r1-r2): 0.086     margin(r1-r3): 0.095
+
+  THRESHOLD CHECK
+  max score on answerable (Q1-Q6, Q8): min 0.437, median 0.547, max 0.691
+  max score on Q7 (unanswerable):      0.496
+  separable by a fixed threshold: no. Q7's max (0.496) sits inside the answerable range;
+    it is at or above the max score on Q5.
+
+==============================================================================
+
+SUMMARY — hit@3
+
+                        fixed_250  fixed_500  fixed_1000 section    section_path
+  Q1  near-miss         n          Y          Y          n          Y          
+  Q2  multi-hop         Y          Y          Y          Y          Y          
+  Q3  vocab mismatch    Y          n          Y          Y          Y          
+  Q4  superseded        Y          Y          Y          Y          Y          
+  Q5  control (Scope)   n          n          Y          n          n          
+  Q5b answer target     Y          Y          Y          Y          Y          
+  Q6  straddle + vocab  Y          Y          Y          Y          Y          
+  Q8  near-miss inverse n          n          Y          n          n          
+  recall@3 (n=7)        4/7        4/7        7/7        4/7        5/7        
+  hit@1    (n=7)        2/7        3/7        3/7        2/7        2/7        
+  Q7 max score          0.510      0.437      0.606      0.442      0.496      
+  chunks                44         20         10         30         30         
+  mean chunk chars      248        486        922        292        338        
+
+  Q5b is reported, not scored. Recall@3 denominator is 7, Q7 excluded.
+
+total wall clock seconds: 2.93   (embed calls: 2.92s)

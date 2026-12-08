@@ -1,0 +1,9 @@
+Ch 4 shape probe paid run
+name        : ch4-shape-probe-2026-11-21
+model       : claude-opus-4-6
+date (UTC)  : 2026-11-21T15:09:07Z
+commit      : 63084d041ac332116314ee4d4695be9df6b1f052 (run/ch4-shape-probe)
+started by  : push, hassanmansour-dev, run 44917584242
+python      : Python 3.12.16
+packages    : anthropic==1.2.0 
+runner      : Linux X64 (ubuntu26 20261116.202.1)

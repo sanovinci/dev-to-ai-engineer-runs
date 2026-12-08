@@ -1,0 +1,35 @@
+re-chunked: size=1000 overlap=50 -> 10 chunks, mean 922c
+
+=== Q5 / single ===
+Can I reseat a line card on a core router, and how many spares do we hold?
+---
+Here's what I found:
+
+---
+
+### Reseating a Line Card on a Core Router
+
+**⚠️ No — do not reseat a line card on a core router.** According to **MOP-021** (the core-router line-card replacement procedure), the rollback instructions explicitly state:
+
+> *"If the replacement card does not reach `ok` state within fifteen minutes, **do not reseat**. Reseating on this platform can reset the fabric. Reinstall the original card and escalate."*
+
+So reseating is prohibited on the core router platform (CR-9000) because it risks resetting the switching fabric, which could cause a much larger outage. Instead, you should:
+
+1. Reinstall the **original** card.
+2. **Escalate** the issue per the incident-escalation procedures.
+
+### Spare Line Cards in Stock
+
+Unfortunately, I wasn't able to find a stock record for core-router line cards (I searched for both "line card" and "CR-9000"). This could mean:
+
+- The spares are tracked under a different SKU or product name.
+- There are currently no spares on record.
+
+Could you provide the specific **part number** or **SKU** of the line card? That would let me do a more precise stock lookup.
+
+--- calls / steps / peak context tokens ---
+Traceback (most recent call last):
+  File "/Users/hassanmansour/dev-to-ai-engineer/scripts/ch5_run.py", line 404, in <module>
+    if r["prompt_id"] == pid and r["arm"] == arm and "input_tokens" in r]
+       ~^^^^^^^^^^^^^
+KeyError: 'prompt_id'

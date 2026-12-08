@@ -1,0 +1,30 @@
+Ch 14: requests sent per failing call, 429 and 529, against a local stub
+==========================================================================
+started    : 2026-12-08T15:13:17+00:00
+anthropic  : 1.2.0
+httpx2     : 2.18.1
+python     : 3.13.18  Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39
+stub       : http://127.0.0.1:35063, every POST answered with the status below and
+             retry-after: 0. No API key, no network, no model call.
+
+429 rate_limit_error: one messages.create, default client
+    sdk max_retries   : 2
+    requests sent     : 3 (transport), 3 (stub)
+    raised            : RateLimitError (status 429)
+    elapsed           : 1.202s
+429 rate_limit_error: the same call inside 4 outer attempts
+    requests per outer attempt: [3, 3, 3, 3]
+    total requests    : 12 (transport), 12 (stub)
+    elapsed           : 5.215s
+
+529 overloaded_error: one messages.create, default client
+    sdk max_retries   : 2
+    requests sent     : 3 (transport), 3 (stub)
+    raised            : OverloadedError (status 529)
+    elapsed           : 1.29s
+529 overloaded_error: the same call inside 4 outer attempts
+    requests per outer attempt: [3, 3, 3, 3]
+    total requests    : 12 (transport), 12 (stub)
+    elapsed           : 5.349s
+
+finished   : 2026-12-08T15:13:31+00:00

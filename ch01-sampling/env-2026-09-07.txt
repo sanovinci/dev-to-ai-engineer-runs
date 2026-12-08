@@ -1,0 +1,45 @@
+Ch 1 run environment
+==========================================================================
+
+recorded (local)   : 2026-09-07T13:01:19
+recorded (utc)     : 2026-09-07T17:01:19+00:00
+git commit         : aebc35e234c2b6884dc7b9e83429fba6fdb60358
+git branch         : closing-phase-renumber
+git dirty          : yes
+
+--- model ---
+model id           : claude-opus-4-6
+  chosen for continuity: the 10/20 and 3/20 figures this run is
+  compared against were measured on this id on 2026-08-27, and every
+  Measured findings row in BOOK.md carries it. BOOK.md Scope names the
+  tier ('Opus'), not a literal string, per the model string policy set
+  in Ch 1.
+max_tokens         : 100 (set in ch1_sampling.py)
+calls per condition: 20
+sampling           : arm A, SDK defaults, nothing passed
+                     arm B, extra_body={"temperature": 0}
+prompt caching     : none requested
+
+--- prompt ---
+A customer says their invoice is wrong but doesn't say how. Write one sentence explaining what you would check first.
+  one prompt, both arms, byte-identical. The only axis varied between
+  the two arms is the sampling parameter.
+
+--- run artifacts ---
+runs/ch1-sampling-2026-09-07.jsonl     present
+runs/ch1-sampling-2026-09-07.txt       present
+
+--- corpus ---
+none. Ch 1 makes no retrieval claim.
+
+--- embedding ---
+none. Ch 1 makes no embedding claim.
+
+--- versions ---
+anthropic          : 1.2.0
+pydantic           : 2.13.5
+httpx              : 0.28.1
+python             : 3.12.13
+platform           : macOS-14.8.1-x86_64-i386-64bit
+machine            : x86_64
+venv               : .venv-ch5

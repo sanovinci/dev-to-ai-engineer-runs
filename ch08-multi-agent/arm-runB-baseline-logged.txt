@@ -1,0 +1,40 @@
+
+=== Q5 / single ===
+Can I reseat a line card on a core router, and how many spares do we hold?
+---
+Here's what I found:
+
+---
+
+### Reseating / Replacing a Line Card on a Core Router
+
+Yes — there is an established procedure (**MOP-021**) for replacing a line card on a **CR-9000 core router**. Here are the key points:
+
+1. **Pre-checks required:**
+   - Confirm the card shows as **failed** in the chassis inventory.
+   - Confirm a **spare card of the same part number** is on site.
+   - Confirm **both peer devices** are carrying traffic and neither is degraded.
+
+2. **Procedure highlights:**
+   - **Drain traffic** from the affected card before removal.
+   - After inserting the replacement, verify it reaches an **"ok" state** in the chassis inventory before restoring configuration.
+
+3. **Rollback:** If the replacement card doesn't reach "ok" within **ten minutes**, you may **reseat it once**. If it still doesn't come up, reinstall the original card and reverse the drain.
+
+---
+
+### Spare Stock
+
+Unfortunately, I wasn't able to find a stock record for core router line cards (searched under "line card" and "CR-9000"). This could mean:
+
+- The spares are tracked under a different SKU or product name.
+- There are currently no spares on record.
+
+**Could you provide the specific part number for the line card?** That would help me look up the exact spare count. Alternatively, you may want to check directly with the warehouse or asset management system.
+
+--- calls / steps / peak context tokens ---
+Traceback (most recent call last):
+  File "/Users/hassanmansour/dev-to-ai-engineer/scripts/ch5_run.py", line 414, in <module>
+    if r["prompt_id"] == pid and r["arm"] == arm and "input_tokens" in r]
+       ~^^^^^^^^^^^^^
+KeyError: 'prompt_id'

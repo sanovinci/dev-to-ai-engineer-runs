@@ -1,0 +1,56 @@
+Ch 1 sampling run
+==========================================================================
+model      : claude-opus-4-6
+n          : 20 calls per condition
+max_tokens : 100
+started    : 2026-09-07T16:58:54+00:00
+
+prompt: A customer says their invoice is wrong but doesn't say how. Write one sentence explaining what you would check first.
+
+default sampling: 10 unique / 20, most common seen 8x
+temperature 0: 4 unique / 20, most common seen 12x
+
+--------------------------------------------------------------------------
+per-condition detail
+--------------------------------------------------------------------------
+
+[default sampling]  10 unique / 20
+  86dd4c47  x8
+      I would first compare the invoice line items, quantities, and prices against the original order or contract to identify any discrepancies in charges, totals, or applied discounts.
+  9802e332  x3
+      I would first compare the invoice line items, quantities, and prices against the original order or contract to identify any discrepancies the customer might be referring to.
+  8063b277  x2
+      I would first compare the invoice line items, quantities, prices, and totals against the original order or contract to identify any discrepancies before asking the customer for further clarification.
+  21e43958  x1
+      I would first compare the invoice line items, quantities, and prices against the original order or agreement to identify any discrepancies in charges, totals, or applied discounts.
+  59cf0b12  x1
+      I would first compare the invoice line items, quantities, unit prices, and total amount against the original order or contract to identify any discrepancies.
+  322cd4ec  x1
+      I would first compare the invoice line items, quantities, and prices against the customer's original order or contract to identify any discrepancies before reaching back out to the customer for clarification.
+  ed8156d0  x1
+      I would first compare the invoice line items, quantities, and prices against the customer's original order or contract to identify any discrepancies before asking the customer for further details.
+  60dc24d2  x1
+      I would first compare the invoice line items, quantities, prices, and total against the original order or contract to identify any discrepancies before asking the customer for clarification on the specific issue they noticed.
+  fdc11cab  x1
+      I would first compare the invoice line items, quantities, prices, and total against the original order or contract to identify any discrepancies before asking the customer for clarification on their specific concern.
+  7a2ec951  x1
+      I would first compare the invoice line items, quantities, prices, and total against the original order or contract to identify any discrepancies before asking the customer for further clarification.
+
+[temperature 0]  4 unique / 20
+  86dd4c47  x12
+      I would first compare the invoice line items, quantities, and prices against the original order or contract to identify any discrepancies in charges, totals, or applied discounts.
+  9802e332  x4
+      I would first compare the invoice line items, quantities, and prices against the original order or contract to identify any discrepancies the customer might be referring to.
+  60dc24d2  x3
+      I would first compare the invoice line items, quantities, prices, and total against the original order or contract to identify any discrepancies before asking the customer for clarification on the specific issue they noticed.
+  7a2ec951  x1
+      I would first compare the invoice line items, quantities, prices, and total against the original order or contract to identify any discrepancies before asking the customer for further clarification.
+
+--------------------------------------------------------------------------
+token usage, from the JSONL
+--------------------------------------------------------------------------
+default sampling: 20 calls, input 600 tokens, output 773 tokens
+temperature 0: 20 calls, input 600 tokens, output 779 tokens
+total: 40 calls, input 1200 tokens, output 1552 tokens
+
+finished   : 2026-09-07T17:01:19+00:00

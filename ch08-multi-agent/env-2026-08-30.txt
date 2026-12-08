@@ -1,0 +1,64 @@
+Ch 5 run environment
+==========================================================================
+
+recorded (local)   : 2026-08-30T21:15:07
+recorded (utc)     : 2026-08-31T01:15:07+00:00
+git commit         : 3e244144026fdf16c5cb25088895d6bdb19b3164
+git branch         : main
+git dirty          : yes
+
+--- model ---
+model id           : claude-opus-4-6
+  chosen for continuity: every Measured findings row in BOOK.md carries this
+  id, and Ch 5's step counts are read against Ch 3's 2/2/3/2/4/1 on the same
+  model. BOOK.md Scope names the tier ('Opus'), not a literal string, per the
+  model string policy set in Ch 1.
+max_tokens         : 1024 (set in ch5_run.py counted_create)
+sampling           : SDK defaults, nothing passed
+prompt caching     : none requested
+
+--- run artifacts ---
+runs/ch5-2026-08-30.jsonl              present
+runs/ch5-2026-08-30.txt                present
+runs/ch5-2026-08-30-prose.jsonl        PENDING
+runs/ch5-2026-08-30-prose.txt          present
+runs/ch5-context-composition.txt       present
+  structured arm : --handoff structured (default)
+  prose arm      : --handoff prose
+  one axis varied between the two runs: the handoff format.
+
+--- corpus ---
+path               : corpus/mops.md
+sha256             : a639d380a781f1f895f91dc08f1b6eaebf0bbe60b93aede00ae844db43728d23
+chars              : 8774    words: 1415    bytes: 8804
+matches BOOK.md    : yes (a639d380..., 8,774 chars, 1,415 words)
+
+--- embedding ---
+requested model    : sentence-transformers/all-MiniLM-L6-v2
+resolved on-disk   : .fastembed_cache/models--qdrant--all-MiniLM-L6-v2-onnx
+dimension          : 384
+cache_dir          : .fastembed_cache   (warm; model already cached)
+chunker            : chunk_fixed(size=500, overlap=50)  -> 20 chunks, mean 486c
+unit-norm assertion: PASS (asserted at import in ch5_run.py)
+
+--- versions ---
+anthropic          : 1.2.0
+fastembed          : 0.8.0
+onnxruntime        : 1.23.2
+numpy              : 2.5.2
+tokenizers         : 0.23.1
+huggingface-hub    : 1.29.0
+pydantic           : 2.13.5
+httpx              : 0.28.1
+python             : 3.12.13
+platform           : macOS-14.8.1-x86_64-i386-64bit
+machine            : x86_64
+venv               : .venv-ch5 (created for Ch 5; see note)
+
+Note on the venv. Ch 5 is the first run needing anthropic AND fastembed in
+one interpreter: .venv (py3.14) had anthropic but no fastembed, .venv-ch4
+(py3.12) had fastembed but no anthropic. .venv-ch5 was built on the same
+interpreter as .venv-ch4 (Python 3.12.13) and pinned to the same embedding
+stack Ch 4 recorded, plus the SDK baseline. Ch 4's venv was left untouched so
+its numbers stay reproducible.
+install: 46s, 289 MB, from a warm pip cache.

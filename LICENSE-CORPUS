@@ -1,0 +1,33 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Hassan Mansour
+
+## What this covers
+
+Every file in ch05-retrieval/corpus/:
+
+    mops.md                 the corpus
+    questions.md            the eight test questions
+    gold-set.md             the answer key
+    README.md               the documentation of the planted traps
+    mops-table.md           Appendix C's copy with one list turned into a table
+    mops-visualheader.md    Appendix C's copy with one heading demoted to bold
+
+They are licensed separately from the scripts (MIT, see LICENSE) because they
+are a dataset rather than software, and because a corpus with documented
+planted traps is more useful if other people can reuse and adapt it.
+
+These documents are constructed. They were written for the book and are not
+real operational procedures. They describe network operations for fictional
+devices and must not be followed as instructions.
+
+## The licence
+
+You are free to share and adapt this material for any purpose, including
+commercially, provided you give appropriate credit, provide a link to the
+licence, and indicate if changes were made.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary:   https://creativecommons.org/licenses/by/4.0/
+
+See NOTICE for the attribution string to use.

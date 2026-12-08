@@ -1,0 +1,21 @@
+{"record_type": "recompute_header", "source_run": "ch4-retrieval-20260829T230420Z", "source_file": "runs/ch4-retrieval-2026-08-29.jsonl", "corpus_sha256": "a639d380a781f1f895f91dc08f1b6eaebf0bbe60b93aede00ae844db43728d23", "threshold": 0.5, "density": 0.25, "rules": ["overlap", "containment", "strict", "density"], "note": "gold decision recomputed from the record; no embeddings run", "utc": "2026-09-08T00:05:14.099063+00:00"}
+{"rule": "overlap", "config": "fixed_250", "scored": 7, "recall_at_3": 4, "hit_at_1": 2}
+{"rule": "overlap", "config": "fixed_500", "scored": 7, "recall_at_3": 4, "hit_at_1": 3}
+{"rule": "overlap", "config": "fixed_1000", "scored": 7, "recall_at_3": 7, "hit_at_1": 4}
+{"rule": "overlap", "config": "section", "scored": 7, "recall_at_3": 4, "hit_at_1": 2}
+{"rule": "overlap", "config": "section_path", "scored": 7, "recall_at_3": 5, "hit_at_1": 1}
+{"rule": "containment", "config": "fixed_250", "scored": 7, "recall_at_3": 1, "hit_at_1": 0}
+{"rule": "containment", "config": "fixed_500", "scored": 7, "recall_at_3": 3, "hit_at_1": 2}
+{"rule": "containment", "config": "fixed_1000", "scored": 7, "recall_at_3": 7, "hit_at_1": 4}
+{"rule": "containment", "config": "section", "scored": 7, "recall_at_3": 4, "hit_at_1": 2}
+{"rule": "containment", "config": "section_path", "scored": 7, "recall_at_3": 5, "hit_at_1": 1}
+{"rule": "strict", "config": "fixed_250", "scored": 7, "recall_at_3": 0, "hit_at_1": 0}
+{"rule": "strict", "config": "fixed_500", "scored": 7, "recall_at_3": 0, "hit_at_1": 0}
+{"rule": "strict", "config": "fixed_1000", "scored": 7, "recall_at_3": 6, "hit_at_1": 3}
+{"rule": "strict", "config": "section", "scored": 7, "recall_at_3": 4, "hit_at_1": 2}
+{"rule": "strict", "config": "section_path", "scored": 7, "recall_at_3": 5, "hit_at_1": 1}
+{"rule": "density", "config": "fixed_250", "scored": 7, "recall_at_3": 3, "hit_at_1": 2}
+{"rule": "density", "config": "fixed_500", "scored": 7, "recall_at_3": 3, "hit_at_1": 2}
+{"rule": "density", "config": "fixed_1000", "scored": 7, "recall_at_3": 4, "hit_at_1": 3}
+{"rule": "density", "config": "section", "scored": 7, "recall_at_3": 4, "hit_at_1": 2}
+{"rule": "density", "config": "section_path", "scored": 7, "recall_at_3": 5, "hit_at_1": 1}

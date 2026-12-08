@@ -1,0 +1,35 @@
+Ch 13: cost per question, Haiku uncached arm only
+==========================================================================
+started     : 2026-09-15T22:47:21+00:00
+corpus      : corpus/mops.md  8774 chars  sha256 a639d380a781f1f8...
+gold from   : runs/ch4-retrieval-2026-08-29.jsonl
+questions   : Q1, Q2, Q3, Q4, Q5, Q6, Q8  (Q7 excluded)
+rule        : any one quote covers >= 50% of the gold span
+max_tokens  : 16000, thinking and effort left at model defaults
+anthropic 1.2.0, python 3.14.6
+
+prefix size (count_tokens, tools + system + 'warmup')
+  claude-haiku-4-5-20251001    2973 tokens
+  claude-opus-5                3654 tokens
+
+--------------------------------------------------------------------------
+arm 1: claude-haiku-4-5-20251001 uncached
+--------------------------------------------------------------------------
+  Q1  in  2778  write     0  read     0  out   279    3.77s  gold Y  strict n  $0.00417  tool_use
+  Q2  in  2777  write     0  read     0  out   134    1.59s  gold n  strict n  $0.00345  tool_use
+  Q3  in  2777  write     0  read     0  out   214    2.40s  gold Y  strict Y  $0.00385  tool_use
+  Q4  in  2780  write     0  read     0  out   238    2.40s  gold Y  strict n  $0.00397  tool_use
+  Q5  in  2778  write     0  read     0  out   123    1.56s  gold n  strict n  $0.00339  tool_use
+  Q6  in  2787  write     0  read     0  out   190    1.54s  gold Y  strict n  $0.00374  tool_use
+  Q8  in  2781  write     0  read     0  out   156    1.97s  gold Y  strict Y  $0.00356  tool_use
+  arm wall clock 15.2s
+
+--------------------------------------------------------------------------
+summary (USD, prices from the run brief)
+--------------------------------------------------------------------------
+arm                              calls  input c.write  c.read output      cost       $/q $/correct  acc strict mean s
+1 claude-haiku-4-5-20251001 uncached     7  19458       0       0   1334   0.02613   0.00373   0.00523 5/7    2/7   2.18
+
+flags
+  none
+finished    : 2026-09-15T22:47:36+00:00

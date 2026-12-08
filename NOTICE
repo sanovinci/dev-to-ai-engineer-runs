@@ -1,0 +1,33 @@
+# Notice
+
+## Attribution for the corpus and gold set
+
+The retrieval corpus, questions and gold set in `ch05-retrieval/corpus/` are
+licensed CC BY 4.0 (see `LICENSE-CORPUS`). If you use or adapt them, use this
+attribution:
+
+> Retrieval corpus and gold set from *AI Engineering, Measured* by
+> Hassan Mansour, licensed under CC BY 4.0.
+> https://creativecommons.org/licenses/by/4.0/
+
+If you changed them, add a line saying so, as CC BY requires. For example:
+"Adapted from the original; two documents added and the gold set re-scored."
+
+## Attribution for the scripts and run outputs
+
+The scripts and run outputs are MIT licensed (see `LICENSE`). MIT requires
+only that the copyright and permission notice travel with them.
+
+## What is not licensed here
+
+The text of *AI Engineering, Measured* is copyright, all rights reserved, and
+is not in this repository. This repository holds the measurement scripts, the
+raw run records the book's numbers came from, and the corpus.
+
+## Third-party components
+
+The scripts depend on packages under their own licences, pinned in
+`requirements.txt`. The embedding model requested as
+`sentence-transformers/all-MiniLM-L6-v2` resolves to Qdrant's ONNX conversion
+and carries its own upstream licence. It is downloaded at run time and is not
+redistributed here.

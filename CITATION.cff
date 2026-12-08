@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use these scripts, run records or the corpus, please cite the book."
+title: "AI Engineering, Measured: runs, scripts and data"
+type: software
+authors:
+  - family-names: Mansour
+    given-names: Hassan
+    email: hassan.mansour@sanovinci.com
+repository-code: "https://github.com/sanovinci/dev-to-ai-engineer-runs"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - AI engineering
+  - evaluation
+  - retrieval-augmented generation
+  - agents
+  - reproducibility
+preferred-citation:
+  type: book
+  title: "AI Engineering, Measured"
+  authors:
+    - family-names: Mansour
+      given-names: Hassan
+  year: 2026

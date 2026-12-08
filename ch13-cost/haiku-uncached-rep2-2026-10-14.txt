@@ -1,0 +1,36 @@
+Ch 13: cost per question, cached and uncached, two tiers
+==========================================================================
+started     : 2026-10-14T21:09:47+00:00
+corpus      : corpus/mops.md  8774 chars  sha256 a639d380a781f1f8...
+gold from   : runs/ch4-retrieval-2026-08-29.jsonl
+questions   : Q1, Q2, Q3, Q4, Q5, Q6, Q8  (Q7 excluded)
+rule        : any one quote covers >= 50% of the gold span
+max_tokens  : 16000, thinking and effort left at model defaults
+anthropic 1.2.0, python 3.12.3
+arms        : 1   rep 2
+
+prefix size (count_tokens, tools + system + 'warmup')
+  claude-haiku-4-5-20251001    2973 tokens
+  claude-opus-5                3654 tokens
+
+--------------------------------------------------------------------------
+arm 1: claude-haiku-4-5-20251001 uncached
+--------------------------------------------------------------------------
+  Q1  in  2778  write     0  read     0  out   322    3.82s  gold Y  strict n  $0.00439  tool_use
+  Q2  in  2777  write     0  read     0  out   163    2.30s  gold n  strict n  $0.00359  tool_use
+  Q3  in  2777  write     0  read     0  out   230    3.07s  gold Y  strict Y  $0.00393  tool_use
+  Q4  in  2780  write     0  read     0  out   184    2.01s  gold Y  strict n  $0.00370  tool_use
+  Q5  in  2778  write     0  read     0  out   126    1.65s  gold n  strict n  $0.00341  tool_use
+  Q6  in  2787  write     0  read     0  out   147    1.64s  gold Y  strict n  $0.00352  tool_use
+  Q8  in  2781  write     0  read     0  out   156    1.65s  gold Y  strict Y  $0.00356  tool_use
+  arm wall clock 16.1s
+
+--------------------------------------------------------------------------
+summary (USD, prices from the run brief)
+--------------------------------------------------------------------------
+arm                              calls  input c.write  c.read output      cost       $/q $/correct  acc strict mean s
+1 claude-haiku-4-5-20251001 uncached     7  19458       0       0   1328   0.02610   0.00373   0.00522 5/7    2/7   2.31
+
+flags
+  none
+finished    : 2026-10-14T21:10:04+00:00

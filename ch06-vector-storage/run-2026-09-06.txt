@@ -1,0 +1,297 @@
+run_id: ch11-pgvector-20260906T170444Z
+utc: 2026-09-06T17:04:44.371773+00:00
+git commit: 8e4bae62518861ef5dc1d41924a2a7bd33646d8f
+corpus: corpus/mops.md   sha256: a639d380a781f1f895f91dc08f1b6eaebf0bbe60b93aede00ae844db43728d23
+corpus chars: 8774   words: 1415
+embed model: sentence-transformers/all-MiniLM-L6-v2   dim: 384
+postgres: PostgreSQL 17.11 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.6), 64-bit
+pgvector: 0.8.6
+maintenance_work_mem: 512MB
+python: 3.12.13   machine: x86_64
+latency reps per question per arm: 20 (median reported)
+
+arms:
+  A   numpy      in-memory dot product, Chapter 4's retrieval unchanged
+  B   pg_seq     pgvector, no index
+  C1  pg_ivfflat pgvector, ivfflat index
+  C2  pg_hnsw    pgvector, hnsw index
+
+arm A is the scorer control. It must reproduce Chapter 4's published
+recall@3 and hit@1 for all five configs or this run is void.
+==============================================================================
+
+CONFIG: fixed_250 (size=250, overlap=50)
+  chunks: 44   expected from Ch 4: 44
+  table bytes: 131072   COPY seconds: 0.0173
+  float32 -> float4 round trip, max abs delta on chunk 0: 4.992e-07
+
+  arm          recall@3   hit@1    median ms/query    top-5 identical to A  
+  A            4/7        2/7      0.0083             True                  
+  B            4/7        2/7      1.5437             True                  
+  C1           3/7        2/7      1.3296             False                 
+  C2           4/7        2/7      1.4063             True                  
+  arm A vs Chapter 4 published (recall@3 4/7, hit@1 2/7, 44 chunks): MATCH
+  operator agreement across <=> <#> <->: identical top-5 on all questions
+  C1 ivfflat: build 0.0077s   index 98304B over 44 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_fixed_250_ivfflat on ch11_fixed_250
+  C2 hnsw: build 0.0058s   index 98304B over 44 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_fixed_250_hnsw on ch11_fixed_250
+  Q1 [near-miss] A top5=[16, 22, 23, 18, 21] scores=[0.453153, 0.445989, 0.399712, 0.376211, 0.339377]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q2 [multi-hop] A top5=[6, 5, 22, 4, 15] scores=[0.565488, 0.468123, 0.42762, 0.411467, 0.362693]
+     B same order, max score delta 1.000e-06
+     C1 DIFFERS: top5=[6, 5, 4, 15, 14] scores=[0.565489, 0.468123, 0.411467, 0.362693, 0.351945]
+     C2 same order, max score delta 1.000e-06
+  Q3 [vocab mismatch] A top5=[23, 16, 19, 32, 26] scores=[0.482743, 0.436697, 0.386199, 0.385132, 0.37921]
+     B same order, max score delta 1.000e-06
+     C1 DIFFERS: top5=[23, 16, 26, 24, 28] scores=[0.482743, 0.436697, 0.379209, 0.371421, 0.368593]
+     C2 same order, max score delta 1.000e-06
+  Q4 [superseded] A top5=[15, 14, 12, 13, 10] scores=[0.695235, 0.691278, 0.518483, 0.490375, 0.454832]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q5 [control (Scope)] A top5=[25, 32, 19, 28, 31] scores=[0.529297, 0.478553, 0.442146, 0.436394, 0.387775]
+     B same order, max score delta 1.000e-06
+     C1 DIFFERS: top5=[25, 32, 19, 31, 29] scores=[0.529297, 0.478553, 0.442146, 0.387774, 0.349428]
+     C2 same order, max score delta 1.000e-06
+  Q6 [straddle + vocab] A top5=[41, 40, 20, 24, 39] scores=[0.54985, 0.506137, 0.387472, 0.365837, 0.363732]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q7 [unanswerable] A top5=[34, 33, 37, 22, 36] scores=[0.509927, 0.464486, 0.448227, 0.383564, 0.370835]
+     B same order, max score delta 1.000e-06
+     C1 DIFFERS: top5=[37, 22, 36, 20, 28] scores=[0.448227, 0.383564, 0.370835, 0.346604, 0.341413]
+     C2 same order, max score delta 1.000e-06
+  Q8 [near-miss inverse] A top5=[16, 23, 22, 21, 20] scores=[0.524611, 0.519129, 0.453694, 0.428021, 0.394219]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+
+CONFIG: fixed_500 (size=500, overlap=50)
+  chunks: 20   expected from Ch 4: 20
+  table bytes: 32768   COPY seconds: 0.0120
+  float32 -> float4 round trip, max abs delta on chunk 0: 4.992e-07
+
+  arm          recall@3   hit@1    median ms/query    top-5 identical to A  
+  A            4/7        3/7      0.0089             True                  
+  B            4/7        3/7      1.3411             True                  
+  C1           4/7        3/7      1.3323             True                  
+  C2           4/7        3/7      1.3335             True                  
+  arm A vs Chapter 4 published (recall@3 4/7, hit@1 3/7, 20 chunks): MATCH
+  operator agreement across <=> <#> <->: identical top-5 on all questions
+  C1 ivfflat: build 0.0026s   index 57344B over 20 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_fixed_500_ivfflat on ch11_fixed_500
+  C2 hnsw: build 0.0014s   index 49152B over 20 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_fixed_500_hnsw on ch11_fixed_500
+  Q1 [near-miss] A top5=[10, 9, 7, 11, 8] scores=[0.578505, 0.467418, 0.435518, 0.420297, 0.348789]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q2 [multi-hop] A top5=[2, 10, 3, 7, 9] scores=[0.533331, 0.437106, 0.383139, 0.349894, 0.340531]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q3 [vocab mismatch] A top5=[7, 11, 10, 9, 12] scores=[0.479659, 0.466221, 0.444313, 0.408491, 0.334883]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q4 [superseded] A top5=[6, 5, 2, 4, 7] scores=[0.720006, 0.493355, 0.394133, 0.318463, 0.300435]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q5 [control (Scope)] A top5=[12, 14, 11, 13, 10] scores=[0.501286, 0.430225, 0.423374, 0.420539, 0.341474]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q6 [straddle + vocab] A top5=[18, 17, 7, 9, 8] scores=[0.435467, 0.420454, 0.367798, 0.288585, 0.276248]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q7 [unanswerable] A top5=[15, 16, 9, 12, 2] scores=[0.436596, 0.431627, 0.375259, 0.370025, 0.337029]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q8 [near-miss inverse] A top5=[10, 9, 7, 11, 12] scores=[0.619853, 0.534652, 0.516017, 0.388295, 0.372827]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+
+CONFIG: fixed_1000 (size=1000, overlap=50)
+  chunks: 10   expected from Ch 4: 10
+  table bytes: 16384   COPY seconds: 0.0048
+  float32 -> float4 round trip, max abs delta on chunk 0: 4.989e-07
+
+  arm          recall@3   hit@1    median ms/query    top-5 identical to A  
+  A            7/7        4/7      0.0043             True                  
+  B            7/7        4/7      1.3037             True                  
+  C1           7/7        4/7      1.3072             True                  
+  C2           7/7        4/7      1.3320             True                  
+  arm A vs Chapter 4 published (recall@3 7/7, hit@1 4/7, 10 chunks): MATCH
+  operator agreement across <=> <#> <->: identical top-5 on all questions
+  C1 ivfflat: build 0.0017s   index 32768B over 10 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_fixed_1000_ivfflat on ch11_fixed_1000
+  C2 hnsw: build 0.0013s   index 32768B over 10 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_fixed_1000_hnsw on ch11_fixed_1000
+  Q1 [near-miss] A top5=[5, 3, 4, 0, 6] scores=[0.370944, 0.357303, 0.352974, 0.208701, 0.19009]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q2 [multi-hop] A top5=[1, 3, 0, 5, 2] scores=[0.560317, 0.433818, 0.315806, 0.31106, 0.299956]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q3 [vocab mismatch] A top5=[3, 5, 4, 1, 8] scores=[0.411843, 0.405139, 0.378237, 0.256417, 0.227863]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q4 [superseded] A top5=[3, 2, 1, 5, 7] scores=[0.690242, 0.45756, 0.35184, 0.253596, 0.226943]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q5 [control (Scope)] A top5=[6, 5, 4, 1, 2] scores=[0.573149, 0.490909, 0.380699, 0.242763, 0.230696]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q6 [straddle + vocab] A top5=[8, 4, 3, 5, 9] scores=[0.338003, 0.238991, 0.21572, 0.201442, 0.178368]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q7 [unanswerable] A top5=[7, 3, 5, 4, 1] scores=[0.547879, 0.320402, 0.311379, 0.30624, 0.272849]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q8 [near-miss inverse] A top5=[3, 8, 5, 4, 6] scores=[0.393653, 0.325837, 0.317976, 0.310319, 0.27401]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+
+CONFIG: section (split on ## and ###, heading retained)
+  chunks: 30   expected from Ch 4: 30
+  table bytes: 65536   COPY seconds: 0.0140
+  float32 -> float4 round trip, max abs delta on chunk 0: 4.992e-07
+
+  arm          recall@3   hit@1    median ms/query    top-5 identical to A  
+  A            4/7        2/7      0.0060             True                  
+  B            4/7        2/7      1.3938             True                  
+  C1           4/7        2/7      1.3973             True                  
+  C2           4/7        2/7      1.3509             True                  
+  arm A vs Chapter 4 published (recall@3 4/7, hit@1 2/7, 30 chunks): MATCH
+  operator agreement across <=> <#> <->: identical top-5 on all questions
+  C1 ivfflat: build 0.004s   index 73728B over 30 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_section_ivfflat on ch11_section
+  C2 hnsw: build 0.0019s   index 73728B over 30 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_section_hnsw on ch11_section
+  Q1 [near-miss] A top5=[11, 12, 5, 6, 14] scores=[0.599061, 0.517536, 0.507835, 0.47763, 0.468961]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q2 [multi-hop] A top5=[1, 12, 11, 6, 3] scores=[0.439229, 0.404202, 0.376756, 0.332546, 0.330816]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q3 [vocab mismatch] A top5=[5, 14, 8, 6, 9] scores=[0.540022, 0.497483, 0.468762, 0.465125, 0.45669]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q4 [superseded] A top5=[4, 3, 21, 14, 8] scores=[0.766114, 0.691752, 0.279883, 0.255427, 0.251038]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q5 [control (Scope)] A top5=[20, 14, 17, 12, 8] scores=[0.440961, 0.409506, 0.388879, 0.364259, 0.355317]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q6 [straddle + vocab] A top5=[28, 13, 7, 9, 15] scores=[0.433825, 0.428613, 0.42621, 0.419181, 0.301655]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q7 [unanswerable] A top5=[22, 24, 21, 26, 12] scores=[0.442345, 0.419657, 0.370962, 0.369124, 0.331875]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q8 [near-miss inverse] A top5=[11, 12, 6, 5, 9] scores=[0.64069, 0.624735, 0.588623, 0.540302, 0.396108]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+
+CONFIG: section_path (split on ## and ###, heading breadcrumb prepended)
+  chunks: 30   expected from Ch 4: 30
+  table bytes: 65536   COPY seconds: 0.0098
+  float32 -> float4 round trip, max abs delta on chunk 0: 4.955e-07
+
+  arm          recall@3   hit@1    median ms/query    top-5 identical to A  
+  A            5/7        1/7      0.0053             True                  
+  B            5/7        1/7      1.3783             True                  
+  C1           5/7        1/7      1.3552             True                  
+  C2           5/7        1/7      1.3615             True                  
+  arm A vs Chapter 4 published (recall@3 5/7, hit@1 1/7, 30 chunks): MATCH
+  operator agreement across <=> <#> <->: identical top-5 on all questions
+  C1 ivfflat: build 0.0028s   index 81920B over 30 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_section_path_ivfflat on ch11_section_path
+  C2 hnsw: build 0.0018s   index 73728B over 30 rows   planner chose index: False
+     plan when free:   Sort
+     plan when forced: Index Scan using ch11_section_path_hnsw on ch11_section_path
+  Q1 [near-miss] A top5=[11, 14, 9, 5, 16] scores=[0.60136, 0.544199, 0.518402, 0.508883, 0.501319]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q2 [multi-hop] A top5=[15, 11, 1, 12, 13] scores=[0.403146, 0.401258, 0.393378, 0.370622, 0.353557]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q3 [vocab mismatch] A top5=[5, 9, 8, 7, 11] scores=[0.547362, 0.538833, 0.506728, 0.49007, 0.450031]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q4 [superseded] A top5=[4, 3, 21, 20, 14] scores=[0.693174, 0.688992, 0.276206, 0.261347, 0.240508]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+  Q5 [control (Scope)] A top5=[19, 20, 14, 21, 17] scores=[0.43653, 0.400271, 0.375459, 0.369936, 0.361126]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q6 [straddle + vocab] A top5=[28, 7, 9, 13, 15] scores=[0.404647, 0.28951, 0.287202, 0.285263, 0.260944]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q7 [unanswerable] A top5=[26, 22, 27, 25, 21] scores=[0.495637, 0.440983, 0.429974, 0.409225, 0.400109]
+     B same order, max score delta 0.000e+00
+     C1 same order, max score delta 0.000e+00
+     C2 same order, max score delta 0.000e+00
+  Q8 [near-miss inverse] A top5=[11, 16, 12, 5, 15] scores=[0.654602, 0.568501, 0.559459, 0.551629, 0.547037]
+     B same order, max score delta 1.000e-06
+     C1 same order, max score delta 1.000e-06
+     C2 same order, max score delta 1.000e-06
+
+==============================================================================
+ARM D: planner probe on RANDOM unit vectors.
+Measures Postgres, not retrieval. No recall is computed and none is
+meaningful here. Random vectors are not a corpus.
+scales: 1000, 10000, 100000   maintenance_work_mem: 512MB
+
+       rows  index       build s    index bytes planner chose index   forced node             
+       1000  ivfflat        0.03        1654784 False                 Index Scan using probe_ivfflat on probe
+       1000  hnsw           1.13        2056192 False                 Index Scan using probe_hnsw on probe
+       1000  table 2097152B   insert 0.3s   scale wall 1.49s
+      10000  ivfflat        2.13       16433152 True                  Index Scan using probe_ivfflat on probe
+      10000  hnsw          10.99       20488192 True                  Index Scan using probe_hnsw on probe
+      10000  table 16515072B   insert 2.63s   scale wall 15.82s
+     100000  ivfflat       10.52      164347904 True                  Index Scan using probe_ivfflat on probe
+     100000  hnsw         153.95      204808192 True                  Index Scan using probe_hnsw on probe
+     100000  table 164102144B   insert 29.47s   scale wall 194.36s
+
+==============================================================================
+scorer control across all five configs: PASS
+wall clock seconds: 227.40

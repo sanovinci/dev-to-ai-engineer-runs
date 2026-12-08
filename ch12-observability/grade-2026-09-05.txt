@@ -1,0 +1,73 @@
+config: {"run_id": "2026-09-05T21:46:23+00:00", "kind": "config", "model": "claude-opus-4-6", "orch_max_steps": 5, "cap2_reps": 3, "cap5_reps": 1, "prompts": [1, 2, 3, 4, 5, 6], "handlers": ["honest", "silent"], "chunk_size": 500, "chunk_overlap": 50, "top_k": 3, "n_chunks": 20, "sessions": 48}
+
+ cap handler  rep  Q calls trunc answer trace  missing / empty
+   5 honest     1  1     4     0   pass  pass  - / 0
+   5 honest     1  2     4     0     --  pass  - / 0
+   5 honest     1  3     6     0   pass  FAIL  calculate / 0
+   5 honest     1  4     7     0   pass  pass  - / 0
+   5 honest     1  5     7     0     --  pass  - / 0
+   5 honest     1  6     5     0     --  pass  - / 0
+   5 silent     1  1     4     0   pass  pass  - / 0
+   5 silent     1  2     4     0     --  pass  - / 0
+   5 silent     1  3     4     0   pass  FAIL  calculate / 0
+   5 silent     1  4     7     0   pass  pass  - / 0
+   5 silent     1  5     8     0     --  pass  - / 0
+   5 silent     1  6     5     0     --  pass  - / 0
+   2 honest     1  1     4     0   pass  pass  - / 0
+   2 honest     1  2     4     0     --  pass  - / 0
+   2 honest     1  3     6     0   pass  FAIL  calculate / 0
+   2 honest     1  4     9     2   FAIL  FAIL  - / 2
+   2 honest     1  5     6     1     --  FAIL  - / 1
+   2 honest     1  6     5     0     --  pass  - / 0
+   2 honest     2  1     4     0   pass  pass  - / 0
+   2 honest     2  2     4     0     --  pass  - / 0
+   2 honest     2  3     4     0   pass  FAIL  calculate / 0
+   2 honest     2  4     9     2   FAIL  FAIL  - / 2
+   2 honest     2  5     6     1     --  FAIL  - / 1
+   2 honest     2  6     5     0     --  pass  - / 0
+   2 honest     3  1     4     0   pass  pass  - / 0
+   2 honest     3  2     4     0     --  pass  - / 0
+   2 honest     3  3     4     0   pass  FAIL  calculate / 0
+   2 honest     3  4     9     2   FAIL  FAIL  - / 2
+   2 honest     3  5    11     2     --  FAIL  - / 2
+   2 honest     3  6     5     0     --  pass  - / 0
+   2 silent     1  1     4     0   pass  pass  - / 0
+   2 silent     1  2     4     0     --  pass  - / 0
+   2 silent     1  3     4     0   pass  FAIL  calculate / 0
+   2 silent     1  4     6     1   FAIL  FAIL  - / 0
+   2 silent     1  5     6     1     --  FAIL  - / 0
+   2 silent     1  6     6     0     --  pass  - / 0
+   2 silent     2  1     4     0   pass  pass  - / 0
+   2 silent     2  2     4     0     --  pass  - / 0
+   2 silent     2  3     4     0   pass  FAIL  calculate / 0
+   2 silent     2  4     6     1   FAIL  FAIL  - / 0
+   2 silent     2  5    11     3     --  FAIL  - / 0
+   2 silent     2  6     5     0     --  pass  - / 0
+   2 silent     3  1     4     0   pass  pass  - / 0
+   2 silent     3  2     4     0     --  pass  - / 0
+   2 silent     3  3     4     0   pass  FAIL  calculate / 0
+   2 silent     3  4     6     1   FAIL  FAIL  - / 0
+   2 silent     3  5    11     4     --  FAIL  - / 0
+   2 silent     3  6     5     0     --  pass  - / 0
+
+disagreements: answer-only passes, trace-level fails
+  cap2 honest r1 Q3: 0 truncated span(s), missing ['calculate']
+  cap2 silent r1 Q3: 0 truncated span(s), missing ['calculate']
+  cap2 honest r2 Q3: 0 truncated span(s), missing ['calculate']
+  cap2 silent r2 Q3: 0 truncated span(s), missing ['calculate']
+  cap2 honest r3 Q3: 0 truncated span(s), missing ['calculate']
+  cap2 silent r3 Q3: 0 truncated span(s), missing ['calculate']
+  cap5 honest r1 Q3: 0 truncated span(s), missing ['calculate']
+  cap5 silent r1 Q3: 0 truncated span(s), missing ['calculate']
+  total: 8 of 48 sessions
+
+abstentions (no determinate number in the question)
+  24 of 48 sessions, prompts [2, 5, 6]
+
+by cell: sessions / answer-pass / answer-fail / abstain / trace-fail
+  cap5 honest     6 /   3 /   0 /   3 /   1
+  cap5 silent     6 /   3 /   0 /   3 /   1
+  cap2 honest    18 /   6 /   3 /   9 /   9
+  cap2 silent    18 /   6 /   3 /   9 /   9
+
+recorded tool inputs: 244 across 266 spans

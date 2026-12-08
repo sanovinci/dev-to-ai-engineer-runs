@@ -1,0 +1,59 @@
+Appendix C: corpus checks after an HTML round trip
+==========================================================================
+utc          : 2026-10-14T16:45:33+00:00
+python       : 3.12.3   pandoc 3.1.3   beautifulsoup4 4.15.0
+platform     : Linux-6.18.44-fc-v130-x86_64-with-glibc2.39
+gold answers : 7 spans from runs/ch4-retrieval-2026-08-29.jsonl, sliced from corpus/mops.md
+no embedding model was loaded. nothing below is a retrieval score.
+
+--------------------------------------------------------------------------
+original: corpus/mops.md  sha256 a639d380a781f1f8...
+--------------------------------------------------------------------------
+  1 heading presence : 30 ATX headings in, 30 out
+  2 heading form     : 0 bold-only lines in source (headings that are not headings)
+  3 stability        : two extractions byte-identical: True
+                       chars in 8,774, out 8,717
+    Q1   453c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q2   953c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q3   189c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+    Q4   398c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q5   163c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+    Q6   285c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q8   179c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+  4 text presence    : 7/7 answers present after extraction
+  5 chunk holds whole answer: fixed_500 3/7, sections 7/7  (20 and 30 chunks)
+
+--------------------------------------------------------------------------
+table-injury: corpus/mops-table.md  sha256 a8128953a5a0655a...
+--------------------------------------------------------------------------
+  1 heading presence : 30 ATX headings in, 30 out
+  2 heading form     : 0 bold-only lines in source (headings that are not headings)
+  3 stability        : two extractions byte-identical: True
+                       chars in 8,827, out 8,762
+    Q1   453c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q2   953c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q3   189c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+    Q4   398c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q5   163c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+    Q6   285c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q8   179c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+  4 text presence    : 7/7 answers present after extraction
+  5 chunk holds whole answer: fixed_500 3/7, sections 7/7  (20 and 30 chunks)
+
+--------------------------------------------------------------------------
+visualheader-injury: corpus/mops-visualheader.md  sha256 0b84f34d9c56c795...
+--------------------------------------------------------------------------
+  1 heading presence : 29 ATX headings in, 29 out
+  2 heading form     : 1 bold-only lines in source (headings that are not headings)
+  3 stability        : two extractions byte-identical: True
+                       chars in 8,774, out 8,713
+    Q1   453c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q2   953c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q3   189c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+    Q4   398c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q5   163c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+    Q6   285c  present Y  offset shift reformatted          one fixed_500 chunk holds it n  one section chunk holds it Y
+    Q8   179c  present Y  offset shift reformatted          one fixed_500 chunk holds it Y  one section chunk holds it Y
+  4 text presence    : 7/7 answers present after extraction
+  5 chunk holds whole answer: fixed_500 3/7, sections 7/7  (20 and 29 chunks)
+

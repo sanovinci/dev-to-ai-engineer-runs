@@ -1,0 +1,83 @@
+Ch 13: cost per question, cached and uncached, two tiers
+==========================================================================
+started     : 2026-09-14T22:46:42+00:00
+corpus      : corpus/mops.md  8774 chars  sha256 a639d380a781f1f8...
+gold from   : runs/ch4-retrieval-2026-08-29.jsonl
+questions   : Q1, Q2, Q3, Q4, Q5, Q6, Q8  (Q7 excluded)
+rule        : any one quote covers >= 50% of the gold span
+max_tokens  : 16000, thinking and effort left at model defaults
+anthropic 1.2.0, python 3.12.13
+
+prefix size (count_tokens, tools + system + 'warmup')
+  claude-haiku-4-5-20251001    2973 tokens
+  claude-opus-5                3654 tokens
+
+--------------------------------------------------------------------------
+arm 1: claude-haiku-4-5-20251001 uncached
+--------------------------------------------------------------------------
+  Q1  in  2778  write     0  read     0  out   211    3.02s  gold n  strict n  $0.00383  tool_use
+  Q2  in  2777  write     0  read     0  out   176    2.27s  gold n  strict n  $0.00366  tool_use
+  Q3  in  2777  write     0  read     0  out   212    2.66s  gold Y  strict Y  $0.00384  tool_use
+  Q4  in  2780  write     0  read     0  out   224    2.47s  gold Y  strict n  $0.00390  tool_use
+  Q5  in  2778  write     0  read     0  out   128    1.61s  gold n  strict n  $0.00342  tool_use
+  Q6  in  2787  write     0  read     0  out   156    1.53s  gold Y  strict n  $0.00357  tool_use
+  Q8  in  2781  write     0  read     0  out   164    1.55s  gold Y  strict Y  $0.00360  tool_use
+  arm wall clock 15.1s
+
+--------------------------------------------------------------------------
+arm 2: claude-opus-5 uncached
+--------------------------------------------------------------------------
+  Q1  in  3671  write     0  read     0  out   499    5.60s  gold Y  strict n  $0.03083  tool_use
+  Q2  in  3669  write     0  read     0  out   346    4.24s  gold n  strict n  $0.02700  tool_use
+  Q3  in  3666  write     0  read     0  out  1105   11.94s  gold Y  strict Y  $0.04596  tool_use
+  Q4  in  3672  write     0  read     0  out   405    4.98s  gold Y  strict n  $0.02848  tool_use
+  Q5  in  3669  write     0  read     0  out   241    3.57s  gold n  strict n  $0.02437  tool_use
+  Q6  in  3683  write     0  read     0  out   253    3.34s  gold Y  strict n  $0.02474  tool_use
+  Q8  in  3671  write     0  read     0  out   275    3.78s  gold Y  strict Y  $0.02523  tool_use
+  arm wall clock 37.5s
+
+--------------------------------------------------------------------------
+arm 3: claude-haiku-4-5-20251001 cached
+--------------------------------------------------------------------------
+  prewarm  write     0  read     0  in  2765  out    0    0.58s  $0.00277
+  Q1  in  2778  write     0  read     0  out   329    3.81s  gold Y  strict n  $0.00442  tool_use
+  Q2  in  2777  write     0  read     0  out   141    1.89s  gold n  strict n  $0.00348  tool_use
+  Q3  in  2777  write     0  read     0  out   220    2.78s  gold Y  strict Y  $0.00388  tool_use
+  Q4  in  2780  write     0  read     0  out   224    2.40s  gold Y  strict n  $0.00390  tool_use
+  Q5  in  2778  write     0  read     0  out   124    1.40s  gold n  strict n  $0.00340  tool_use
+  Q6  in  2787  write     0  read     0  out   160    1.77s  gold Y  strict n  $0.00359  tool_use
+  Q8  in  2781  write     0  read     0  out   164    1.55s  gold Y  strict Y  $0.00360  tool_use
+  arm wall clock 16.2s
+
+--------------------------------------------------------------------------
+arm 4: claude-opus-5 cached
+--------------------------------------------------------------------------
+  prewarm  write  3577  read     0  in    77  out    0    1.28s  $0.02274
+  Q1  in    94  write     0  read  3577  out   553    6.24s  gold Y  strict n  $0.01608  tool_use
+  Q2  in    92  write     0  read  3577  out   355    4.55s  gold n  strict n  $0.01112  tool_use
+  Q3  in    89  write     0  read  3577  out   738    8.25s  gold Y  strict Y  $0.02068  tool_use
+  Q4  in    95  write     0  read  3577  out   408    4.68s  gold Y  strict n  $0.01246  tool_use
+  Q5  in    92  write     0  read  3577  out   241    3.61s  gold n  strict n  $0.00827  tool_use
+  Q6  in   106  write     0  read  3577  out   261    3.59s  gold Y  strict n  $0.00884  tool_use
+  Q8  in    94  write     0  read  3577  out   274    4.10s  gold Y  strict Y  $0.00911  tool_use
+  arm wall clock 36.3s
+
+--------------------------------------------------------------------------
+summary (USD, prices from the run brief)
+--------------------------------------------------------------------------
+arm                              calls  input c.write  c.read output      cost       $/q $/correct  acc strict mean s
+1 claude-haiku-4-5-20251001 uncached     7  19458       0       0   1271   0.02581   0.00369   0.00645 4/7    2/7   2.16
+2 claude-opus-5 uncached             7  25701       0       0   3124   0.20661   0.02952   0.04132 5/7    2/7   5.35
+3 claude-haiku-4-5-20251001 cached     8  22223       0       0   1362   0.02903   0.00415   0.00581 5/7    2/7   2.23
+4 claude-opus-5 cached               8    739    3577   25039   2830   0.10932   0.01562   0.02186 5/7    2/7   5.00
+
+flags
+  arm 3: prewarm wrote 0 tokens to cache (prefix 2973 tokens)
+  arm 3 Q1: cache_read_input_tokens 0 in a cached arm
+  arm 3 Q2: cache_read_input_tokens 0 in a cached arm
+  arm 3 Q3: cache_read_input_tokens 0 in a cached arm
+  arm 3 Q4: cache_read_input_tokens 0 in a cached arm
+  arm 3 Q5: cache_read_input_tokens 0 in a cached arm
+  arm 3 Q6: cache_read_input_tokens 0 in a cached arm
+  arm 3 Q8: cache_read_input_tokens 0 in a cached arm
+finished    : 2026-09-14T22:48:27+00:00

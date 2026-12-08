@@ -1,0 +1,71 @@
+ch11_pgvector.py environment — recorded 2026-09-06T17:08Z
+
+script        : scripts/ch11_pgvector.py
+python        : 3.12.13 (.venv-ch4)
+psycopg       : 3.3.5 (psycopg-binary 3.3.5)
+pgvector-py   : 0.5.0
+fastembed     : 0.8.0
+platform      : x86_64 macOS (darwin 23.6.0)
+postgres      : PostgreSQL 17.11 (Homebrew), x86_64-apple-darwin23.6.0
+pgvector ext  : 0.8.6
+corpus        : corpus/mops.md sha256 a639d380a781f1f895f91dc08f1b6eaebf0bbe60b93aede00ae844db43728d23
+
+SUBSTITUTION — Postgres is not the Docker image the harness docstring names.
+
+This machine has no container runtime installed: no docker binary, no
+Docker.app, no podman, colima or orbstack, and no local Postgres either. The
+prescribed `docker run pgvector/pgvector:pg17` could not execute, and Docker
+Desktop needs an admin GUI install. Substituted, with approval:
+
+  brew install postgresql@17 pgvector      # 17.11 and 0.8.6
+  initdb -D <scratch>/pgdata -U postgres --pwfile=... --locale=en_US.UTF-8
+  LC_ALL=en_US.UTF-8 pg_ctl -D <scratch>/pgdata \
+      -o "-p 5433 -c listen_addresses=localhost" start
+
+Throwaway cluster in the session scratchpad, port 5433, same DSN the harness
+defaults to. LC_ALL is required: without it 17.11 on this macOS dies at startup
+with "postmaster became multithreaded during startup".
+
+What this changes for the numbers: arm D build times and the per-query latency
+in arms B/C1/C2 are native-metal, not containerized, so they carry no Docker
+Desktop VM overhead. If the chapter tells the reader to use the image, the
+timings a reader gets will be that overhead slower, not faster. The version
+line in the artifact reads "(Homebrew)" and says so on its face.
+
+HARNESS PATCH — two read-path bugs, both fatal, both fixed before the run.
+
+The first attempt crashed at the float32 -> float4 round trip check with
+"ValueError: could not convert string to float: '[-0.045111,...'". Two causes,
+independent:
+
+1. register_vector(conn) was called inside the per-config loop, after the
+   cursor already existed. psycopg3 snapshots the connection's adapter map
+   into a cursor when the cursor is created, so registering later leaves that
+   cursor returning vector columns as raw text. Confirmed directly: a cursor
+   made before the call returns str '[1,2,3]', one made after returns
+   Vector([1.0, 2.0, 3.0]). Fixed by registering right after CREATE EXTENSION
+   and re-making the cursor; the in-loop call is removed, because leaving it
+   would suggest it is what makes the reads work.
+
+2. np.array(<Vector>, dtype=np.float32) raises "TypeError: float() argument
+   must be a string or a real number, not 'Vector'". pgvector-python >= 0.3
+   returns a Vector object from the loader, not an ndarray; the harness was
+   written against the older behaviour. Fixed with .to_numpy(), guarded by
+   hasattr so it still works against a version that returns an array.
+
+Neither bug touches scoring, ordering or timing — both are on the diagnostic
+read of chunk 0. Arms A through D are unaffected in substance. The unpatched
+harness cannot complete a run at all against pgvector-python 0.5.0.
+
+1M PROBE SCALE — not run, per the run order's own condition.
+
+The crossover appeared inside the default scales: the planner refuses both
+index types at 1,000 rows and chooses both at 10,000. The instruction was that
+1M is worth its wall clock only if the crossover had not appeared by 100k. It
+had, so it was skipped and there is one artifact pair, not two. The probe table
+was kept (--probe-keep), so the 1M append is still available later:
+
+  python ch11_pgvector.py --planner-probe --probe-sizes 1000000 --probe-keep
+
+Note if that is ever run: it writes to the same dated filenames and would
+overwrite runs/ch11-pgvector-2026-09-06.txt and .jsonl. Copy them aside first.

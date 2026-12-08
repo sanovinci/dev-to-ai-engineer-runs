@@ -1,0 +1,5 @@
+{"record_type": "run_header", "utc": "2026-12-08T15:13:31.511611+00:00", "anthropic": "1.2.0", "httpx2": "2.18.1", "python": "3.13.18", "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39", "server": "local stub on 127.0.0.1, retry-after: 0"}
+{"case": "429 single call", "status": 429, "sdk_max_retries": 2, "transport_requests": 3, "stub_hits": 3, "raised": "RateLimitError (status 429)", "elapsed_s": 1.202}
+{"case": "429 outer loop x4", "status": 429, "outer_attempts": 4, "requests_per_attempt": [3, 3, 3, 3], "transport_requests": 12, "stub_hits": 12, "elapsed_s": 5.215}
+{"case": "529 single call", "status": 529, "sdk_max_retries": 2, "transport_requests": 3, "stub_hits": 3, "raised": "OverloadedError (status 529)", "elapsed_s": 1.29}
+{"case": "529 outer loop x4", "status": 529, "outer_attempts": 4, "requests_per_attempt": [3, 3, 3, 3], "transport_requests": 12, "stub_hits": 12, "elapsed_s": 5.349}

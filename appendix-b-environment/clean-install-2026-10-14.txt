@@ -1,0 +1,73 @@
+$ date -u
+2026-10-14T16:47:37Z
+$ uname -sm; python3.12 --version
+Linux x86_64
+Python 3.12.3
+$ python3.12 -m venv .venv
+  [4.5s elapsed, exit 0]
+$ .venv/bin/pip install -r requirements.txt
+  [41.8s elapsed, exit 0]
+$ du -sh .venv
+367M
+$ .venv/bin/pip check
+No broken requirements found.
+$ .venv/bin/python -c 'import anthropic, fastembed, mcp, psycopg, pgvector; ...'
+  anthropic        1.2.0
+  pydantic         2.13.5
+  httpx            0.28.1
+  fastembed        0.8.0
+  onnxruntime      1.23.2
+  numpy            2.5.2
+  tokenizers       0.23.1
+  huggingface_hub  1.29.0
+  psycopg          3.3.5
+  pgvector         0.5.0
+  mcp              2.1.1
+$ (cd repo && ../.venv/bin/python scripts/ch10_run.py --selftest | head -1)
+selftest OK
+$ (cd repo && ../.venv/bin/python scripts/ch11_pgvector.py --verify | tail -2)
+  File "/tmp/claude-0/-home-user-dev-to-ai-engineer/8e5cdad4-8bd6-5ef6-92de-d6cb6843bbc1/scratchpad/appB/.venv/lib/python3.12/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ProxyError: 403 Forbidden
+
+$ sudo apt-get install -y postgresql-16 postgresql-16-pgvector
+  [3.5s elapsed, exit 0]
+$ dpkg-query -W postgresql-16 postgresql-16-pgvector
+postgresql-16	16.15-0ubuntu0.24.04.1
+postgresql-16-pgvector	0.6.0-1
+
+$ sudo pg_createcluster 16 book --port 5433 --start
+  [3.5s elapsed, exit 0]
+$ sudo -u postgres psql -p 5433 -c "ALTER USER postgres PASSWORD 'ch11'"
+  ok
+$ .venv/bin/python pgsmoke.py
+server : b'16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)'
+vector : b'0.6.0'
+ivfflat : nearest to [1,0,0] -> ids [0, 3]
+hnsw    : nearest to [1,0,0] -> ids [0, 3]
+$ .venv/bin/python pgsmoke.py      # re-run after decoding the version strings
+server : 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+vector : 0.6.0
+ivfflat : nearest to [1,0,0] -> ids [0, 3]
+hnsw    : nearest to [1,0,0] -> ids [0, 3]
+
+$ .venv/bin/python -c "from fastembed import TextEmbedding; TextEmbedding('sentence-transformers/all-MiniLM-L6-v2', cache_dir='.fastembed_cache')"
+httpx.ProxyError: 403 Forbidden
+
+$ .venv/bin/python scripts/appendix_b_versions.py
+  anthropic        1.2.0
+  pydantic         2.13.5
+  httpx            0.28.1
+  fastembed        0.8.0
+  onnxruntime      1.23.2
+  numpy            2.5.2
+  tokenizers       0.23.1
+  huggingface_hub  1.29.0
+  psycopg          3.3.5
+  pgvector         0.5.0
+  mcp              2.1.1
+$ .venv/bin/python scripts/appendix_b_pgsmoke.py
+server : 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)
+vector : 0.6.0
+ivfflat : nearest to [1,0,0] -> ids [0, 3]
+hnsw    : nearest to [1,0,0] -> ids [0, 3]

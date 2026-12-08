@@ -1,0 +1,12 @@
+records 398
+sessions with spans 48
+spans 266
+truncated spans 21
+stop_reason {'tool_use': 156, 'end_turn': 110}
+finals 48 handoffs 83
+
+print_session('2026-09-05T21:46:23+00:00|cap2|honest|r1|Q1'):
+orchestrator step=0 stop=tool_use tools=ask_inventory
+  worker:inventory step=0 stop=tool_use tools=lookup_stock
+  worker:inventory step=1 stop=end_turn tools=-
+orchestrator step=1 stop=end_turn tools=-

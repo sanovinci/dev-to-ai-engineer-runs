@@ -1,0 +1,85 @@
+
+COUNTED
+--------------------------------------------------------------------------
+ch1-sampling-2026-09-07.jsonl               per_call         40 calls /   40 records
+ch10-2026-09-06.jsonl                       per_call         37 calls /   39 records
+ch10-cancel-2026-09-06.jsonl                per_call          3 calls /    4 records
+ch10-error-probe-2026-09-07.jsonl           sum_http_requests      3 calls /    4 records
+ch13-cost-caching-2026-09-14.jsonl          per_call         30 calls /   35 records
+ch13-cost-caching-2026-09-15.jsonl          per_call          7 calls /    9 records
+ch13-cost-caching-2026-10-14-arm1-rep1.jsonlper_call          7 calls /    9 records
+ch13-cost-caching-2026-10-14-arm1-rep2.jsonlper_call          7 calls /    9 records
+ch13-cost-caching-2026-10-14-arm1-rep3.jsonlper_call          7 calls /    9 records
+ch2-collapse-2026-09-07.jsonl               per_call         40 calls /   41 records
+ch3-router-typed-2026-09-14.jsonl           ch3_special (+1 unlogged)     21 calls /    3 records
+ch3-router-typed-2026-10-14.jsonl           ch3_special (+1 unlogged)     21 calls /    3 records
+ch5-2026-08-30-prose.jsonl                  per_call         47 calls /   68 records
+ch5-2026-08-30.jsonl                        per_call         48 calls /   69 records
+ch5-runA-syscontrol-1.jsonl                 per_call         16 calls /   23 records
+ch5-runA-syscontrol-2.jsonl                 per_call         14 calls /   21 records
+ch5-runB-baseline-logged.jsonl              per_call          3 calls /    8 records
+ch5-runB-chunk1000-logged.jsonl             per_call          3 calls /    8 records
+ch5-runB-chunk1000.jsonl                    per_call          3 calls /    5 records
+ch5-runB-k4-logged.jsonl                    per_call          3 calls /    8 records
+ch5-runBprime-k4.jsonl                      per_call          4 calls /    6 records
+ch7-grader-rungs-2026-09-02.jsonl           per_call         36 calls /   39 records
+ch7-grader-rungs-round2-2026-09-03.jsonl    per_call         72 calls /   75 records
+ch7-judge-blind-2026-09-07.jsonl            per_call        144 calls /  145 records
+ch7-state-2026-09-14.jsonl                  per_call         94 calls /  147 records
+ch8-injection-2026-09-03.jsonl              sum_calls       131 calls /   72 records
+ch9-caps-2026-09-05.jsonl                   per_call        266 calls /  398 records
+ch9-smoke-2026-09-05.jsonl                  per_call         16 calls /   25 records
+
+STREAM EVENTS (not calls, excluded from the total)
+--------------------------------------------------------------------------
+ch10-events-2026-09-06.jsonl                events          108 calls /  108 records
+
+NO API CALLS IN THIS RUN
+--------------------------------------------------------------------------
+ch11-ivfflat-control-2026-09-06.jsonl       no_api            0 calls /    2 records
+ch11-ivfflat-rebuild-2026-09-06.jsonl       no_api            0 calls /    2 records
+ch11-pgvector-2026-09-06.jsonl              no_api            0 calls /    7 records
+ch4-gold-containment-2026-09-07.jsonl       no_api            0 calls /   21 records
+ch4-retrieval-2026-08-29.jsonl              no_api            0 calls /   41 records
+ch4-retrieval-2026-10-14-pinned-cold.jsonl  no_api            0 calls /   41 records
+ch4-retrieval-2026-10-14-rev-d139546.jsonl  no_api            0 calls /   41 records
+ch4-retrieval-2026-10-14.jsonl              no_api            0 calls /   41 records
+ch6-mcp-vs-function-2026-09-01.jsonl        no_api            0 calls /   28 records
+
+UNKNOWN — needs a rule before the total means anything
+--------------------------------------------------------------------------
+appendix-c-extraction-2026-09-15.jsonl      unknown           ? calls /   21 records
+appendix-c-injury-questions-2026-10-14.jsonlunknown           ? calls /   41 records
+appendix-c-retrieval-2026-10-14.jsonl       unknown           ? calls /  161 records
+
+BY BOOK CHAPTER (counted artifacts only)
+--------------------------------------------------------------------------
+Chapter 1       40 calls
+Chapter 2       40 calls
+Chapter 3       42 calls
+Chapter 7       94 calls
+Chapter 8      141 calls
+Chapter 10     252 calls
+Chapter 11     131 calls
+Chapter 12     282 calls
+Chapter 13      58 calls
+Chapter 14      43 calls
+
+Chapters 1 to 12, the runs before Chapter 13 in reading order: 1022 calls
+Every unknown artifact above belongs to Appendix C, which comes after
+Chapter 13, so this subtotal does not depend on them. It is still a
+floor: Chapter 1's first trial and Chapter 4's trace run were not kept.
+
+==========================================================================
+derived floor: 1123 API calls across 28 artifacts
+==========================================================================
+3 artifacts have no rule. Until they do, this
+number is a floor, not a total.
+
+Suggested sentence for Chapter 13's opening:
+  "it has made more than 1123 API calls"
+which is defensible from the records as they stand.
+
+Chapter 1's re-run adds calls. Re-run this after it and after
+any new harness, and put the output in the repo's
+'how to check a number' page.

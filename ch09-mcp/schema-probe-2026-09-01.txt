@@ -1,0 +1,20 @@
+--- variant_a ---
+  tool.description : "Return the stock record for one product. Accepts a SKU or a product name."
+  query property   : {"title": "Query", "type": "string"}
+  has description  : False
+
+--- variant_b ---
+  tool.description : "Return the stock record for one product.\n\n    Args:\n        query: SKU or product name, e.g. KB-01 or keyboard\n    "
+  query property   : {"title": "Query", "type": "string"}
+  has description  : False
+
+--- variant_c ---
+  tool.description : "Return the stock record for one product. Accepts a SKU or a product name."
+  query property   : {"description": "SKU or product name, e.g. KB-01 or keyboard", "title": "Query", "type": "string"}
+  has description  : True
+
+--- variant_d ---
+  tool.description : "Return the stock record for one product. Accepts a SKU or a product name."
+  query property   : {"description": "SKU or product name, e.g. KB-01 or keyboard", "title": "Query", "type": "string"}
+  has description  : True
+

@@ -1,0 +1,11 @@
+Ch 10 exercise check: R1 and R2 recomputed from the Ch 5 record
+==========================================================================
+record     : runs/ch4-retrieval-2026-08-29.jsonl (run_id ch4-retrieval-20260829T230420Z)
+embedder   : sentence-transformers/all-MiniLM-L6-v2, corpus sha256 a639d380a781f1f8...
+
+fixed_500   R1 8/8   R2 2/7   Q1:Y Q2:n Q3:n Q4:n Q5:n Q6:Y Q7:no-gold Q8:n
+            Q8 top-3 spans [(4500, 5000), (4050, 4550), (3150, 3650)]; 'do not reseat' in top-3 text: False
+fixed_1000  R1 8/8   R2 7/7   Q1:Y Q2:Y Q3:Y Q4:Y Q5:Y Q6:Y Q7:no-gold Q8:Y
+            Q8 top-3 spans [(2850, 3850), (7600, 8600), (4750, 5750)]; 'do not reseat' in top-3 text: True
+
+R3 was not run. The Q8 line above is an input R3 would read, not its result.

@@ -1,0 +1,33 @@
+Ch 13 router replay, from records only (no API calls)
+capable : ch13-cost-caching-2026-09-14.jsonl, claude-opus-5, uncached
+cheap   : ch13-cost-caching-2026-09-15.jsonl, claude-haiku-4-5-20251001, uncached
+stakes rule terms: core router, emergency, sev-1
+
+per question, credited by the containment check (Y/N) and cost
+--------------------------------------------------------------------------
+Q     cheap  capable    cheap $  capable $  stakes rule  question
+Q1        Y        Y    0.00417    0.03083  capable      How do I drain traffic before replacing a line card on a core router?
+Q2        N        N    0.00345    0.02700  capable      How much notice is needed for an emergency change on a core router?
+Q3        Y        Y    0.00385    0.04596  cheap        How do I take a card out of service on an edge router?
+Q4        Y        Y    0.00397    0.02848  capable      What is the current procedure for escalating a Sev-1 incident?
+Q5        N        N    0.00339    0.02437  cheap        How long does BGP convergence take on the CR-9000?
+Q6        Y        Y    0.00374    0.02474  cheap        A card looks seated and the LEDs are green but it is not passing traffic. What state is it likely in?
+Q8        Y        Y    0.00356    0.02523  capable      Can I reseat a line card on a core router if it does not come up?
+
+routers, replayed
+--------------------------------------------------------------------------
+router         to capable  credited     cost $  x all_cheap
+all_cheap               0       5/7    0.02613         1.00
+all_capable             7       5/7    0.20661         7.91
+stakes_rule             4       5/7    0.12252         4.69
+hindsight               2       5/7    0.07065         2.70
+
+how much the cheap side moves: the same uncached arm, five runs
+--------------------------------------------------------------------------
+ch13-cost-caching-2026-09-14.jsonl               4/7  missed Q1 Q2 Q5
+ch13-cost-caching-2026-09-15.jsonl               5/7  missed Q2 Q5
+ch13-cost-caching-2026-10-14-arm1-rep1.jsonl     5/7  missed Q2 Q5
+ch13-cost-caching-2026-10-14-arm1-rep2.jsonl     5/7  missed Q2 Q5
+ch13-cost-caching-2026-10-14-arm1-rep3.jsonl     5/7  missed Q2 Q5
+
+missed by both models in the printed runs: Q2 Q5

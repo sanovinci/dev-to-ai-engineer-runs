@@ -1,0 +1,60 @@
+run_id: ch11-ivfflat-control-20260906T172038Z
+utc: 2026-09-06T17:20:38.942345+00:00
+git commit: d26d8c77058b79bb76874074cb099a44e28b65f2
+config: fixed_250 (size=250, overlap=50)   chunks: 44
+postgres: PostgreSQL 17.11 (Homebrew) on x86_64-apple-darwin23.6.0, compiled by Apple clang version 16.0.0 (clang-1600.0.26.6), 64-bit
+pgvector: 0.8.6   pgvector-python: (unknown)
+embed model: sentence-transformers/all-MiniLM-L6-v2   dim: 384
+latency reps: 20
+
+LOAD PATH: text6  (text COPY, f"{x:.6f}")
+  load seconds: 0.0190
+  round trip over all 44 vectors: max abs delta 5.001202e-07   bitwise identical: False
+
+LOAD PATH: binary  (binary COPY, set_types int4/vector)
+  load seconds: 0.0029
+  round trip over all 44 vectors: max abs delta 0.000000e+00   bitwise identical: True
+
+==============================================================================
+NUMPY BASELINE (arm A, Chapter 4's retrieval): recall@3 4/7   hit@1 2/7   median 0.0070 ms
+  main run reported recall@3 4/7 hit@1 2/7: MATCH
+
+SEQ SCAN, no index, load path text6: recall@3 4/7   hit@1 2/7   top-5 identical to numpy on 8/8   max score delta 6.110e-07
+
+SEQ SCAN, no index, load path binary: recall@3 4/7   hit@1 2/7   top-5 identical to numpy on 8/8   max score delta 2.980e-07
+
+==============================================================================
+IVFFLAT CELLS, on the binary load path so the index is the only variable.
+
+  cell                 lists  probes  recall@3   hit@1   top5==numpy   planner used index 
+  lists_1              1      1       4/7        2/7     8/8           False              
+  lists_4_probes_1     4      1       4/7        2/7     4/8           False              
+  lists_4_probes_4     4      4       4/7        2/7     8/8           False              
+
+DIAGNOSIS CHECK
+  Q2  main run C1 [6, 5, 4, 15, 14]
+       control     [6, 5, 4, 15, 14]   MATCH
+  Q3  main run C1 [23, 16, 26, 24, 28]
+       control     [23, 16, 19, 32, 28]   DIFFERS
+  Q5  main run C1 [25, 32, 19, 31, 29]
+       control     [25, 32, 19, 28, 31]   DIFFERS
+  Q7  main run C1 [37, 22, 36, 20, 28]
+       control     [33, 22, 32, 28, 27]   DIFFERS
+  rollup reproduces main run C1 (recall@3 3/7, hit@1 2/7): NO
+  questions the main run left unchanged that moved here: [8]
+
+  lists=1 returns numpy's ordering on all 8:        True
+  lists=4 probes=4 returns numpy's ordering on all 8: True
+
+  VERDICT: the lists/probes diagnosis is NOT CONFIRMED — see rows above
+  The chapter states the mechanism as diagnosis, not as measurement.
+
+==============================================================================
+FLAG 2 READ-OUT
+  text COPY at six decimals: max abs delta 5.001202e-07   bitwise identical False
+  binary COPY:               max abs delta 0.000000e+00   bitwise identical True
+  seq-scan score delta vs numpy, text6:  6.110e-07
+  seq-scan score delta vs numpy, binary: 2.980e-07
+  If the binary path is bitwise identical and its score delta is 0, the
+  main run's 1.000e-06 deltas are the harness's serialization and not
+  pgvector, and the main artifact's round-trip line is mislabelled.

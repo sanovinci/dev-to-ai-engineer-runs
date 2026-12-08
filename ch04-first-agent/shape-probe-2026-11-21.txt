@@ -1,0 +1,18 @@
+model claude-opus-4-6  sdk 1.2.0  python 3.12.16  2026-11-21T15:08:42.700874+00:00
+multi    rep 1: 2 tool_use blocks, stop=tool_use
+partial  rep 1: status=400 BadRequestError
+         error: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: toolu_01FxsXFVcrGqacXWWwiNCi39. Each `tool_use` block must have a corresponding `tool_result` block in the next message.'}, 'request_id': 'req_011ChGHS8Tu3jArsGN2z5N66'}
+reversed rep 1: stop=end_turn text='Here are your results:\n\n- **12 + 8 = 20**\n- **7 × 6 = 42**'
+multi    rep 2: 2 tool_use blocks, stop=tool_use
+partial  rep 2: status=400 BadRequestError
+         error: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: toolu_0184JAzMAKkYkgzo2Pd4pnpq. Each `tool_use` block must have a corresponding `tool_result` block in the next message.'}, 'request_id': 'req_011ChGHSWzie9jEeEkDRouFE'}
+reversed rep 2: stop=end_turn text='Here are your results:\n\n- **12 + 8 = 20**\n- **7 × 6 = 42**'
+multi    rep 3: 2 tool_use blocks, stop=tool_use
+partial  rep 3: status=400 BadRequestError
+         error: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'messages.2: `tool_use` ids were found without `tool_result` blocks immediately after: toolu_017Q978SCU4pQCumNS5JioXT. Each `tool_use` block must have a corresponding `tool_result` block in the next message.'}, 'request_id': 'req_011ChGHSrPYP3eMna7fksLzW'}
+reversed rep 3: stop=end_turn text='Here are your results:\n\n- **12 + 8 = 20**\n- **7 × 6 = 42**'
+is_error rep 1: steps=2 stop=end_turn text='It seems there was an unexpected error from the tool, but I can easily answer this one:\n\n**12 × 45 = 540**'
+is_error rep 2: steps=2 stop=end_turn text='It seems there was an unexpected error from the tool. However, I can tell you the answer directly:\n\n**12 × 45 = 540**'
+is_error rep 3: steps=2 stop=end_turn text='It seems there was an unexpected error from the calculator tool. However, I can tell you the answer directly:\n\n**12 × 45 = 540**'
+calls 15  input 8753  output 700  cost $0.0613
+exit 0

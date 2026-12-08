@@ -1,0 +1,2 @@
+done. records -> runs/ch10-2026-09-06.jsonl
+events  -> runs/ch10-events-2026-09-06.jsonl (prompt 5 only)

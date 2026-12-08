@@ -1,0 +1,29 @@
+date_utc : 2026-10-10T20:09:24.073176+00:00
+python   : 3.12.3   anthropic: 1.2.0
+platform : Linux-6.18.44-fc-v114-x86_64-with-glibc2.39
+
+WHY: MessageStream declares `text_stream: Iterator[str]` as a bare class
+annotation and assigns it in __init__ (self.text_stream = self.__stream_text__()).
+A bare annotation creates no class attribute, so the probe's class-level
+getattr reports ABSENT. On a real instance it is present.
+
+_messages.py:34  text_stream: Iterator[str]        <- annotation only
+_messages.py:50  self.text_stream = self.__stream_text__()
+
+name                        on class  on instance   verdict
+text_stream                    False         True   PROBE ARTIFACT
+get_final_message               True         True   real
+get_final_text                  True         True   real
+until_done                      True         True   real
+current_message_snapshot        True         True   real
+close                           True         True   real
+response                        True         True   real
+request_id                      True         True   real
+
+type(sync  instance.text_stream) : generator
+type(async instance.text_stream) : async_generator
+instance-only attrs (sync)       : ['text_stream']
+
+CONCLUSION: text_stream is the ONLY false ABSENT in the probe report.
+It is absent on all four stream classes and present on every instance.
+Every other verdict in ch10-sdk-probe-2026-09-06.txt is real.

@@ -1,0 +1,66 @@
+Ch 5 gold rule: overlap vs containment
+==========================================================================
+recomputed  : 2026-09-08T00:05:14+00:00
+from        : runs/ch4-retrieval-2026-08-29.jsonl
+source run  : ch4-retrieval-20260829T230420Z
+corpus      : corpus/mops.md  sha256 a639d380a781f1f8...
+threshold   : 0.50 of the gold span
+density     : 0.25 of the chunk
+
+No embeddings were computed. The rankings are the ones in the artifact;
+only the gold decision is recomputed. That is the whole point: the table
+moves without the pipeline moving.
+
+Rules:
+  overlap      chunk overlaps the gold span by any amount   (shipped)
+  containment  chunk covers >= 50% of the gold span
+  strict       chunk covers the whole gold span
+  density      >= 25% of the chunk is gold span (the only rule here that penalises width)
+
+--------------------------------------------------------------------------
+recall@3, by rule
+--------------------------------------------------------------------------
+config           n       overlap   containment        strict       density
+fixed_250        7        4/7           1/7           0/7           3/7   
+fixed_500        7        4/7           3/7           0/7           3/7   
+fixed_1000       7        7/7           7/7           6/7           4/7   
+section          7        4/7           4/7           4/7           4/7   
+section_path     7        5/7           5/7           5/7           5/7   
+
+--------------------------------------------------------------------------
+hit@1, by rule
+--------------------------------------------------------------------------
+config           n       overlap   containment        strict       density
+fixed_250        7        2/7           0/7           0/7           2/7   
+fixed_500        7        3/7           2/7           0/7           2/7   
+fixed_1000       7        4/7           4/7           3/7           3/7   
+section          7        2/7           2/7           2/7           2/7   
+section_path     7        1/7           1/7           1/7           1/7   
+
+--------------------------------------------------------------------------
+what moved, per question
+--------------------------------------------------------------------------
+  fixed_250      Q2  recall@3 True -> False   gold POL-001 (paragraphs 2 and 4) (953c)
+      rank1 chunk   6 [1200:1450]   250c  covers  26.2%  POL-001 — Maintenance Windows
+      rank2 chunk   5 [1000:1250]   250c  covers  26.2%  POL-001 — Maintenance Windows
+      rank3 chunk  22 [4400:4650]   250c  covers   0.0%  MOP-014 — Line Card Replacement, Edge Router
+  fixed_250      Q3  recall@3 True -> False   gold MOP-014 > Procedure (189c)
+      rank1 chunk  23 [4600:4850]   250c  covers   0.0%  MOP-021 — Line Card Replacement, Core Router
+      rank2 chunk  16 [3200:3450]   250c  covers   0.0%  POL-003-OLD — Escalation (DEPRECATED)
+      rank3 chunk  19 [3800:4050]   250c  covers  24.3%  MOP-014 — Line Card Replacement, Edge Router
+  fixed_250      Q4  recall@3 True -> False   gold POL-003 — Escalation (CURRENT) (398c)
+      rank1 chunk  15 [3000:3250]   250c  covers   0.0%  POL-003-OLD — Escalation (DEPRECATED)
+      rank2 chunk  14 [2800:3050]   250c  covers   0.0%  POL-003-OLD — Escalation (DEPRECATED)
+      rank3 chunk  12 [2400:2650]   250c  covers  16.3%  POL-003 — Escalation (CURRENT)
+  fixed_500      Q1  recall@3 True -> False   gold MOP-021 > Procedure (453c)
+      rank1 chunk  10 [4500:5000]   500c  covers  17.0%  MOP-021 — Line Card Replacement, Core Router
+      rank2 chunk   9 [4050:4550]   500c  covers   0.0%  MOP-014 — Line Card Replacement, Edge Router
+      rank3 chunk   7 [3150:3650]   500c  covers   0.0%  POL-003-OLD — Escalation (DEPRECATED)
+
+--------------------------------------------------------------------------
+summary
+--------------------------------------------------------------------------
+  recall@3 under overlap      4 / 4 / 7 / 4 / 5   (order: fixed_250, fixed_500, fixed_1000, section, section_path)
+  recall@3 under containment  1 / 3 / 7 / 4 / 5   (order: fixed_250, fixed_500, fixed_1000, section, section_path)
+  recall@3 under strict       0 / 0 / 6 / 4 / 5   (order: fixed_250, fixed_500, fixed_1000, section, section_path)
+  recall@3 under density      3 / 3 / 4 / 4 / 5   (order: fixed_250, fixed_500, fixed_1000, section, section_path)

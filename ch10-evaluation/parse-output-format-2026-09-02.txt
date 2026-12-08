@@ -1,0 +1,132 @@
+python           : 3.12.13
+anthropic        : 1.2.0
+pydantic         : 2.13.5
+model            : claude-opus-5
+prompt           : Extract vendor and total: ACME Corp, $412.50
+
+========================================================================
+A. What output_format accepts (local: TypeAdapter + transform_schema)
+========================================================================
+
+--- pydantic BaseModel ---
+  pydantic schema : {"properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "Invoice", "type": "object"}
+  schema sent     : {"additionalProperties": false, "properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "Invoice", "type": "object"}
+
+--- TypedDict ---
+  pydantic schema : {"properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "InvoiceTD", "type": "object"}
+  schema sent     : {"additionalProperties": false, "properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "InvoiceTD", "type": "object"}
+
+--- dataclass ---
+  pydantic schema : {"properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "InvoiceDC", "type": "object"}
+  schema sent     : {"additionalProperties": false, "properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "InvoiceDC", "type": "object"}
+
+--- list[BaseModel] ---
+  pydantic schema : {"$defs": {"Invoice": {"properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "Invoice", "type": "object"}}, "items": {"$ref": "#/$defs/Invoice"}, "type": "array"}
+  schema sent     : {"$defs": {"Invoice": {"additionalProperties": false, "properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "Invoice", "type": "object"}}, "items": {"$ref": "#/$defs/Invoice"}, "type": "array"}
+
+--- bare str ---
+  pydantic schema : {"type": "string"}
+  schema sent     : {"type": "string"}
+
+--- dict schema (not a type) ---
+  REJECTED by parse(): TypeError, `output_format` must be a type;
+  pass a schema dict as output_config={'format': ...} instead
+
+========================================================================
+B. REAL CALLS: one per accepted type, and the ParsedMessage surface
+========================================================================
+
+--- REAL CALL, output_format=pydantic BaseModel ---
+  type(r)                : ParsedMessage[TypeVar]
+  r.stop_reason          : end_turn
+  r.usage                : 268 in / 23 out
+  [b.type for b in r.content]: ['text']
+  r.content[0].text      : '{"vendor": "ACME Corp", "total": 412.50}'
+  r.parsed_output        : Invoice(vendor='ACME Corp', total=412.5)
+  type(r.parsed_output)  : <class '__main__.Invoice'>
+  r.content[0].parsed_output is r.parsed_output: True
+
+--- REAL CALL, output_format=TypedDict ---
+  type(r)                : ParsedMessage[TypeVar]
+  r.stop_reason          : end_turn
+  r.usage                : 271 in / 21 out
+  [b.type for b in r.content]: ['text']
+  r.content[0].text      : '{"vendor":"ACME Corp","total":412.50}'
+  r.parsed_output        : {'vendor': 'ACME Corp', 'total': 412.5}
+  type(r.parsed_output)  : <class 'dict'>
+  r.content[0].parsed_output is r.parsed_output: True
+
+--- REAL CALL, output_format=list[BaseModel] ---
+  type(r)                : ParsedMessage[TypeVar]
+  r.stop_reason          : end_turn
+  r.usage                : 327 in / 23 out
+  [b.type for b in r.content]: ['text']
+  r.content[0].text      : '[{"vendor":"ACME Corp","total":412.50}]'
+  r.parsed_output        : [Invoice(vendor='ACME Corp', total=412.5)]
+  type(r.parsed_output)  : <class 'list'>
+  r.content[0].parsed_output is r.parsed_output: True
+
+========================================================================
+B2. ParsedMessage vs Message: what the subclass adds
+========================================================================
+  ParsedMessage bases    : ['Message', 'Generic']
+  attrs on ParsedMessage not on Message: ['__orig_bases__', '__parameters__', 'parsed_output']
+  attrs on ParsedTextBlock not on TextBlock: ['__api_exclude__', '__orig_bases__', '__parameters__']
+
+========================================================================
+C1. REAL CALL: malformed by truncation (max_tokens=16)
+========================================================================
+  RAISED ValidationError
+  str(e):
+    1 validation error for Invoice
+      Invalid JSON: EOF while parsing a value at line 1 column 30 [type=json_invalid, input_value='{"vendor":"ACME Corp","total":', input_type=str]
+        For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+  e.errors(): [{"type": "json_invalid", "loc": [], "msg": "Invalid JSON: EOF while parsing a value at line 1 column 30", "input": "{\"vendor\":\"ACME Corp\",\"total\":", "ctx": {"error": "EOF while parsing a value at line 1 column 30"}, "url": "https://errors.pydantic.dev/2.13/v/json_invalid"}]
+  has .response/.message attr: False False
+
+========================================================================
+C1b. REAL CALL: same request through create() + output_config, to see the bytes parse() choked on
+========================================================================
+  stop_reason : max_tokens
+  usage       : 285 in / 16 out
+  content     : [('text', '\'{"vendor": "ACME Corp", "total\'')]
+
+========================================================================
+C2. REAL CALL: a constraint the transform drops (pattern)
+========================================================================
+  schema sent: {"additionalProperties": false, "properties": {"total": {"title": "Total", "type": "number"}, "vendor": {"description": "{pattern: ^ACME-[0-9]{4}$}", "title": "Vendor", "type": "string"}}, "required": ["vendor", "total"], "title": "StrictInvoice", "type": "object"}
+  NO RAISE. r.parsed_output = StrictInvoice(vendor='ACME-0000', total=412.5)
+
+========================================================================
+C3. LOCAL: parse_response() driven directly, no network
+========================================================================
+
+--- truncated JSON: '{"vendor": "ACME Corp", "tot' ---
+  RAISED ValidationError
+    1 validation error for Invoice
+      Invalid JSON: EOF while parsing a string at line 1 column 28 [type=json_invalid, input_value='{"vendor": "ACME Corp", "tot', input_type=str]
+        For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+
+--- not JSON at all: 'The vendor is ACME Corp and the total is $412.50.' ---
+  RAISED ValidationError
+    1 validation error for Invoice
+      Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='The vendor is ACME Corp ...d the total is $412.50.', input_type=str]
+        For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+
+--- valid JSON, wrong shape: '{"supplier": "ACME Corp"}' ---
+  RAISED ValidationError
+    2 validation errors for Invoice
+    vendor
+      Field required [type=missing, input_value={'supplier': 'ACME Corp'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.13/v/missing
+    total
+      Field required [type=missing, input_value={'supplier': 'ACME Corp'}, input_type=dict]
+        For further information visit https://errors.pydantic.dev/2.13/v/missing
+
+--- valid JSON, right shape: '{"vendor": "ACME Corp", "total": 412.5}' ---
+  returned: ParsedMessage[TypeVar] parsed_output = Invoice(vendor='ACME Corp', total=412.5)
+
+========================================================================
+C4. LOCAL: a response with no text block at all
+========================================================================
+  returned: ParsedMessage[TypeVar] parsed_output = None -- no raise

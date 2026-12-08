@@ -1,0 +1,15 @@
+Ch 13 classifier router, claude-haiku-4-5-20251001, 3 passes
+replayed against ch13-cost-caching-2026-09-15.jsonl (cheap) and ch13-cost-caching-2026-09-14.jsonl (capable)
+
+pass 1: Q1=hard  Q2=hard  Q3=routine  Q4=routine  Q5=hard  Q6=hard  Q8=hard
+        to capable 5, credited 5/7, classify $0.00213 + answers $0.13998 = $0.14211
+pass 2: Q1=hard  Q2=hard  Q3=routine  Q4=routine  Q5=hard  Q6=hard  Q8=hard
+        to capable 5, credited 5/7, classify $0.00212 + answers $0.13998 = $0.14210
+pass 3: Q1=hard  Q2=hard  Q3=routine  Q4=routine  Q5=hard  Q6=hard  Q8=hard
+        to capable 5, credited 5/7, classify $0.00213 + answers $0.13998 = $0.14211
+
+all-cheap baseline: $0.02613
+pass 1: 5.44x all-cheap
+pass 2: 5.44x all-cheap
+pass 3: 5.44x all-cheap
+labels identical across passes: True

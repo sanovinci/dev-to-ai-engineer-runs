@@ -1,0 +1,87 @@
+
+=== Q1 / single ===
+How many headsets are in stock?
+---
+There are **7 headsets** currently in stock (SKU: HS-03), priced at **$89.00** each.
+
+=== Q2 / single ===
+How much notice does an emergency change need on a core router?
+---
+Based on the network operations documents, here's the answer:
+
+**An emergency change on a core router (a Tier 1 device) requires only one hour of notice**, compared to the standard ten business days normally required for Tier 1 changes. A four-hour maintenance window must still be reserved.
+
+Here's the key passage I relied on:
+
+> *"Emergency changes are exempt from the notice periods above. An emergency change requires verbal approval from the on-call network lead and a written record filed within twenty-four hours. Emergency changes to Tier 1 devices still require a four-hour window to be reserved, but the window may be reserved with **one hour of notice** rather than ten business days."*
+
+=== Q3 / single ===
+What is the total value of the webcams on hand?
+---
+The total value of webcams on hand is **$186.00**.
+
+- **SKU:** WC-04
+- **Product:** Webcam
+- **Quantity on hand:** 3
+- **Unit price:** $62.00
+- **Total value:** 3 × $62.00 = **$186.00**
+
+=== Q4 / single ===
+We are short on mice. What would it cost to bring them to 10 units, and what is the change process for ordering hardware?
+---
+**Total cost to bring mice to 10 units: $195.00**
+
+---
+
+### 📋 Change Process for Ordering Hardware
+
+The network operations documents describe a **change window process** based on device tiers, rather than a specific hardware-ordering procedure. Here's what the documents state:
+
+> *Changes are classified into three window classes. Window class is determined by device tier, not by the size of the change.*
+>
+> - **Tier 1** (core routers & core switches): Requires a **four-hour approved window**, submitted **no later than ten business days** before the change date. Must be approved by the **change advisory board** and the **on-call network lead**.
+> - **Tier 2** (edge routers, aggregation switches, route reflectors): Requires a **two-hour window** submitted **five business days** ahead.
+> - **Tier 3** (access switches, out-of-band console servers, lab equipment): May be made during the **standing weekly window** with no separate submission.
+>
+> *Emergency changes are exempt from the notice periods above. An emergency change requires verbal approval from the on-call network lead and a written record filed within twenty-four hours.*
+
+**Note:** The documents cover network change management procedures but do not contain a specific process for *ordering* hardware (e.g., procurement or purchase orders). You may need to consult a separate procurement or purchasing policy for that information.
+
+=== Q5 / single ===
+Can I reseat a line card on a core router, and how many spares do we hold?
+---
+Here's what I found:
+
+---
+
+### Reseating a Line Card on a Core Router
+
+Yes — the procedure is covered in **MOP-021 — Line Card Replacement, Core Router** (for the **CR-9000 platform**). Key points from the documents:
+
+> **Pre-checks:** Confirm the card is showing as failed in the chassis inventory. Confirm a spare card of the same part number is on site. Confirm both peer devices are carrying traffic and neither is in a degraded state.
+
+> **Procedure:** Drain traffic from the affected card before removal.
+
+> **Rollback:** If the replacement card does not reach `ok` state within ten minutes, **reseat once**. If it still does not come up, reinstall the original card and restore traffic using the reverse of the drain commands above.
+
+So reseating is explicitly mentioned as a rollback step — you may reseat the card **once** if the replacement doesn't come up within ten minutes.
+
+---
+
+### Spare Stock Levels
+
+Unfortunately, I was **unable to find a stock record** for core router line cards (searched under "line card," "CR-9000 line card," and "CR-9000"). The inventory system does not appear to have a matching entry. You may want to check with the warehouse team or verify the exact SKU/part number for the spare line cards.
+
+=== Q6 / single ===
+What is a good reorder policy for slow-moving items?
+---
+The network operations documents I searched do not contain any information about reorder policies for slow-moving items. The documents cover network operations topics such as change management, incident escalation, and hardware maintenance procedures.
+
+This question falls outside the scope of the documents available to me. If you have a different source or database you'd like me to check, please let me know. Otherwise, I'm happy to help with questions about **product stock levels and prices** or **network operations procedures and policies**.
+
+--- calls / steps / peak context tokens ---
+Traceback (most recent call last):
+  File "/Users/hassanmansour/dev-to-ai-engineer/scripts/ch5_run.py", line 404, in <module>
+    if r["prompt_id"] == pid and r["arm"] == arm and "input_tokens" in r]
+       ~^^^^^^^^^^^^^
+KeyError: 'prompt_id'

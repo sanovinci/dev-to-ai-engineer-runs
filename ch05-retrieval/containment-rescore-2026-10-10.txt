@@ -1,0 +1,40 @@
+rescore of: runs/ch4-retrieval-2026-08-29.jsonl
+artifact sha256: ad07fbccb6aeddf33eb281eadd0a612855f93e86ed7bac27cb5104bc5dc2d63c
+artifact run_id: ch4-retrieval-20260829T230420Z   utc: 2026-08-29T23:04:20.024594+00:00
+artifact gold_match_rule: fixed_*: chunk overlaps gold answer span by any amount; section/section_path: chunk IS the gold section. required_strings matched case-insensitively over the union of top 3. recall@3 denominator 7, Q7 excluded.
+rescored at: 2026-10-10T20:09:00.595630+00:00
+python: 3.13.16
+method: rankings and spans read from the artifact's top5 rows; no
+  embedding recomputed. fixed_* containment: chunk.start <= span.start
+  and chunk.end >= span.end. section configs unchanged.
+
+overlap rule recomputed vs recorded gold flag: 105 rows, 0 mismatches
+recorded hit@1/hit@3 vs recorded flags: 0 disagreements
+
+PER QUESTION — hit@3, overlap -> containment (fixed_* only)
+
+        fixed_250       fixed_500       fixed_1000      section         section_path    
+  Q1    n -> n          Y -> n          Y -> Y          n -> n          Y -> Y          
+  Q2    Y -> n          Y -> n          Y -> n          Y -> Y          Y -> Y          
+  Q3    Y -> n          n -> n          Y -> Y          Y -> Y          Y -> Y          
+  Q4    Y -> n          Y -> n          Y -> Y          Y -> Y          Y -> Y          
+  Q5    n -> n          n -> n          Y -> Y          n -> n          n -> n          
+  Q6    Y -> n          Y -> n          Y -> Y          Y -> Y          Y -> Y          
+  Q8    n -> n          n -> n          Y -> Y          n -> n          n -> n          
+
+  recall@3 overlap      4/7        4/7        7/7        4/7        5/7        
+  recall@3 containment  0/7        0/7        6/7        4/7        5/7        
+  hit@1    overlap      2/7        3/7        4/7        2/7        1/7        
+  hit@1    containment  0/7        0/7        3/7        2/7        1/7        
+                        fixed_250  fixed_500  fixed_1000 section    section_path
+
+CELLS LOST UNDER CONTAINMENT
+  fixed_500 Q1 gold span [4923-5376] 453c: overlap credited rank 1 c10 [4500-5000]; none contains the span
+  fixed_250 Q2 gold span [551-1504] 953c: overlap credited rank 1 c6 [1200-1450], rank 2 c5 [1000-1250]; none contains the span
+  fixed_500 Q2 gold span [551-1504] 953c: overlap credited rank 1 c2 [900-1400], rank 3 c3 [1350-1850]; none contains the span
+  fixed_1000 Q2 gold span [551-1504] 953c: overlap credited rank 1 c1 [950-1950], rank 3 c0 [0-1000]; none contains the span
+  fixed_250 Q3 gold span [3657-3846] 189c: overlap credited rank 3 c19 [3800-4050]; none contains the span
+  fixed_250 Q4 gold span [2067-2465] 398c: overlap credited rank 3 c12 [2400-2650]; none contains the span
+  fixed_500 Q4 gold span [2067-2465] 398c: overlap credited rank 2 c5 [2250-2750]; none contains the span
+  fixed_250 Q6 gold span [7978-8263] 285c: overlap credited rank 1 c41 [8200-8450], rank 2 c40 [8000-8250]; none contains the span
+  fixed_500 Q6 gold span [7978-8263] 285c: overlap credited rank 1 c18 [8100-8600], rank 2 c17 [7650-8150]; none contains the span

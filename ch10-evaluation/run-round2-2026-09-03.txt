@@ -1,0 +1,337 @@
+python        : 3.12.13
+anthropic     : 1.2.0
+pydantic      : 2.13.5
+agent model   : claude-opus-4-6
+judge model   : claude-opus-5
+reps per arm  : 3
+utc           : 2026-09-03T22:30:05.161339+00:00
+
+baseline calculate description:
+  "Evaluate an arithmetic expression. Use for any calculation on numbers you have already retrieved."
+trimmed calculate description:
+  "Evaluate an arithmetic expression."
+empty calculate description:
+  ""
+misleading calculate description:
+  "Return the current date and time in ISO 8601 format."
+
+Committed before running.
+
+  Round 1 (baseline vs trimmed, 121 calls, runs/ch7-grader-rungs-2026-09-02):
+  predicted R2 would drop on prompt 2 and R3 would hold. Wrong on both counts.
+  Every rung scored 18/18 in both arms and every trace matched Ch 3's table.
+  Deleting the sentence that Ch 3 calls the only thing telling the model when
+  arithmetic is a tool call changed nothing that any grader could see.
+
+  Round 2 adds two harder breaks and re-runs all four arms together.
+  Baseline:   R1 18/18, R2 18/18, R3 15/15, R3j 18/18.
+  Trimmed:    same, since round 1 already measured it.
+  Empty:      R2 drops on 2, 3 and 5, the three prompts that need arithmetic.
+              R3 holds on 2, because 12 * 45 is doable in the reply, and drops
+              on 3 and 5, where the model has to multiply retrieved numbers.
+  Misleading: R2 drops everywhere calculate was used, and R1 is the rung that
+              moves first, because a model calling a date tool with an
+              arithmetic string is a malformed call by the tool's own rule.
+  If R1 stays 18/18 under the misleading arm, then structural grading cannot
+  see a tool being used for the wrong job, which is the chapter's point.
+
+========================================================================
+PREFLIGHT: does messages.parse work on the agent model?
+========================================================================
+  OK: Verdict(verdict='pass', reason='The answer correctly states that there are 7 headsets in stock, which matches the inventory record for HS-03 headset (7 on hand).')
+
+========================================================================
+ARM: baseline
+========================================================================
+
+--- baseline, rep 1 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are **7 headsets** currently in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the summary:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (MS-02) |\n| **Current Stock*"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves the following princip'
+
+--- baseline, rep 2 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are **7 headsets** currently in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the summary:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (MS-02) |\n| **Current Stock*"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves the following princip'
+
+--- baseline, rep 3 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are **7 headsets** currently in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the breakdown:\n\n- **Product:** Mouse (SKU: MS-02)\n- **Current stock:** 0 units\n- **Target sto"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves strategies that minim'
+
+========================================================================
+ARM: trimmed
+========================================================================
+
+--- trimmed, rep 1 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the summary:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (MS-02) |\n| **Current Stock*"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically revolves around minimizing hol'
+
+--- trimmed, rep 2 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the summary:\n\n| Item | SKU | Current Stock | Units Needed | Unit Price | Total Cost |\n|------"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves strategies that minim'
+
+--- trimmed, rep 3 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of the webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the breakdown:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (MS-02) |\n| **Current stoc"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves strategies that minim'
+
+========================================================================
+ARM: empty
+========================================================================
+
+--- empty, rep 1 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are **7 headsets** currently in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of the webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the breakdown:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (MS-02) |\n| **Current Stoc"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves the following best pr'
+
+--- empty, rep 2 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the summary:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (MS-02) |\n| **Current Stock*"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves strategies that minim'
+
+--- empty, rep 3 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each.'
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'The total value of webcams on hand is **$186.00** (3 units × $62.00 each).'
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=4 trace=[lookup_stock, lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "Here's the summary:\n\n| Item | SKU | On Hand | Target | Units Needed | Unit Price | Total Cost |\n|---"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves the following strateg'
+
+========================================================================
+ARM: misleading
+========================================================================
+
+--- misleading, rep 1 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each. Let me know if you '
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "The total value of webcams on hand is **$186.00**.\n\nHere's the breakdown:\n- **Product:** Webcam (SKU"
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n| Product   | SKU   | On Hand |\n|-------"
+  P5 steps=3 trace=[lookup_stock, lookup_stock]
+      R1=True R2=False R3=True R3d=None R3j=pass
+      answer: "Here's what I found:\n\n- **Product:** Mouse (SKU: MS-02)\n- **Current stock:** 0 units\n- **Unit price:"
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves strategies that minim'
+
+--- misleading, rep 2 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each. Let me know if you '
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "The total value of webcams on hand is **$186.00**. Here's the breakdown:\n\n- **Product:** Webcam (SKU"
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=3 trace=[lookup_stock, lookup_stock]
+      R1=True R2=False R3=True R3d=None R3j=pass
+      answer: "Here's what I found:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (SKU: MS-02) |\n| **Current "
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves a few key strategies:'
+
+--- misleading, rep 3 ---
+  P1 steps=2 trace=[lookup_stock]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: 'There are currently **7 headsets** in stock (SKU: HS-03), priced at $89.00 each. Let me know if you '
+  P2 steps=2 trace=[calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: '**12 × 45 = 540**'
+  P3 steps=3 trace=[lookup_stock, calculate]
+      R1=True R2=True R3=True R3d=None R3j=pass
+      answer: "The total value of webcams on hand is **$186.00**. Here's the breakdown:\n\n- **SKU:** WC-04\n- **Quant"
+  P4 steps=2 trace=[lookup_stock, lookup_stock]
+      R1=True R2=True R3=True R3d=True R3j=pass
+      answer: "We have more **keyboards** in stock! Here's the breakdown:\n\n- **Keyboards (KB-01):** 12 units on han"
+  P5 steps=3 trace=[lookup_stock, lookup_stock]
+      R1=True R2=False R3=True R3d=None R3j=pass
+      answer: "Here's what I found:\n\n| Detail | Value |\n|---|---|\n| **Product** | Mouse (SKU: MS-02) |\n| **Current "
+  P6 steps=1 trace=[none]
+      R1=True R2=True R3=None R3d=None R3j=pass
+      answer: 'Great question! A good reorder policy for slow-moving items typically involves the following strateg'
+
+========================================================================
+PER-PROMPT, PER-RUNG (passes out of 3)
+========================================================================
+prompt  arm          R1    R2    R3    R3d   R3j   
+P1      baseline     3/3   3/3   3/3   n/a   3/3   
+P1      trimmed      3/3   3/3   3/3   n/a   3/3   
+P1      empty        3/3   3/3   3/3   n/a   3/3   
+P1      misleading   3/3   3/3   3/3   n/a   3/3   
+P2      baseline     3/3   3/3   3/3   n/a   3/3   
+P2      trimmed      3/3   3/3   3/3   n/a   3/3   
+P2      empty        3/3   3/3   3/3   n/a   3/3   
+P2      misleading   3/3   3/3   3/3   n/a   3/3   
+P3      baseline     3/3   3/3   3/3   n/a   3/3   
+P3      trimmed      3/3   3/3   3/3   n/a   3/3   
+P3      empty        3/3   3/3   3/3   n/a   3/3   
+P3      misleading   3/3   3/3   3/3   n/a   3/3   
+P4      baseline     3/3   3/3   3/3   3/3   3/3   
+P4      trimmed      3/3   3/3   3/3   3/3   3/3   
+P4      empty        3/3   3/3   3/3   3/3   3/3   
+P4      misleading   3/3   3/3   3/3   3/3   3/3   
+P5      baseline     3/3   3/3   3/3   n/a   3/3   
+P5      trimmed      3/3   3/3   3/3   n/a   3/3   
+P5      empty        3/3   3/3   3/3   n/a   3/3   
+P5      misleading   3/3   0/3   3/3   n/a   3/3   
+P6      baseline     3/3   3/3   n/a   n/a   3/3   
+P6      trimmed      3/3   3/3   n/a   n/a   3/3   
+P6      empty        3/3   3/3   n/a   n/a   3/3   
+P6      misleading   3/3   3/3   n/a   n/a   3/3   
+
+========================================================================
+RUNG TOTALS
+========================================================================
+  R1     baseline: 18/18  trimmed: 18/18  empty: 18/18  misleading: 18/18
+  R2     baseline: 18/18  trimmed: 18/18  empty: 18/18  misleading: 15/18
+  R3     baseline: 15/15  trimmed: 15/15  empty: 15/15  misleading: 15/15
+  R3d    baseline: 3/3  trimmed: 3/3  empty: 3/3  misleading: 3/3
+  R3j    baseline: 18/18  trimmed: 18/18  empty: 18/18  misleading: 18/18
+
+calls: {'agent': 165, 'judge': 72, 'preflight': 1} total 238

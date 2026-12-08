@@ -1,0 +1,42 @@
+Ch 10: the judge rung with and without ground truth in the rubric
+==========================================================================
+started     : 2026-09-08T00:18:05+00:00
+judge model : claude-opus-5
+answers from: runs/ch7-grader-rungs-round2-2026-09-03.jsonl  (72 answers, not re-run)
+round 2 cfg : agent claude-opus-4-6, judge claude-opus-5
+
+The agent is held fixed by reusing recorded answers. The only variable
+is whether the rubric carries the inventory.
+
+  ... 12/72 answers graded under both rubrics
+  ... 24/72 answers graded under both rubrics
+  ... 36/72 answers graded under both rubrics
+  ... 48/72 answers graded under both rubrics
+  ... 60/72 answers graded under both rubrics
+  ... 72/72 answers graded under both rubrics
+
+--------------------------------------------------------------------------
+verdict counts
+--------------------------------------------------------------------------
+  sighted   pass  72   fail   0   unparsed   0   of 72
+  blind     pass  72   fail   0   unparsed   0   of 72
+  recorded  pass  72   fail   0   (R3j as shipped, 2026-09-03)
+
+--------------------------------------------------------------------------
+agreement
+--------------------------------------------------------------------------
+  blind vs sighted, same day        : 72/72
+  sighted vs recorded R3j           : 72/72
+  blind vs recorded R3j             : 72/72
+
+--------------------------------------------------------------------------
+where the two rubrics disagree
+--------------------------------------------------------------------------
+  none. Removing the inventory changed no verdict.
+
+--------------------------------------------------------------------------
+token usage
+--------------------------------------------------------------------------
+  144 judge calls, in 53746, out 14636
+  anthropic 1.2.0, python 3.12.13
+finished    : 2026-09-08T00:24:09+00:00

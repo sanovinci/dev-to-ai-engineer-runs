@@ -1,0 +1,15 @@
+A. Draft 1 scorer on corpora with and without the answers
+   mops.md                                    7/7
+   mops.md reversed character by character    7/7
+   mops.md words shuffled, seed 0             7/7
+
+B. Draft 1 printed extractor on mops.md via pandoc HTML
+   bytes in  : 8,804
+   bytes out : 1,148
+   'CR-9000' occurrences in / out: 2 / 0
+   first five output lines:
+     # Network Operations Reference
+     ---
+     ## POL-001 — Maintenance Windows
+     ---
+     ## POL-002 — Device Naming

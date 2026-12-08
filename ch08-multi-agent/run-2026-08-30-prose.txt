@@ -1,0 +1,237 @@
+
+=== Q1 / single ===
+How many headsets are in stock?
+---
+There are **7 headsets** currently in stock (SKU: HS-03), priced at $89.00 each. Let me know if you need anything else!
+
+=== Q1 / orchestrator ===
+How many headsets are in stock?
+---
+There are currently **7 headsets** in stock (SKU: HS-03), priced at **$89.00** each. Let me know if you'd like any further details!
+
+=== Q2 / single ===
+How much notice does an emergency change need on a core router?
+---
+Based on the network operations documentation, here's what's required for an emergency change on a core router (a **Tier 1 device**):
+
+- **Notice required:** Only **1 hour of notice** (compared to the standard 10 business days for non-emergency Tier 1 changes).
+- **Change window:** A **4-hour window** must still be reserved, even for emergencies.
+- **Approvals:**
+  - **Verbal approval** from the on-call network lead.
+  - A **written record** must be filed within **24 hours** after the change.
+
+So while emergency changes are exempt from the normal notice periods, they still require a reserved 4-hour maintenance window and proper approval/documentation.
+
+=== Q2 / orchestrator ===
+How much notice does an emergency change need on a core router?
+---
+Based on our network operations documentation, here's what's required for an emergency change on a core router:
+
+- **Notice:** **1 hour** (instead of the standard 10 business days for Tier 1 devices like core routers).
+- **Maintenance Window:** A **4-hour window** must still be reserved.
+- **Approval:** **Verbal approval** from the on-call network lead.
+- **Documentation:** A **written record** must be filed within **24 hours** after the change.
+
+So while the notice period is significantly shortened from the normal 10 business days down to just 1 hour, you still need to reserve the full 4-hour maintenance window and get verbal sign-off from the on-call network lead before proceeding.
+
+=== Q3 / single ===
+What is the total value of the webcams on hand?
+---
+The total value of webcams on hand is **$186.00** (3 units × $62.00 each).
+
+=== Q3 / orchestrator ===
+What is the total value of the webcams on hand?
+---
+Based on the inventory data, here's the total value of webcams on hand:
+
+- **Webcams in stock:** 3 units
+- **Unit price:** $62.00
+- **Total value:** 3 × $62.00 = **$186.00**
+
+=== Q4 / single ===
+We are short on mice. What would it cost to bring them to 10 units, and what is the change process for ordering hardware?
+---
+Here's a summary:
+
+---
+
+### 🖱️ Mouse Stock (SKU: MS-02)
+
+| Detail | Value |
+|---|---|
+| **Current stock** | 0 units |
+| **Target stock** | 10 units |
+| **Units to order** | **10** |
+| **Unit price** | $19.50 |
+| **Total cost** | **$195.00** |
+
+---
+
+### 📋 Hardware Change / Ordering Process
+
+According to the network operations procedures, changes (including hardware orders) follow a **tiered window system** based on device classification:
+
+| Tier | Devices | Lead Time | Approval |
+|---|---|---|---|
+| **Tier 1** | Core routers & core switches | 4-hour window, submitted **10 business days** in advance | Change Advisory Board + on-call network lead |
+| **Tier 2** | Edge routers, aggregation switches, route reflectors | 2-hour window, submitted **5 business days** in advance | Change Advisory Board + on-call network lead |
+| **Tier 3** | Access switches, console servers, lab equipment | Standing weekly window, **no separate submission** required | — |
+
+> **Emergency changes** are exempt from these notice periods but require **verbal approval** from the on-call network lead and a **written record filed within 24 hours**.
+
+Mice would most likely fall under **Tier 3 / lab equipment**, so you could use the **standing weekly maintenance window** without a separate submission. Let me know if you'd like to proceed with the order!
+
+=== Q4 / orchestrator ===
+We are short on mice. What would it cost to bring them to 10 units, and what is the change process for ordering hardware?
+---
+Here's a combined summary for you:
+
+---
+
+### 🖱️ Restocking Mice to 10 Units
+
+| Detail | Value |
+|---|---|
+| **Current Stock** | 0 units |
+| **Units Needed** | 10 |
+| **Price per Unit** | $19.50 |
+| **Total Cost** | **$195.00** |
+
+---
+
+### 📋 Change Process for Hardware Work
+
+While there isn't a specific **procurement/ordering** procedure in the documentation, the **change management process** for hardware-related work is as follows:
+
+- **Tier 1 devices** (core routers & switches): 4-hour approved window, submitted **10 business days** in advance, requiring **Change Advisory Board + on-call network lead** approval.
+- **Tier 2 devices** (edge routers, aggregation switches, route reflectors): 2-hour window, submitted **5 business days** ahead.
+- **Tier 3 devices** (access switches, console servers, lab gear): Can be done during the **standing weekly window** with no separate submission.
+- **Emergency changes**: Exempt from notice periods but require **verbal approval** from the on-call network lead and a **written record within 24 hours**.
+
+> ⚠️ **Note:** The available documentation covers scheduling and approving hardware *work*, but not the procurement/purchasing process itself. You may need to check with your procurement team or a separate document set for the actual ordering procedure.
+
+=== Q5 / single ===
+Can I reseat a line card on a core router, and how many spares do we hold?
+---
+Here's what I found:
+
+---
+
+### Reseating / Replacing a Line Card on a Core Router
+
+**Yes, you can** — the procedure is covered in **MOP-021 (Line Card Replacement, Core Router)** for the **CR-9000 platform**. Key points:
+
+1. **Pre-checks:**
+   - Confirm the card shows as **failed** in the chassis inventory.
+   - Confirm a **spare of the same part number** is on site.
+   - Confirm **both peer devices** are carrying traffic and neither is degraded.
+
+2. **Procedure:** Drain traffic from the affected card before removal.
+
+3. **Rollback:** If a replacement card doesn't reach an `ok` state within **10 minutes**, you may **reseat it once**. If it still doesn't come up, reinstall the original card and restore traffic.
+
+---
+
+### Spare Stock
+
+Unfortunately, I wasn't able to find a stock record for core-router line cards (searched under "line card," "CR-9000 line card," and "NX-4200 line card"). This could mean:
+
+- The spares are tracked under a different SKU or product name.
+- Stock data hasn't been loaded for this item.
+
+**Could you provide the specific part number or SKU for the line card?** That will let me pull the exact spare count for you.
+
+=== Q5 / orchestrator ===
+Can I reseat a line card on a core router, and how many spares do we hold?
+---
+Here's what I found on both fronts:
+
+---
+
+### 🔧 Reseating a Line Card on a Core Router
+
+Yes, you can — it's covered under **MOP-021 (Line Card Replacement, Core Router)** for the **CR-9000 platform**. Here's the summary:
+
+1. **Pre-checks:**
+   - Confirm the card shows as failed in the chassis inventory.
+   - Confirm a spare card (same part number) is on site.
+   - Confirm both peer devices are carrying traffic and neither is degraded.
+
+2. **Procedure:**
+   - **Drain traffic** from the affected card before removal.
+   - Remove and reseat (or replace) the card.
+   - Verify the card reaches **`ok` state** in the chassis inventory within **10 minutes**.
+   - Restore configuration once confirmed healthy.
+
+3. **Rollback:**
+   - If the card doesn't come up after one reseat, reinstall the original card and reverse the drain commands.
+
+> ⚠️ **Note:** The NX-4200 (edge platform) does not support hot insertion on Slot 0 — that would require a chassis reload and becomes a Tier 2 four-hour change.
+
+---
+
+### 📦 Spare Line Card Stock
+
+Unfortunately, the inventory system wasn't able to locate a stock record for core router line card spares. This may be because the part is listed under a specific **SKU or part number** rather than a generic name. Could you provide the **exact SKU or part number** (it should be referenced on the card label or in the CR-9000 chassis inventory)? That will help me pull the current spare count for you.
+
+=== Q6 / single ===
+What is a good reorder policy for slow-moving items?
+---
+It looks like our internal documentation focuses on **network operations procedures and policies** (change management, incident escalation, hardware replacement, etc.) and doesn't contain inventory or supply-chain guidance on reorder policies for slow-moving items.
+
+That said, here are some **generally accepted best practices** for reordering slow-moving items:
+
+### 1. **Min-Max (s, S) Reorder Policy**
+- Set a **minimum stock level (s)** and a **maximum level (S)**.
+- Reorder only when stock drops to or below *s*, and order enough to bring it back up to *S*.
+- This avoids frequent, small orders and keeps carrying costs low.
+
+### 2. **Periodic Review**
+- Instead of continuous monitoring, review slow-movers on a **monthly or quarterly** cycle.
+- This reduces the overhead of tracking items that rarely sell.
+
+### 3. **Order-on-Demand / Just-in-Time**
+- For very slow-moving items, consider **not stocking at all** and ordering only when a customer request comes in—if lead times allow.
+
+### 4. **Safety Stock Based on Lead-Time Demand**
+- Keep a small **safety stock** calculated from average lead time × average demand, plus a buffer for variability.
+- Because demand is sporadic, use a **Poisson or intermittent-demand model** rather than normal-distribution assumptions.
+
+### 5. **ABC / XYZ Classification**
+- Classify slow-movers as **C-items** (low value/volume) and apply simpler, less frequent review policies to them, freeing up attention for fast-moving A-items.
+
+---
+
+**Key takeaway:** For slow-moving items, the goal is to **minimize holding costs and obsolescence risk** while still meeting demand. A **min-max policy with periodic review** is often the sweet spot.
+
+If you have a specific product in mind, I can look up its current stock level to help you decide on appropriate reorder thresholds!
+
+=== Q6 / orchestrator ===
+What is a good reorder policy for slow-moving items?
+---
+Here's what I found from both sources:
+
+1. **Inventory Data:** Our inventory system can look up specific products, but it doesn't automatically categorize items as "slow-moving." If you can share specific **product names or SKUs** you consider slow-moving, I can pull their current stock levels, reorder points, and thresholds to help evaluate their reorder setup.
+
+2. **Documented Policies:** Our current operations documentation (which focuses on network operations, change management, and hardware maintenance) **does not include reorder policies** for slow-moving items. This type of guidance would typically live in a **supply chain, procurement, or warehouse/inventory management** policy repository.
+
+### Recommended Next Steps
+
+- **Provide specific SKUs or product names** of slow-moving items so I can review their current stock levels and any existing reorder settings.
+- **Check with your supply chain or procurement team** — they may have a separate policy document covering reorder strategies for slow-moving inventory (e.g., min/max policies, periodic review cycles, or just-in-time ordering).
+
+Would you like to share some specific product names or SKUs so I can dig into the inventory details for you?
+
+--- calls / steps / peak context tokens ---
+Q1 single        calls= 2  steps={'single': 2}  peak_tokens=849
+Q1 orchestrator  calls= 4  steps={'orchestrator': 2, 'worker:inventory': 2}  peak_tokens=800
+Q2 single        calls= 2  steps={'single': 2}  peak_tokens=1214
+Q2 orchestrator  calls= 4  steps={'orchestrator': 2, 'worker:docs': 2}  peak_tokens=1569
+Q3 single        calls= 3  steps={'single': 3}  peak_tokens=953
+Q3 orchestrator  calls= 4  steps={'orchestrator': 2, 'worker:inventory': 2}  peak_tokens=840
+Q4 single        calls= 4  steps={'single': 4}  peak_tokens=1551
+Q4 orchestrator  calls= 7  steps={'orchestrator': 2, 'worker:inventory': 3, 'worker:docs': 2}  peak_tokens=1573
+Q5 single        calls= 3  steps={'single': 3}  peak_tokens=1563
+Q5 orchestrator  calls= 7  steps={'orchestrator': 2, 'worker:docs': 2, 'worker:inventory': 3}  peak_tokens=1422
+Q6 single        calls= 2  steps={'single': 2}  peak_tokens=1243
+Q6 orchestrator  calls= 5  steps={'orchestrator': 2, 'worker:inventory': 1, 'worker:docs': 2}  peak_tokens=2071

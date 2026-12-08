@@ -1,0 +1,61 @@
+Appendix C: Document Extraction and Chunker Fragility
+==========================================================================
+started     : 2026-09-15T23:07:58+00:00
+gold from   : runs/ch4-retrieval-2026-08-29.jsonl
+questions   : Q1, Q2, Q3, Q4, Q5, Q6, Q8  (Q7 excluded)
+rule        : chunk overlaps gold span by >= 50%
+
+loaded gold for 7 questions
+
+--------------------------------------------------------------------------
+arm: original
+--------------------------------------------------------------------------
+  chunked: 20 chunks
+    Q1  hit
+    Q2  hit
+    Q3  hit
+    Q4  hit
+    Q5  hit
+    Q6  hit
+    Q8  hit
+  accuracy: 7/7
+
+--------------------------------------------------------------------------
+arm: html-roundtrip
+--------------------------------------------------------------------------
+  rendering to HTML with pandoc...
+  SKIPPED: pandoc not available
+--------------------------------------------------------------------------
+arm: table-injury
+--------------------------------------------------------------------------
+  chunked: 20 chunks
+    Q1  hit
+    Q2  hit
+    Q3  hit
+    Q4  hit
+    Q5  hit
+    Q6  hit
+    Q8  hit
+  accuracy: 7/7
+
+--------------------------------------------------------------------------
+arm: visualheader-injury
+--------------------------------------------------------------------------
+  chunked: 20 chunks
+    Q1  hit
+    Q2  hit
+    Q3  hit
+    Q4  hit
+    Q5  hit
+    Q6  hit
+    Q8  hit
+  accuracy: 7/7
+
+--------------------------------------------------------------------------
+summary
+--------------------------------------------------------------------------
+  original                  7/7
+  table-injury              7/7
+  visualheader-injury       7/7
+
+finished    : 2026-09-15T23:07:58+00:00

@@ -1,0 +1,57 @@
+Ch 14: what the SDK raises, and what it retries
+==========================================================================
+started    : 2026-09-08T00:50:17+00:00
+anthropic  : 1.2.0
+model      : claude-opus-4-6
+python     : 3.12.13  macOS-14.8.1-x86_64-i386-64bit
+
+Every failure below was produced deliberately. 429 and 529 are not here,
+because they cannot be triggered on demand without abusing the API. What
+this probe can say about those two is only what the retry configuration
+says, and that is stated as such.
+
+--------------------------------------------------------------------------
+results
+--------------------------------------------------------------------------
+
+  401 bad api key
+    raised            : AuthenticationError
+    status_code       : 401
+    error.type        : authentication_error
+    http requests sent: 1  (sdk max_retries = 2)
+    retried first     : False
+    elapsed           : 0.159s
+    message           : Error code: 401 - {'type': 'error', 'error': {'type': 'authentication_error', 'message': 'API key is invalid.'}, 'request_id': None}
+
+  404 unknown model
+    raised            : NotFoundError
+    status_code       : 404
+    error.type        : not_found_error
+    http requests sent: 1  (sdk max_retries = 2)
+    retried first     : False
+    elapsed           : 0.321s
+    message           : Error code: 404 - {'type': 'error', 'error': {'type': 'not_found_error', 'message': 'model: claude-does-not-exist-9'}, 'request_id': 'req_011Ceq47YEJqJ99KRd2jUHmH'}
+
+  400 input over context window
+    raised            : BadRequestError
+    status_code       : 400
+    error.type        : invalid_request_error
+    http requests sent: 1  (sdk max_retries = 2)
+    retried first     : False
+    elapsed           : 0.757s
+    message           : Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'prompt is too long: 1200025 tokens > 1000000 maximum'}, 'request_id': 'req_011Ceq47Zg85Yo6RatBV38ES'}
+
+--------------------------------------------------------------------------
+what this does and does not establish
+--------------------------------------------------------------------------
+  Measured here : the exception class, the status, the error type and
+                  whether the SDK resent the request, for 401, 404 and
+                  an over-length 400.
+  NOT measured  : 429 and 529. No run in this book has produced either.
+                  The SDK's documented behaviour is to retry both up to
+                  max_retries (2), and the
+                  probe below reports that configuration rather than an
+                  observation of it.
+  Also untested : any retry library. No harness in this book uses one.
+
+finished   : 2026-09-08T00:50:19+00:00

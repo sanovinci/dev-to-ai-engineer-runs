@@ -1,0 +1,35 @@
+utc: 2026-10-14T20:39:43.257737+00:00
+repo: qdrant/all-MiniLM-L6-v2-onnx   huggingface_hub 1.29.0
+
+COMMITS (newest first)
+  d13954661f83248295ba75c1ed411eef3b7b936e  2026-09-30T10:54:52+00:00  fix: pad to batch-longest instead of fixed 128, which broke batches with 129-256 tokens (#7)
+  8f518e882455312b086101e60691f5e6e2f05c3c  2026-09-27T18:58:58+00:00  truncation 128 to 256 in tokenizer.json
+  944c7f61a294a6facbae64f99fb1a0b4f77bb60a  2026-09-27T18:56:56+00:00  remove max_length, set model_max_length to 256
+  5f1b8cd78bc4fb444dd171e59b18f3a3af89a079  2025-06-09T14:05:55+00:00  Fix description all-minilm-l6-v2-onnx description (#3)
+  2594acda6dd8a53ad373b3d19ff9b71fb78ec43e  2024-07-15T15:10:38+00:00  Add a note about modifier.idf (#2)
+  3942999820542d6d9f10f1ce34eba91196f42efb  2024-07-15T12:52:45+00:00  Added a model card (#1)
+  cb27c1f221563ca44e58ad2a694965db39c8153d  2024-01-16T08:09:43+00:00  Upload model.onnx with huggingface_hub
+  7c3c95c2bb5dc7854ecd9b1270259b6182aca6ba  2024-01-16T08:09:28+00:00  Upload vocab.txt with huggingface_hub
+  d3cd79ec2f68c039cbc4bc8a601c835eaab2f8bd  2024-01-16T08:09:26+00:00  Upload tokenizer.json with huggingface_hub
+  172fd3a577c8cc6628b15049e997d5f8130a47e9  2024-01-16T08:09:25+00:00  Upload config.json with huggingface_hub
+  9d814de9c711dcda5ad49f9c3c186e8e1d10f311  2024-01-16T08:09:25+00:00  Upload special_tokens_map.json with huggingface_hub
+  c9bf46f81895a9a0bf1a4d750029b34bf139a03a  2024-01-16T08:09:24+00:00  Upload tokenizer_config.json with huggingface_hub
+  c36863f89c81811d44f730bbee0c34613eac7878  2024-01-16T08:09:23+00:00  initial commit
+
+REVISION 5f1b8cd78bc4fb444dd171e59b18f3a3af89a079
+  model.onnx sha256: bbd7b466f6d58e646fdc2bd5fd67b2f5e93c0b687011bd4548c420f7bd46f0c5
+  tokenizer.json truncation: {"direction": "Right", "max_length": 128, "strategy": "LongestFirst", "stride": 0}
+  tokenizer.json padding:    {"strategy": {"Fixed": 128}, "direction": "Right", "pad_to_multiple_of": null, "pad_id": 0, "pad_type_id": 0, "pad_token": "[PAD]"}
+  tokenizer_config model_max_length: 512
+
+REVISION 8f518e882455312b086101e60691f5e6e2f05c3c
+  model.onnx sha256: bbd7b466f6d58e646fdc2bd5fd67b2f5e93c0b687011bd4548c420f7bd46f0c5
+  tokenizer.json truncation: {"direction": "Right", "max_length": 256, "strategy": "LongestFirst", "stride": 0}
+  tokenizer.json padding:    {"strategy": {"Fixed": 128}, "direction": "Right", "pad_to_multiple_of": null, "pad_id": 0, "pad_type_id": 0, "pad_token": "[PAD]"}
+  tokenizer_config model_max_length: 256
+
+REVISION d13954661f83248295ba75c1ed411eef3b7b936e
+  model.onnx sha256: bbd7b466f6d58e646fdc2bd5fd67b2f5e93c0b687011bd4548c420f7bd46f0c5
+  tokenizer.json truncation: {"direction": "Right", "max_length": 256, "strategy": "LongestFirst", "stride": 0}
+  tokenizer.json padding:    {"strategy": "BatchLongest", "direction": "Right", "pad_to_multiple_of": null, "pad_id": 0, "pad_type_id": 0, "pad_token": "[PAD]"}
+  tokenizer_config model_max_length: 256
