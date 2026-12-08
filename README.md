@@ -2,7 +2,8 @@
 
 The scripts, raw run records and corpus behind *AI Engineering, Measured: From Developer to AI Engineer, Backed by Reproducible Runs*, by Hassan Mansour.
 
-Every number in the book came out of a run. This repository holds the record
+Almost every number in the book came from a run, and the book marks the few
+that did not. This repository holds the record
 of each run, the script that produced it and the data it ran on, so any table
 in the book can be checked against its source.
 
@@ -148,7 +149,6 @@ them by name.
 | Directory | Why |
 |---|---|
 | `ch04-first-agent/` | No artifact of the book's run was kept |
-| `ch15-your-own-system/` | No artifact, by design. |
 
 Each directory's `INDEX.md` has the full explanation.
 

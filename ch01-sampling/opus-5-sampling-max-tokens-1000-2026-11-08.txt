@@ -1,0 +1,92 @@
+Module 1 run: default sampling
+==========================================================================
+model      : claude-opus-5
+n          : 20 calls
+max_tokens : 1000
+anthropic  : 1.2.0
+python     : 3.12.3
+started    : 2026-11-08T04:01:09+00:00
+
+prompt: A customer says their invoice is wrong but doesn't say how. Write one sentence explaining what you would check first.
+
+  call  0  f9ddf4ea  end_turn    out  307  thinking 227  answer 80
+  call  1  a6d5c89e  end_turn    out  389  thinking 307  answer 82
+  call  2  844512a0  end_turn    out  327  thinking 229  answer 98
+  call  3  900aa0f6  end_turn    out  481  thinking 349  answer 132
+  call  4  4f91d79d  end_turn    out  371  thinking 278  answer 93
+  call  5  09ed869a  end_turn    out  325  thinking 165  answer 160
+  call  6  0a3ee752  end_turn    out  314  thinking 242  answer 72
+  call  7  b46fc42b  end_turn    out  372  thinking 276  answer 96
+  call  8  bdd3a1b0  end_turn    out  445  thinking 311  answer 134
+  call  9  5f3b35de  end_turn    out  325  thinking 238  answer 87
+  call 10  c94080c5  end_turn    out  329  thinking 208  answer 121
+  call 11  0d75e0ec  end_turn    out  270  thinking 198  answer 72
+  call 12  477ad4b4  end_turn    out  288  thinking 179  answer 109
+  call 13  6ce4be41  end_turn    out  307  thinking 225  answer 82
+  call 14  556769d9  end_turn    out  318  thinking 199  answer 119
+  call 15  bef66371  end_turn    out  361  thinking 254  answer 107
+  call 16  afcd93ba  end_turn    out  158  thinking 70  answer 88
+  call 17  634f31c5  end_turn    out  326  thinking 232  answer 94
+  call 18  01c712dc  end_turn    out  303  thinking 219  answer 84
+  call 19  04c857aa  end_turn    out  320  thinking 213  answer 107
+
+default sampling: 20 unique / 20, most common seen 1x
+
+--------------------------------------------------------------------------
+answers, most common first
+--------------------------------------------------------------------------
+  f9ddf4ea  x1
+      I'd pull the invoice alongside the original order or contract and compare line by line — quantities, rates, billing period, discounts, and taxes — since most disputes trace back to a mismatch between what was agreed, what was delivered, and what was billed.
+  a6d5c89e  x1
+      I'd pull up the invoice alongside the original order or contract and compare the line items — quantities, unit prices, dates, discounts, and tax — since a mismatch between what was agreed and what was billed is the most common and quickest-to-spot source of error.
+  844512a0  x1
+      I'd pull up the invoice and compare it line by line against the underlying order or contract — confirming it's billed to the right account and period, and that quantities, rates, discounts, and tax all match what was agreed — since that usually surfaces the discrepancy before I even have to ask the customer what they're seeing.
+  900aa0f6  x1
+      I'd pull up the invoice alongside the underlying records — the contract or quote, the purchase order, and the actual delivery/usage data for that billing period — and compare line items, quantities, rates, dates, and any discounts or taxes, since the great majority of billing disputes trace back to a mismatch in one of those fields (or a duplicate/missing charge) that I can identify before asking the customer to explain further.
+  4f91d79d  x1
+      I would first pull up the invoice alongside the original order or contract and the record of what was actually delivered, checking that the line items, quantities, rates, dates, and any discounts or taxes match — since most disputes trace back to a mismatch between what was agreed, what was provided, and what was billed.
+  09ed869a  x1
+      I'd pull up the invoice alongside the customer's order/contract and compare the line items, quantities, rates, and dates to confirm what was actually agreed and delivered matches what was billed.
+
+Why that first: most invoice disputes trace back to a mismatch between the agreement and the bill (wrong rate, duplicate line, missed discount, wrong period), and checking it takes a minute and either finds the error or lets you go back to the customer with a specific question instead of a vague "what's wrong?"
+  0a3ee752  x1
+      I'd pull up the invoice alongside the original order or contract and compare them line by line — quantities, rates, dates, discounts, and taxes — since the most common errors are a mismatch between what was agreed and what was billed.
+  b46fc42b  x1
+      I'd first pull up the invoice alongside the signed order or contract and the delivery/service records, and compare the line items, quantities, rates, dates, and any discounts or taxes to see where they diverge — since that comparison usually surfaces the discrepancy before I have to go back to the customer for details.
+  bdd3a1b0  x1
+      I'd pull up the invoice next to the underlying order or contract and verify the fundamentals first — correct customer and billing period, then quantities, unit rates, agreed discounts, and tax/shipping charges — since the overwhelming majority of disputes trace back to a mismatch in one of those fields, and spotting it myself lets me respond with a specific answer rather than asking the customer to do the diagnostic work.
+  5f3b35de  x1
+      I'd pull up the invoice alongside the underlying order or contract and compare them line by line — quantities, rates, billing period, discounts, and tax — since that reconciliation usually surfaces the discrepancy faster than asking the customer to diagnose it themselves.
+  c94080c5  x1
+      I would first pull up the invoice alongside the underlying order or contract and compare them line by line — customer and billing period, items and quantities delivered, agreed rates, discounts, and tax — since the discrepancy is most often a mismatch between what was agreed or delivered and what was billed, and identifying it myself lets me go back to the customer with a specific question rather than a vague one.
+  0d75e0ec  x1
+      I'd pull up the invoice side by side with the customer's order, contract, or service records and compare the line items — quantities, rates, dates, discounts, and tax — to find the discrepancy myself before asking them to clarify.
+  477ad4b4  x1
+      I'd pull up the invoice alongside the original order or contract and compare them line by line — quantities, unit prices, discounts, billing period, and tax — since the discrepancy is most often a mismatch between what was agreed and what was billed, and spotting it myself lets me come back to the customer with a specific answer rather than a request to explain further.
+  6ce4be41  x1
+      I'd pull up the invoice alongside the original order or contract and compare them line by line—quantities, rates, dates, discounts, and taxes—since the most common errors are a billed item the customer didn't receive or a price that doesn't match what was agreed.
+  556769d9  x1
+      I'd pull up the invoice alongside the original order or contract and compare the line items, quantities, rates, billing period, and any discounts or taxes applied, since the most common errors are a duplicated or missing line, an outdated rate, or a charge billed for the wrong date range — and that comparison usually surfaces the discrepancy before I have to go back to the customer for details.
+  bef66371  x1
+      I'd pull up the invoice alongside the underlying order or contract and reconcile the line items — quantities, agreed rates, billing period, discounts, and tax — since discrepancies between what was agreed and what was billed account for most invoice disputes and will usually reveal the problem before I have to go back and ask the customer to explain it.
+  afcd93ba  x1
+      I'd first pull up the invoice alongside the original order or contract and compare the line items, quantities, rates, discounts, and dates — since mismatches between what was agreed and what was billed account for most disputes — before going back to the customer to confirm which part looks wrong to them.
+  634f31c5  x1
+      I'd pull up the invoice alongside the source records — the contract or purchase order, the delivery/usage log, and any prior credits or payments — and compare line by line (items, quantities, rates, dates, discounts, tax) to find the discrepancy before going back to the customer with a specific question.
+  01c712dc  x1
+      I'd pull up the invoice alongside the signed order or contract and compare line by line — quantities, rates, billing period, discounts, tax, and any payments or credits already applied — since the mismatch is almost always between what was agreed or delivered and what was billed.
+  04c857aa  x1
+      I'd pull up the invoice alongside the original order or contract and compare them line by line — quantities, unit prices, dates of service, discounts, and tax — since the discrepancy is most often a mismatch between what was agreed and what was billed, and identifying it myself first lets me come back to the customer with a specific answer rather than another question.
+
+--------------------------------------------------------------------------
+token usage, from the JSONL
+--------------------------------------------------------------------------
+20 calls, input 820 tokens, output 6636 tokens
+output split: thinking 4619 tokens, answer 2017 tokens
+stop_reason : end_turn 20
+empty answers: 0 of 20
+
+finished   : 2026-11-08T04:02:58+00:00
+wrote      : ch01-sampling/out/run.jsonl
+Next: python ch01-sampling/ch1_course_check.py
+exit 0

@@ -1,0 +1,49 @@
+Module 1 run: default sampling
+==========================================================================
+model      : claude-opus-5
+n          : 20 calls
+max_tokens : 100
+anthropic  : 1.2.0
+python     : 3.12.3
+started    : 2026-11-08T03:48:11+00:00
+
+prompt: A customer says their invoice is wrong but doesn't say how. Write one sentence explaining what you would check first.
+
+  call  0  d41d8cd9  max_tokens
+  call  1  d41d8cd9  max_tokens
+  call  2  d41d8cd9  max_tokens
+  call  3  d41d8cd9  max_tokens
+  call  4  d41d8cd9  max_tokens
+  call  5  d41d8cd9  max_tokens
+  call  6  d41d8cd9  max_tokens
+  call  7  d41d8cd9  max_tokens
+  call  8  d41d8cd9  max_tokens
+  call  9  d41d8cd9  max_tokens
+  call 10  d41d8cd9  max_tokens
+  call 11  d41d8cd9  max_tokens
+  call 12  d41d8cd9  max_tokens
+  call 13  d41d8cd9  max_tokens
+  call 14  d41d8cd9  max_tokens
+  call 15  d41d8cd9  max_tokens
+  call 16  d41d8cd9  max_tokens
+  call 17  d41d8cd9  max_tokens
+  call 18  d41d8cd9  max_tokens
+  call 19  d41d8cd9  max_tokens
+
+default sampling: 1 unique / 20, most common seen 20x
+
+--------------------------------------------------------------------------
+answers, most common first
+--------------------------------------------------------------------------
+  d41d8cd9  x20
+      
+
+--------------------------------------------------------------------------
+token usage, from the JSONL
+--------------------------------------------------------------------------
+20 calls, input 820 tokens, output 2000 tokens
+
+finished   : 2026-11-08T03:48:49+00:00
+wrote      : ch01-sampling/out/run.jsonl
+Next: python ch01-sampling/ch1_course_check.py
+exit 0

@@ -1,0 +1,6 @@
+anthropic 1.2.0, Python 3.13.18
+messages.create: 20 parameters
+beta.messages.create: 27 parameters
+in beta.messages.create only (7): betas, context_management, diagnostics, fallback_credit_token, fallbacks, mcp_servers, speed
+in messages.create only (0): (none)
+mcp_servers in beta only: True

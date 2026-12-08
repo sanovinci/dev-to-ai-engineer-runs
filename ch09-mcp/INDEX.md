@@ -9,6 +9,8 @@
 | `connect-repeat-2026-09-01.txt` | 188 B | `ef13208cafd3` | `runs/ch6-connect-repeat-2026-09-01.txt` |
 | `spawn-split-2026-09-01.txt` | 300 B | `bac45b867662` | `runs/ch6-spawn-split-2026-09-01.txt` |
 | `install-timing-2026-09-01.txt` | 2 KB | `6f675fec0aae` | `runs/ch6-install-timing-2026-09-01.txt` |
+| `beta-params-2026-12-08.txt` | 293 B | `340497a1f8df` | `runs/ch9-beta-params-2026-12-08.txt` |
+| `ch9_beta_params.py` | 1 KB | `21c4d679d594` | `scripts/ch9_beta_params.py` |
 | `usage-2026-12-06.jsonl` | 2 KB | `b3ea0ba5afe2` | `runs/ch9-mcp-usage-2026-12-06.jsonl` |
 | `ch6_run.py` | 6 KB | `b4c8b7541536` | `scripts/ch6_run.py` |
 | `ch6_server.py` | 1 KB | `45fa4dd4e51a` | `scripts/ch6_server.py` |

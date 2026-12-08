@@ -13,6 +13,7 @@ The book cites scripts, run records and the corpus by the names they had while t
 | `corpus/mops.md` | `ch05-retrieval/corpus/mops.md` |
 | `corpus/questions.md` | `ch05-retrieval/corpus/questions.md` |
 | `runs/appendix-b-clean-install-2026-10-14.txt` | `appendix-b-environment/clean-install-2026-10-14.txt` |
+| `runs/appendix-b-model-size-2026-12-08.txt` | `appendix-b-environment/model-size-2026-12-08.txt` |
 | `runs/appendix-c-audit-2026-10-14.txt` | `appendix-c-extraction/audit-2026-10-14.txt` |
 | `runs/appendix-c-checks-2026-10-14.txt` | `appendix-c-extraction/checks-2026-10-14.txt` |
 | `runs/appendix-c-extraction-2026-09-15.jsonl` | `appendix-c-extraction/extraction-2026-09-15.jsonl` |
@@ -21,6 +22,12 @@ The book cites scripts, run records and the corpus by the names they had while t
 | `runs/appendix-c-injury-questions-2026-10-14.txt` | `appendix-c-extraction/injury-questions-2026-10-14.txt` |
 | `runs/appendix-c-retrieval-2026-10-14.jsonl` | `appendix-c-extraction/retrieval-2026-10-14.jsonl` |
 | `runs/appendix-c-retrieval-2026-10-14.txt` | `appendix-c-extraction/retrieval-2026-10-14.txt` |
+| `runs/ch1-course-sampling-2026-11-08-mt1000.jsonl` | `ch01-sampling/opus-5-sampling-max-tokens-1000-2026-11-08.jsonl` |
+| `runs/ch1-course-sampling-2026-11-08-mt1000.txt` | `ch01-sampling/opus-5-sampling-max-tokens-1000-2026-11-08.txt` |
+| `runs/ch1-course-sampling-2026-11-08.jsonl` | `ch01-sampling/opus-5-sampling-2026-11-08.jsonl` |
+| `runs/ch1-course-sampling-2026-11-08.txt` | `ch01-sampling/opus-5-sampling-2026-11-08.txt` |
+| `runs/ch1-course-temperature-probe-2026-11-08.txt` | `ch01-sampling/opus-5-temperature-probe-2026-11-08.txt` |
+| `runs/ch1-course-thinking-probe-2026-11-08.txt` | `ch01-sampling/opus-5-thinking-probe-2026-11-08.txt` |
 | `runs/ch1-env-2026-09-07.txt` | `ch01-sampling/env-2026-09-07.txt` |
 | `runs/ch1-sampling-2026-09-07.jsonl` | `ch01-sampling/run-2026-09-07.jsonl` |
 | `runs/ch1-sampling-2026-09-07.txt` | `ch01-sampling/run-2026-09-07.txt` |
@@ -64,6 +71,7 @@ The book cites scripts, run records and the corpus by the names they had while t
 | `runs/ch14-async-2026-10-28.txt` | `ch14-streaming/async-2026-10-28.txt` |
 | `runs/ch14-retry-count-2026-12-08.jsonl` | `ch14-streaming/retry-count-2026-12-08.jsonl` |
 | `runs/ch14-retry-count-2026-12-08.txt` | `ch14-streaming/retry-count-2026-12-08.txt` |
+| `runs/ch15-recompute-2026-11-21.txt` | `ch15-your-own-system/recompute-2026-11-21.txt` |
 | `runs/ch2-collapse-2026-09-07-trial1.jsonl` | `ch02-stack/run-2026-09-07-trial1.jsonl` |
 | `runs/ch2-collapse-2026-09-07-trial1.txt` | `ch02-stack/run-2026-09-07-trial1.txt` |
 | `runs/ch2-collapse-2026-09-07.jsonl` | `ch02-stack/run-2026-09-07.jsonl` |
@@ -133,6 +141,7 @@ The book cites scripts, run records and the corpus by the names they had while t
 | `runs/ch8-injection-2026-09-03-summary.md` | `ch11-security/summary-2026-09-03.md` |
 | `runs/ch8-injection-2026-09-03.jsonl` | `ch11-security/run-2026-09-03.jsonl` |
 | `runs/ch8-injection-2026-09-03.txt` | `ch11-security/run-2026-09-03.txt` |
+| `runs/ch9-beta-params-2026-12-08.txt` | `ch09-mcp/beta-params-2026-12-08.txt` |
 | `runs/ch9-caps-2026-09-05.jsonl` | `ch12-observability/run-2026-09-05.jsonl` |
 | `runs/ch9-caps-2026-09-05.txt` | `ch12-observability/run-2026-09-05.txt` |
 | `runs/ch9-grade-2026-09-05.txt` | `ch12-observability/grade-2026-09-05.txt` |
@@ -168,6 +177,7 @@ The book cites scripts, run records and the corpus by the names they had while t
 | `scripts/ch13_router_replay.py` | `ch13-cost/ch13_router_replay.py` |
 | `scripts/ch14_async_run.py` | `ch14-streaming/ch14_async_run.py` |
 | `scripts/ch14_retry_count_probe.py` | `ch14-streaming/ch14_retry_count_probe.py` |
+| `scripts/ch15_recompute.py` | `ch15-your-own-system/ch15_recompute.py` |
 | `scripts/ch1_sampling.py` | `ch01-sampling/ch1_sampling.py` |
 | `scripts/ch2_collapse.py` | `ch02-stack/ch2_collapse.py` |
 | `scripts/ch3_route_typed.py` | `ch03-structured-output/ch3_route_typed.py` |
@@ -192,6 +202,7 @@ The book cites scripts, run records and the corpus by the names they had while t
 | `scripts/ch7_state_summary.py` | `ch07-conversation-state/ch7_state_summary.py` |
 | `scripts/ch7_state_transcript.py` | `ch07-conversation-state/ch7_state_transcript.py` |
 | `scripts/ch8_run.py` | `ch11-security/ch8_run.py` |
+| `scripts/ch9_beta_params.py` | `ch09-mcp/ch9_beta_params.py` |
 | `scripts/ch9_grade.py` | `ch12-observability/ch9_grade.py` |
 | `scripts/ch9_run.py` | `ch12-observability/ch9_run.py` |
 | `scripts/cost_recount.py` | `ch13-cost/cost_recount.py` |

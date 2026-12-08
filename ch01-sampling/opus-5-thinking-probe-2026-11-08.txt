@@ -1,0 +1,6 @@
+model_returned: claude-opus-5
+stop_reason   : max_tokens
+usage         : 41 in, 100 out
+content block types: ['thinking']
+{"thinking": "", "type": "thinking"}
+exit 0
